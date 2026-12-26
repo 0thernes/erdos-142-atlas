@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "checks": {
+    "diagonal_grid_rank": 12,
+    "coefficient_eval": 33957,
+    "anchored_role": 24255,
+    "star2_pair": 235641,
+    "atom_moments": 61,
+    "rank_restriction": 24,
+    "terminal_constants": 4
+  },
+  "terminal_lower": "69977/150000",
+  "rank_cubic_per_coordinate": "13/49",
+  "scope": "Finite controls only; all-n theorem proved analytically in note.tex"
+}

@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "base_edges": 78,
+  "two_word_edges": 21432,
+  "shared_free_controls": 13872,
+  "lex_factorized_transitions": 4795616,
+  "boundary_checks": 47696,
+  "root_bits": 52,
+  "log_bits": 90,
+  "log_reserve_at_2pow80": [
+    59332143116801689465,
+    49335936496357153374
+  ],
+  "span": 999996
+}

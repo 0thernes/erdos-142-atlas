@@ -1,0 +1,60 @@
+{
+  "source_sha256": "51a59b80579860c8f32cbb1dbbcd029a4c7cf5e18c80e4bf2dda7c57048f908b",
+  "source_vertices": 17,
+  "base_edges": 78,
+  "two_word_edges": 21432,
+  "one_block_paths": 3,
+  "two_block_paths": 19,
+  "covered_low_words": [
+    17,
+    289
+  ],
+  "lex_path_adjacent_checks": 4795616,
+  "fixed_free_digit_physical_checks": 4795616,
+  "counter_noncompatible_reset": [
+    [
+      4,
+      16
+    ],
+    [
+      6,
+      0
+    ]
+  ],
+  "counter_nontransitive_path": [
+    0,
+    2,
+    7
+  ],
+  "dyadic_root_bits": 48,
+  "powered_upper_f": [
+    1,
+    37
+  ],
+  "powered_upper_alpha": [
+    379,
+    500
+  ],
+  "powered_lower_f": [
+    1,
+    38
+  ],
+  "powered_lower_alpha": [
+    7581,
+    10000
+  ],
+  "lower_span": 999996,
+  "tight_upper_f": [
+    663,
+    25000
+  ],
+  "tight_alpha": [
+    758076596813,
+    1000000000000
+  ],
+  "tight_log_reserves_lower_at_scale_2^80": [
+    59332143116801689455,
+    49335936496357153359
+  ],
+  "scope": "Exact rational certificates, one-block all-depth and mixed one/two-block depth>=2 upper only full fixed word alphabet, simple all-depth lower at separate parameters, no global claim"
+}

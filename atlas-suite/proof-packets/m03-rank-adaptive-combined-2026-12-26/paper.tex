@@ -1,0 +1,376 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,geometry}
+\geometry{margin=.9in}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\title[Rank filters and relative four-progression mixing]{A rank-filter counterexample and a support-sensitive rank-adaptive repair for relative four-progression mixing over $\F_5$}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\thanks{ORCID: 0009-0006-8168-9648.}
+\date{26 December 2026. AI-assisted research; not peer reviewed.}
+\subjclass[2020]{11B25, 11B30, 05D10}
+
+\begin{document}
+\begin{abstract}
+A fixed high-rank-only spread criterion fails even on a nonempty high-rank quadratic atom of a finite vector space over $\mathbb F_5$. We sharpen the counterexample's Fourier rank budget and exhibit a quadratic phase forcing a residual much greater than the mixing tolerance. We then retain support and density factors in a generalized von Neumann bound and expose low-rank phases using explicit affine slices. With the pinned quantitative inverse theorem, the repaired criterion is sufficient at a very small spread tolerance, not at constant spread or polylogarithmic complexity. Both arguments are analytic and independently reviewed; exact finite controls are supplied. The integer transfer and the stronger asymptotic four-progression upper bound remain open.
+\end{abstract}
+\maketitle
+
+\section{Preliminaries and a counterexample on a nonempty high-rank atom}
+Throughout, $V=\F_5^n$ and all averages are uniform. Write
+$\Lambda(g_0,g_1,g_2,g_3)=\mathbb E_{x,y}\prod_{i=0}^3g_i(x+iy)$
+and $\Lambda(g)=\Lambda(g,g,g,g)$. The ordered convention includes zero difference. Write $\|g\|_{U^j}$ for the usual Gowers norm with alternating complex conjugations on cubes. Rank means symmetric-matrix rank of the homogeneous quadratic part in characteristic five.
+Fix integers $r\ge1,d\ge0,t\ge1$, choose $m=r+t$ and any even $R\ge4r+2d+4t+6$.
+Take independent coordinates $x=(a,b,c)\in\F_5^3$, $u,v\in\F_5^m$, $z\in\F_5$, and $d$ independent hyperbolic pairs $(U_i,V_i)\in(\F_5^H)^2$ with $2H\ge R+2r$. Free padding permits arbitrarily many independent high-rank probes. Define
+\[
+ C(x)=a^3-2a^2c+ab^2+3abc+ac^2-b^3-bc^2+c^3,
+ \qquad Q=u\cdot v+z,
+\]
+and $Q_{0,i}=U_i\cdot V_i$, $W=\{Q_0=0\}$, $A=W\cap\{Q=C(x)\}$.
+The cubic is the field norm in $\F_5[T]/(T^3+T+1)$, which is a field since the cubic has no root in $\F_5$. Its values have multiplicities $1,31,31,31,31$; the supplied exact census also checks this directly. Thus $C(h)=0$ iff $h=0$.
+Every $(x,u,v)$ fixes one $z$, so $\alpha=|A|/|W|=1/5$, and $\mu(W)\ge\nu=5^{-d}$ by the hyperbolic zero-atom count.
+
+\begin{theorem}
+Let $E\ne\varnothing$ be the intersection of $W$ with an affine subspace $L$ of codimension $s\le r$ and at most $r$ additional quadratic equations. Suppose every nonzero homogeneous combination of the combined $k$-tuple of equations ($d\le k\le d+r$) has rank at least $R$ on $L$. Then
+\[
+\left|\frac{\Pr(A\mid E)}{\alpha}-1\right|
+\le\frac{4[5^{s-m}+(5^k-1)5^{m+3-R/2}]}{1-(5^k-1)5^{-R/2}}
+\le\frac{8\cdot5^{-t}}{1-5^{-2t-3}}.
+\tag{A}
+\]
+For every such choice of parameters,
+\[
+ \frac{\Lambda(1_A)}{\Lambda(1_W)\alpha^4}
+ =\frac{1+4\cdot5^{-m}}{25}<\frac12 .
+\tag{B}
+\]
+For any factor containing $Q_0$, at most $r$ additional linear and $r$ additional quadratic labels, whose combined quadratic tuple has the stipulated rank on each nonempty linear fiber, let $f$ be its conditional expectation of $1_A$. If $\delta$ bounds the error in (A), then
+\[
+ \|1_A-f\|_{U^3}\ge\alpha\mu(W)(6/25-\delta).
+\tag{C}
+\]
+In particular $t=3$ yields rank threshold $4r+2d+18$ and two-sided error $<1/10$.
+\end{theorem}
+\begin{proof}
+On a line $x+jh$ the third difference of $C$ equals $6C(h)=C(h)$, whereas that of $Q$ is zero. Four graph points thus require $h=0$. The $z$ start and direction are then uniquely fixed and the quadratic coefficient requires $u'\cdot v'=0$, where primes denote directions. Its probability equals $1/5+4\cdot5^{-m-1}$ because nonzero $u'$ defines a surjective linear form. Independence of baseline variables and the ordered graph pair count $5^{-3}5^{-2}(1/5+4\cdot5^{-m-1})$ give (B). The ordered convention includes zero difference, and $\Lambda(1_W)>0$.
+
+For (A), absorb the test targets into $P=(P_1,\ldots,P_k)$ and write $e$ for a primitive fifth-root additive character. Orthogonality gives $\Pr(E\mid L)=5^{-k}(1+D)$ with $|D|\le(5^k-1)5^{-R/2}$. A rank-$\rho$ quadratic has normalized Gauss sum at most $5^{-\rho/2}$ in modulus, including arbitrary linear terms: square the modulus and sum over the base point to leave only radical directions.
+Subtract the $\alpha\Pr(E\mid L)$ term before estimating, cancelling all zero hidden coefficients exactly:
+\[
+ \Pr(A\mid E)/\alpha-1 =
+ \frac{\sum_{\lambda\ne0,b\in\F_5^k}
+ \E_L e(\lambda(Q-C(x))+b\cdot P)}{1+D}.
+\]
+On each nonempty $x$-fiber of $L$ the hidden rank is at least $2m-2s$, since this fiber has codimension at most $s$ in the other variables. The test part loses at most six rank (the fiber has codimension at most three inside $L$), and addition of the hidden part loses at most $2m$. Thus for $b\ne0$ the remaining rank is at least $R-6-2m$. For $b=0$ use the hidden rank. In both cases $C(x)$ is constant. Averaging the actual fiber weights gives the numerator bound $4\cdot5^{s-m}+4(5^k-1)5^{m+3-R/2}$. Each term is at most $4\cdot5^{-t}$, and $|D|\le5^{-2t-3}$. This proves (A) for every eligible test, not merely sampled tests. The same bound passes to unions of eligible atoms.
+
+For (C), $f$ vanishes outside $W$ and $|f-\alpha1_W|\le\delta\alpha1_W$ within $W$ by (A). The phase $e(-Q)$ averages zero on $W$ by independent uniform $z$, but its average against $1_A$ is
+$\alpha\mu(W)\E_x e(-C(x))=-6\alpha\mu(W)/25$ by the exact histogram.
+Therefore $|\E(1_A-f)e(-Q)|\ge\alpha\mu(W)(6/25-\delta)$.
+Quadratic phases preserve the $U^3$ norm (the alternating cube difference vanishes), and $|\E h|\le\|h\|_{U^3}$ by successive Cauchy--Schwarz. This proves (C).
+\end{proof}
+
+At $t=3$ the residual is strictly larger than $7\nu/250$, exceeding the previous sufficient tolerance $\alpha^4\nu^3/25$ by factor $>(875/2)5^{2d}$. It also exceeds the improved tolerances below, $\alpha^3\nu^{3/2}/10$ and $/30$, by factors $>35\cdot5^{d/2}$ and $>105\cdot5^{d/2}$. This does not refute a strengthened test that exposes intermediate ranks. For example a single omitted equation $Q=q\ne0$ has rank $2m<R$ and density $31/125=(31/25)\alpha$; the affine slice $u=0,z=q$ has the same density and codimension $m+1$. No $x$-fixing is required. This affine slice is admitted by the explicit adaptive budget below; increase $H$ if necessary to meet its separate baseline rank requirement. The set is not AP-free; no general finite-field or integer upper bound is refuted.
+
+\section{A support-sensitive generalized von Neumann bound}
+Let $V=\F_5^n$, and all averages be uniform. Use the
+usual complex $U^j$ norms, with conjugation in successive
+multiplicative differences. Write
+\[\Lambda(g_0,g_1,g_2,g_3)=\E_{x,y}\prod_{i=0}^3g_i(x+iy),\]
+
+including zero difference. Write $\Lambda(f)=\Lambda(f,f,f,f)$.
+\begin{lemma}
+If any one slot contains $g$, and the other three contain
+$a,b,c$ (in any order), then
+\[
+ |\Lambda|^8\le
+ (\E|a|^2)^4(\E|b|^2)^4
+ \|\,|c|^2\,\|_{U^2}^4\|g\|_{U^3}^8.
+\]
+In particular if $|a|,|b|,|c|\le1_W$ and $\mu=|W|/|V|$,
+\[
+ |\Lambda|\le\mu\|1_W\|_{U^2}^{1/2}\|g\|_{U^3}.
+\tag{1}
+\]
+\end{lemma}
+\begin{proof}
+All four forms are pairwise independent over $\F_5$.
+Use the $g$ and $a$ arguments as coordinates $x,u$;
+the other two are $w=b_xx+b_uu$ and
+$z_0=c_xx+c_uu$, all four coefficients nonzero.
+Cauchy--Schwarz over $u$ while retaining its actual
+$L^2$ norm gives $|\Lambda|^2\le (\E|a|^2)I$,
+where
+\[
+ I=\E_{h,w,x} B_h(w)G_h(x)C_h(\gamma w+\delta x)
+\]
+with $B_h(w)=b(w)\overline{b(w+b_xh)}$,
+$G_h(x)=g(x)\overline{g(x+h)}$,
+$C_h(z)=c(z)\overline{c(z+c_xh)}$,
+$\gamma=c_u/b_u\ne0$ and
+$\delta=c_x-c_u b_x/b_u\ne0$.
+Here $I=\E_u|\E_x gbc|^2\ge0$ and the new coordinates
+$h,w,x$ are uniform independently.
+Cauchy--Schwarz over $h,w$ gives
+$I^2\le (\E|b|^2)^2 J$, since $w,w+b_xh$
+are independent uniform. Expanding the square and
+putting $z=\gamma w+\delta x$ gives
+\[
+ J=\E_{h,k,z,x}
+ C_h(z)\overline{C_h(z+\delta k)}
+ G_h(x)\overline{G_h(x+k)}\ge0 .
+\]
+Cauchy--Schwarz over $h,k,z$ bounds $J^2$ by
+\[
+ \E_{h,k,z}|C_h(z)C_h(z+\delta k)|^2
+ \cdot\E_{h,k}\left|\E_x
+ G_h(x)\overline{G_h(x+k)}\right|^2.
+\]
+The two factors are exactly
+$\||c|^2\|_{U^2}^4$ (independent rescaling of $h,k$)
+and $\|g\|_{U^3}^8$ (expand the remaining square).
+Combining gives the claim, valid for signed,
+complex, repeated or distinct factors, and every slot.
+For the asserted support bound use the first two factors
+$\le\mu^4,\mu^4$ and nonnegative physical $U^2$ cube
+products for $|c|^2\le1_W$.
+\end{proof}
+
+\section{Finite-field relative count with explicit normalization}
+Let $Q_0:V\to\F_5^{d_0}$ be a tuple of quadratic
+polynomials, $W=\{Q_0=c_0\}$, $\nu=5^{-d_0}$.
+Suppose every nonzero combination of quadratic matrices
+has rank at least $R_0\ge6d_0+4$ (vacuous for $d_0=0$).
+Then the one-label and three-AP-label distributions
+have relative pointwise error at most $1/25$ by the
+Gauss bound and invertible three-point Vandermonde
+map on the three blocks of the quadratic matrix on
+$(x,y)$ (the prior relative quadratic mixing packet).
+As the fourth quadratic label is determined by the
+first three, the source-normalized quantities satisfy
+\[
+ (24/25)\nu\le\mu\le(26/25)\nu,\qquad
+ \Lambda(1_W)\ge(24/25)\nu^3.
+\tag{2}
+\]
+These are three independent quadratic-label constraints,
+not four. For nonzero linear Fourier frequency,
+expand $1_W$ over the $d_0$ label characters. The
+trivial label contributes zero and each nonzero
+character has Gauss bias at most $5^{-R_0/2}$ including
+the added linear phase. Hence
+$|\widehat{1_W}(\xi)|\le5^{-R_0/2}$ for $\xi\ne0$.
+Parseval yields
+\[
+ \|1_W\|_{U^2}^4\le\mu^4+5^{-R_0}\mu
+ \le\left[(26/25)^4+(26/25)/625\right]\nu^4
+ \le(27/25)^4\nu^4 .
+\]
+Here $5^{-R_0}\le\nu^6/625$ and $\nu\le1$.
+Thus $\mu\|1_W\|_{U^2}^{1/2}\le(11/10)\nu^{3/2}$.
+
+Let $A\subset W$, $\alpha=|A|/|W|>0$,
+$g=1_A-\alpha1_W$. Four-term telescoping uses
+three other factors each either $1_A$ or $\alpha1_W$.
+Retain their actual $L^2$ masses:
+$\E1_A^2=\alpha\mu$,
+$\E(\alpha1_W)^2=\alpha^2\mu$.
+If a structured factor occurs, use it as the final
+$c$ slot in the lemma, where its squared magnitude
+contributes the factor $\alpha$ after the eighth root.
+With respectively zero, one, two and three structured
+factors the coefficients of
+$\mu\|1_W\|_{U^2}^{1/2}\|g\|_{U^3}$
+are $\alpha,\alpha^2,\alpha^{5/2},\alpha^3$.
+Thus with $D_\alpha=\alpha+\alpha^2+\alpha^{5/2}+\alpha^3
+\le4\alpha$,
+\[
+ |\Lambda(1_A)-\alpha^4\Lambda(1_W)|
+ \le D_\alpha\mu\|1_W\|_{U^2}^{1/2}\|g\|_{U^3}.
+\tag{3}
+\]
+The exact sufficient tolerance is
+$\alpha^4\Lambda(1_W)/(2D_\alpha\mu
+\|1_W\|_{U^2}^{1/2})$.
+In particular the uniform sufficient tolerance
+\[
+ \xi=\alpha^3\nu^{3/2}/10
+\tag{4}
+\]
+gives $\Lambda(1_A)\ge\alpha^4\Lambda(1_W)/2$,
+since the error bound is $(11/25)\alpha^4\nu^3$
+and half the reference count is at least
+$(12/25)\alpha^4\nu^3$.
+If instead $f=\E(1_A\mid Q)$ for a high-rank
+refining factor with the prior $2/3$ weighted model
+bound, let $g=1_A-f$. Both $1_A$ and $f$ have
+$L^2$ mass squared at most $\alpha\mu$ because
+they lie in $[0,1_W]$ and have mean $\alpha\mu$.
+Thus every telescoping term is bounded by
+$\alpha\mu\|1_W\|_{U^2}^{1/2}\|g\|_{U^3}$.
+The tolerance $\alpha^3\nu^{3/2}/30$ gives the half
+count as well: $4(11/10)/30=11/75<4/25$.
+For proper progressions it suffices that
+$5^{n-2d_0}>3/\alpha^3$, by comparing diagonal
+mass $\alpha\mu/5^n$ with (2).
+
+\section{Explicit mixed-rank exposure cost}
+Choose integer $R\ge1$ and write
+\[
+ C_R=\min\{R,\lfloor(R-1)/2\rfloor+2\}.
+\]
+Assume also $R_0\ge R+2C_R$.
+Use the following strengthened one-sided spread hypotheses
+for some $\varepsilon\ge0$:
+\begin{enumerate}
+\item For every quadratic $q$ such that the entire
+augmented tuple $(Q_0,q)$ has rank at least $R$
+in all nonzero combinations, each nonempty
+$W\cap\{q=t\}$ has density of $A$ at most
+$(1+\varepsilon)\alpha$.
+\item For every affine subspace $L$ of codimension
+at most $C_R$, each nonempty $W\cap L$ has
+density of $A$ at most $(1+\varepsilon)\alpha$.
+The restricted base tuple retains rank at least $R$
+automatically by the bound below.
+\end{enumerate}
+Only one added quadratic, or an affine slice, is
+tested; the affine budget is essential.
+
+For a quadratic $q$ failing the first rank hypothesis,
+there is a rank $k<R$ combination
+$P=q+\lambda\cdot Q_0$ after rescaling, since a
+base-only combination has rank at least $R_0\ge R$.
+On the rank-$k$ quotient by the radical of its quadratic
+matrix, the Witt isotropic dimension is at least
+$\lfloor(k-1)/2\rfloor$ for $k\ge1$.
+This follows from the existing exact source theorem
+\texttt{exists\_isotropic\_subspace\_f5}, whose
+hypothesis is $2m+1\le k$.
+Lift that subspace together with the radical to a
+direction of codimension at most $\lfloor k/2\rfloor+1$
+in $V$. On each coset the polynomial $P$ is affine:
+its quadratic part vanishes on that direction.
+One further linear level partition makes it constant.
+Alternatively the radical itself and one linear
+level cost at most $k+1$, including $k=0$.
+Thus a disjoint affine partition of codimension at most
+$\min(k+1,\lfloor k/2\rfloor+2)\le C_R$ makes $P$
+constant on each leaf. Within $W$, $q=P-\lambda\cdot c_0$
+is constant there. The base rank on each leaf
+drops by at most twice its codimension: in an adapted
+basis a matrix with upper-left restriction $A$ has
+rank at most $\operatorname{rank} A+2c$ by the
+additional $c$ rows and columns. Hence every leaf
+satisfies the stated retained rank threshold.
+Averaging the affine-slice spread hypothesis over
+the leaves comprising $W\cap\{q=t\}$ supplies the same
+one-sided bound for every quadratic $q$, not just
+high rank.
+
+The rank-only local cost is sharp in worst cases of
+constant-affine partition: for $k=2t$ even use $t-1$
+hyperbolic planes and an anisotropic plane
+$x^2+2y^2$ over $\F_5$, plus a nonzero independent
+linear coordinate in the radical. The quotient
+Witt index is $t-1$ because a $t$-dimensional
+isotropic direction in a nondegenerate $2t$-space
+would force determinant $(-1)^t\det(B)^2$ in its
+adapted block basis, square over $\F_5$, contradicting
+the nonsquare determinant of this form. Odd rank
+$2t+1$ has maximal isotropic dimension $t$ by
+nondegeneracy, attained by $t$ hyperbolic planes
+and one square. In both cases a constant affine
+direction must project to an isotropic direction
+and its intersection with the radical lies in
+the kernel of the nonzero linear coordinate.
+The necessary codimension is at least $t+2$
+for $k\ge2$ (also $2$ for $k=1$);
+for rank zero a nonzero linear polynomial costs one.
+This sharpness concerns this method of making the
+quadratic constant, not necessary spread complexity
+or all density-increment strategies.
+
+\section{One-sided spread controls the residual}
+For every $q$ let
+$\mu_t=\E 1_W1_{q=t}$ and
+$d_t=\E g1_{q=t}$. The preceding exposure gives
+$d_t\le\varepsilon\alpha\mu_t$,
+$\sum_t d_t=0$, $\sum_t\mu_t=\mu$.
+Then $u_t=\varepsilon\alpha\mu_t-d_t\ge0$,
+$\sum u_t=\varepsilon\alpha\mu$, so with
+$\zeta=e^{2\pi i/5}$,
+\[
+ |\E g\zeta^{q}|\le
+ \varepsilon\alpha\mu\left(1+|\E_{W}\zeta^q|\right)
+ \le2\varepsilon\alpha\mu .
+\tag{5}
+\]
+There is no two-sided spread assumption. For the
+high-rank augmented case the bias term is at most
+$5^{-R/2}/\mu$ by the label expansion, if smaller
+than the trivial bound one.
+
+Use the existing exact integer-valued inverse theorem
+\par\noindent\texttt{u3\_inverse\_f5\_unconditional} at source
+commit \texttt{1a96242e3076355162e8c8\allowbreak a36a5cefbeb871a871}.
+Its loss for integer $M\ge1$ is
+\[
+ L(M)=8M^3\big(16M K_0(5^{K^5}K)\big)^3,
+ \quad K_0=32M^5,\quad K=4194304 K_0^{10}.
+\]
+On rational $g$ multiply by $B=|W|$ to obtain
+integer values bounded by $B$; the precise normalized
+source conclusion when $\|g\|_{U^3}^8 M\ge1$
+is absolute correlation with a quadratic at least
+$L(M)^{-1/2}$, after cancellation of $B$ and $|V|$.
+For (4) choose exactly
+\[
+ M=\lceil10^8\alpha^{-24}\nu^{-12}\rceil.
+\]
+If $\|g\|_{U^3}>\xi$, that inverse premise holds and
+contradicts (5) whenever
+\[
+ 4\varepsilon^2\alpha^2\mu^2 L(M)<1.
+\tag{6}
+\]
+For example the rational choice $\varepsilon=1/(4L(M))$
+satisfies (6). This proves the half relative 4-AP
+count from the specified strengthened rank-adaptive
+spread hypotheses and explicitly tiny increment tolerance.
+No external inverse theorem is invoked beyond the
+named source result; its whole proof is not rechecked here.
+
+The old unweighted sufficient tolerance scales like
+$\alpha^4\nu^3/25$ (inverse argument proportional to
+$25^8\alpha^{-32}\nu^{-24}$); (4) halves that
+power of $\nu^{-1}$ and lowers the inverse argument's
+$\alpha^{-1}$ exponent from 32 to 24. The improvement is real but the
+inverse loss is enormous. This is not the desired
+constant 10 percent spread/ polylogarithmic budget
+engine. The previously falsified fixed-high-rank
+filter excluded the very intermediate-rank quadrics
+which this explicit affine budget exposes.
+For its cubic graph $u\cdot v+z=f(x)$, with
+$x\in\F_5^3$, $u,v\in\F_5^m$, $m=2r+6$,
+$R\ge6r+24$, take the affine slice
+$x=x_0$, $u=0$, $z=f(x_0)$. Its codimension
+$m+4\le C_R$ and relative density is exactly one.
+For its $k$-copy tensor strengthening the corresponding
+slice costs $mk+4k\le C_R$ when
+$R\ge2mk+2r+8k+6$. Thus these strengthened affine probes
+explicitly detect that counterexample; no circular
+assumption of its missing quadratic cell is needed. No
+integer transfer, global asymptotic $r_4$ improvement,
+Erd\H{o}s 142 closure, priority or fresh Lean claim.
+
+\section{Research gate and verification boundary}
+The catalogue work item OP-13 (M03 quasipolynomial/stronger 4-AP) and S4 (Gowers $U^3/U^4$ inverse and polynomiality) remain research targets. The counterexample retires the fixed high-rank-only residual inference. The repaired theorem gives explicit sufficient rank-adaptive probes and a much smaller norm-to-inverse parameter, conditional on the cited existing finite-field inverse theorem and the tiny spread tolerance. It does not supply a practical constant-spread increment, a polylogarithmic density-dependent iteration, integer transfer, a new asymptotic rate, or closure of either work item. The exact source theorem is pinned in the companion metadata; no unverified fresh Lean proof is attributed to these new analytic statements. The earlier relative quadratic mixing and fixed-rank graph arguments are credited in the companion provenance ledger. The two primary arguments have independent mathematical reviews and exact finite controls; the controls are not a substitute for the quantified proofs.
+\begin{thebibliography}{9}
+\bibitem{source} A. S. Donahue, \emph{M03 effective finite-field four-progression bounds}, \texttt{0thernes/erdos-142-m03-f5-r4-effective}, commit \texttt{1a96242e3076355162e8c8a36a5cefbeb871a871}. Inverse and Witt declarations identified in companion source pins.
+\bibitem{gt} B. Green and T. Tao, \emph{An inverse theorem for the Gowers $U^3(G)$ norm}, arXiv:math/0503014 (including the 2023 correction notice concerning general groups; finite-field argument unaffected).
+\bibitem{gt4} B. Green and T. Tao, \emph{New bounds for Szemer\'edi's Theorem, I: Progressions of length 4 in finite field geometries}, arXiv:math/0509560v3, DOI:10.1112/plms/pdn030.
+\end{thebibliography}
+\end{document}

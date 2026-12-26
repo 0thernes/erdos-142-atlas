@@ -1,0 +1,141 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,geometry}
+\geometry{margin=.85in}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\title[Finite special alphabet geometry]{Two exact finite special-alphabet results: labeling extension dichotomy and single-cap optimum}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\thanks{ORCID 0009-0006-8168-9648. AI-assisted mathematical reconstruction and exact independent audit.}
+\subjclass[2020]{05D10,11B25,03B35}
+\date{26 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Two finite results on the fixed special alphabets in Lu's arXiv:2611.30110v2 are established and independently reviewed: an all-or-nothing ternary labeling extension dichotomy for the 74-point subset of the admissible 88-point alphabet, and its exact single-letter cap maximum 52. The latter uses a directly reconstructed Boolean cardinality encoding and a manifest-bound, independently replayed RUP proof. This is a public receipt projection: source coordinates, derived line clauses and proof trace remain private. Neither result determines a power, asymptotic cap-set rate, or global constant.
+\end{abstract}
+
+\section{Exact labeling extension dichotomy}
+Let $T\subset V\subset\mathbb F_3^7$ be the special
+74-point and admissible 88-point sets in Lu,
+arXiv:2611.30110v2, words and ancillary geometry
+tables. For any finite $S$ let $\mathcal L(S)$ be the
+$\mathbb F_3$ vector space of labelings
+$f:S\to\mathbb F_3$ having zero sum on every proper
+three-point zero-sum line in $S$.
+These equations are also sufficient for all zero-sum
+triples, since the other triples are all equal.
+\begin{theorem}
+For every $f\in\mathcal L(T)$ exactly one of the
+following holds:
+\begin{enumerate}
+\item $f$ uniquely extends to a member of
+$\mathcal L(V)$, hence extends to every intermediate
+alphabet.
+\item $f$ cannot extend to $T\cup\{v\}$ for any of
+the 14 points $v\in V\setminus T$.
+\end{enumerate}
+The explicit Lu labeling is in the second class.
+\end{theorem}
+\begin{proof}
+The companion exact coordinate-tuple replay
+reconstructs $O,M,U,V,T$ from immutable source
+tables. It gives 126 proper lines on $T$ and
+280 on $V$. Their incidence matrices over $\mathbb F_3$
+have ranks 66 and 81 respectively, by direct sparse
+Gaussian elimination. Hence the labeling spaces have
+dimensions 8 and 7; an explicit null basis is
+reconstructed and checked against every original line.
+
+Every omitted $v$ has a line with two points in $T$,
+so any extension's value at $v$ is determined by $f$.
+Thus the restriction map $\mathcal L(V)\to\mathcal L(T)$
+is injective, and its image $E$ is a 7-dimensional
+hyperplane in the 8-dimensional target.
+For every omitted $v$, the exact replay supplies
+two distinct pairs $\{a,b\},\{c,d\}\subset T$
+each forming a line with $v$, on which the existing
+Lu labeling has different pair sums.
+The linear functional
+$\ell_v(f)=f(a)+f(b)-f(c)-f(d)$ is thus nonzero;
+it vanishes on $E$, because both line equations
+must hold for a full extension.
+Its kernel is a 7-dimensional hyperplane and must
+equal $E$. In particular any extension to even
+one $v$ requires $f\in E$. Conversely membership in
+$E$ is exactly existence of a unique full extension.
+The actual Lu labeling has $\ell_v\ne0$ for every
+omitted $v$, proving the claimed second alternative.
+\end{proof}
+This is a precise finite recoloring obstruction:
+all 14 omitted points are unavailable simultaneously
+or singly without changing a nonextendable label.
+It does not exclude deletion/relabeling of existing
+points, new color partitions, other leaf alphabets,
+or better rates on powers of the same alphabet.
+No global cap-set bound, priority, or numerical
+improvement is asserted.
+
+\section{Exact finite single-cap optimum}
+\begin{theorem}
+The specific 88-point admissible special alphabet
+$V\subset\mathbb F_3^7$ of Lu, arXiv:2611.30110v2,
+has largest single cap of size exactly 52.
+\end{theorem}
+\begin{proof}
+The source's explicit set $K$ contains 52 points
+in $V$, and the independent reconstruction
+checks all its pairwise third points exclude
+proper lines. For the upper bound enumerate all
+280 unordered proper zero-sum lines in $V$.
+Use Boolean $x_i$ for retaining point $i$, and
+for each line $(i,j,k)$ add $\neg x_i\vee\neg x_j\vee\neg x_k$.
+To exclude a cap of size at least 53 it suffices
+to show unsatisfiability when at most 35 of 88
+points are deleted. Introduce auxiliary $s_{ij}$
+for $1\le i\le88$, $1\le j\le\min(i,36)$.
+Clauses $x_i\vee s_{i1}$,
+$x_i\vee\neg s_{i-1,j-1}\vee s_{ij}$ for
+$j>1$ when defined, and
+$\neg s_{i-1,j}\vee s_{ij}$ when defined
+force $s_{ij}$ whenever at least $j$ of the
+first $i$ points are deleted, by induction on $i$.
+Add $\neg s_{88,36}$. Conversely, any choice
+with at most 35 deletions extends to the truth
+assignment of its actual cumulative thresholds.
+Thus the resulting CNF has exactly the desired
+existential projection on point variables.
+
+The companion verifier reconstructs this whole
+2626-variable, 5321-clause CNF byte-for-byte
+up to text line endings from the pinned source
+literals, without running their verifier or an
+external cardinality encoder.
+The privately retained, manifest-bound DRUP certificate terminates in the
+empty clause. An independent watched-literal
+checker validates every added clause by reverse
+unit propagation: assuming all its literals false
+gives a contradiction by unit propagation of
+previous clauses. Deletions are ignored, soundly,
+since retaining clauses only strengthens the
+premises of a RUP check and all retained clauses
+were already implied by the initial CNF.
+The verified empty clause therefore proves the
+initial formula unsatisfiable. The exact lower
+witness and upper certificate give 52.
+\end{proof}
+This is an optimum for one finite alphabet,
+not $V^n$, its asymptotic rate, arbitrary special
+alphabets, or the global cap-set constant.
+In particular it does not contradict the source
+sparse-word method, which exceeds the best
+single-letter cap power through grouped coding.
+
+
+\section*{Independent finite validation and public scope}
+For the label result the independent reverse-pivot dense row elimination reconstructs ranks 66 and 81, checks the full restriction image rank seven, and all 14 singleton extension matrices have rank 68 and nullity seven. All 128 omitted-point pairs were checked; the joint compatibility functional space has rank one. Enumerating all $3^8=6561$ possible labels in the kernel basis yields exactly 2187 fully extendable and 4374 failing every singleton extension. These counts refer to the fixed source labeling space only.
+
+For the cap result the independent exact lower witness has 52 points and all 1326 unordered pairs avoid a third point in it. The separately regenerated 2626-variable, 5321-clause CNF was checked against its exact privately retained source-specific version. The original solver-free watched-literal checker verified 51879 RUP additions and ignored 50138 deletions; an alternate Rust checker with different watch initialization and ordering verified the same trace, with 30909988 propagation events. Both verified the empty clause. Removing the threshold constraint invalidates the proof (the independent checker rejects at addition 15). All details are bound by the primary and independent seals in the accompanying source-provenance file; only aggregate numerical receipts are released.
+
+The portable generic checker and synthetic tests exercise the encoding and proof-checking rules without private source lines or solver proof data. They are not a substitute for the actual private source-specific replay. The 88-point cap optimum and 74-to-88 label dichotomy do not rule out replacing source points, new label partitions, higher-power codes, or a stronger cap-set asymptotic construction. No new Lean proof, external acceptance, priority, or numerical 4a improvement is claimed.
+\end{document}

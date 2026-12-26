@@ -1,0 +1,102 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\title{Exact Prime-Power Ordered-Interval Moment Profiles for Square-Difference Avoidance}
+\author{Alexander Stephen Donahue\\Independent Researcher, Spokane, Washington\\ORCID: 0009-0006-8168-9648}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the maximal size under a rank-height budget and maximal power moment of arbitrary ordered intervals on any odd-prime-power modular square digraph. For independent CRT products, the minimal rank height is exactly additive. These exact structural results extend an earlier six-fixed-Paley-chain obstruction to arbitrary component subsets, rank maps, and nonuniform intervals at arbitrary prime-power square moduli, within the specified moment construction. They do not bound the unrestricted integer square-difference-free extremal function from above.
+\end{abstract}
+\noindent MSC2020: 11B30, 05C20, 05C35, 11A07, 11B75.
+
+\section{Definitions and square relation}
+For an odd prime $p$ and integer $k\ge0$, let $G_{p,k}$ have vertex set $\mathbb Z/p^k\mathbb Z$ and a directed edge $x\to y$ if $x\ne y$ and $y-x$ is a square modulo $p^k$. The singleton at $k=0$ is a convention used for induction; the source ranked alphabet has modulus greater than one. On a nonempty subset $S$, let $H(S)$ be its minimal integer rank height, i.e. the smallest positive $h$ for which ranks in $\{0,\ldots,h-1\}$ strictly increase along every edge. A directed cycle makes this impossible; for an acyclic graph it equals the number of vertices in a longest directed path (rank each vertex by longest path ending there, minus one). Write $H(\varnothing)=0$.
+
+Let $F_{p,k}(h)$ be the largest cardinality for height at most an integer $h\ge0$. For $f\ge0$, let $M_{p,k}(f)$ maximize $\sum_{x\in S}w_x^f$ over intervals $[a_x,a_x+w_x]\subseteq[0,1]$, $w_x>0$, with all edges forcing $a_x+w_x\le a_y$. Empty set contributes zero; at $f=0$ each positive width contributes one and absent vertices contribute zero. Zero widths cannot be treated as occupied vertices. These are the source RankedAlphabet and OrderedIntervalAlphabet conditions, respectively (integer grid scaling in the latter is normalized to unit length).
+
+For $p\equiv3\pmod4$, let $\tau(p)$ be the maximum number of vertices in a transitive subtournament of the Paley tournament $G_{p,1}$. For $p\equiv1\pmod4$, let $a(p)$ be the independence number of the undirected Paley graph, which has both directed orientations for each square adjacency.
+
+\begin{lemma}
+For $k\ge2$, write $x=a+pb+p^2z$, $0\le a,b<p$. If low digits differ, the existence of a directed edge is exactly the square status of their directed difference mod $p$, independent of the higher digits. If low digits agree but second digits differ, neither edge is present. If both agree, the induced relation is exactly $G_{p,k-2}$ on $z$.
+\end{lemma}
+\begin{proof}
+A nonzero residue of valuation $v<k$ is square mod $p^k$ iff $v$ is even and its unit part is square mod $p$. Necessity follows by comparing valuations, and sufficiency follows by lifting a unit square root one power at a time: for $r^2\equiv u\pmod{p^j}$, replace $r$ by $r+tp^j$ and solve the linear congruence in $t$ using $2r$ invertible mod $p$. Multiply the lifted root by $p^{v/2}$. This also proves the final case after division by $p^2$. Distinct residues imply a nonzero residue difference, so zero is not an edge.
+\end{proof}
+
+\section{Exact height profile}
+\begin{theorem}
+For $h\ge1$,
+\[
+ F_{p,k}(h)=
+ \begin{cases}
+ p^{\lfloor k/2\rfloor}\min\{h,\tau(p)^{\lceil k/2\rceil}\},&p\equiv3\pmod4,\\
+ p^{\lfloor k/2\rfloor}a(p)^{\lceil k/2\rceil},&p\equiv1\pmod4.
+ \end{cases}
+\]
+For $h=0$ the value is zero.
+\end{theorem}
+\begin{proof}
+At $k=0$ the claim is immediate. At $k=1$, an acyclic tournament is transitive and has height equal to its cardinality. In the reciprocal graph a rankable subset must be independent, with height one. For general $k\ge2$, partition by low digit $a$, then by second digit $b$. For $p\equiv3\pmod4$ the occupied low digits must form a transitive tournament: otherwise a directed cycle of occupied representatives is a cycle in the full graph. Distinct low-digit classes have every cross edge in the transitive order. Within a low-digit class, its $p$ second-digit fibers have no cross edges, and the internal height is their maximum. Hence the total height equals the sum of the internal maximum heights $h_a$. Both directions follow by concatenating longest paths across ordered low digits, and by stacking optimal ranks. The exact recurrence is
+\[
+ F_{p,k}(h)=p\max_{1\le t\le\tau,\ h_a\ge1,\ \sum_{a=1}^t h_a\le h}
+ \sum_{a=1}^t F_{p,k-2}(h_a).
+\]
+The factor $p$ is attained by repeating an optimal fiber in each of the $p$ parallel second-digit positions. Let $T=\tau^{\lceil(k-2)/2\rceil}$. Induction reduces the sum to $\sum \min(h_a,T)$; its maximum is $\min(h,\tau T)$, attained by allocating positive integer budgets at most $T$ to sufficiently many of the low-digit classes. For the reciprocal graph, the occupied low classes form an independent set of size at most $a(p)$, with no cross edges. The height is the maximum internal height, so the exact recurrence is $F_{p,k}(h)=p a(p)F_{p,k-2}(h)$. The stated formulas follow.
+\end{proof}
+
+\section{Exact moment capacity}
+\begin{theorem}
+For every real $f\ge0$,
+\[
+ M_{p,k}(f)=
+ \begin{cases}
+ p^{\lfloor k/2\rfloor}\tau(p)^{\lceil k/2\rceil\max(1-f,0)},&p\equiv3\pmod4,\\
+ p^{\lfloor k/2\rfloor}a(p)^{\lceil k/2\rceil},&p\equiv1\pmod4.
+ \end{cases}
+\]
+\end{theorem}
+\begin{proof}
+Positive widths imply a directed cycle is impossible: summing the edge inequalities along a cycle would give a sum of positive widths at most zero. At $k=0$ one interval of length one attains the value. At $k=1$ in the tournament case, the occupied low classes are transitive, and total widths are at most one. In general each occupied low-digit class has a span from the smallest left endpoint to the largest right endpoint of its intervals, of length $L_a>0$. All cross edges between distinct occupied low-digit classes force their spans to be sequential, disjoint except possibly endpoints, hence $\sum_aL_a\le1$. Within each span, the second-digit classes are $p$ parallel copies of the smaller graph. Rescaling each to length one shows contribution at most $pM_{p,k-2}(f)L_a^f$. For $0<f<1$, concavity gives $\sum_aL_a^f\le t^{1-f}$ at $t$ classes, attained by equal lengths $1/t$ and no gaps; take $t=\tau$. For $f=0$ the sum is $t$ and all classes may be occupied. For $f\ge1$, $L_a^f\le L_a$, so the sum is at most one; choose one low class and span one. Product of optimal smaller alphabets with these parallel fibers and sequential spans attains the upper bound. At $k=1$ the same argument has no factor $p$ and no recursive fibers. For $p\equiv1\pmod4$, reciprocal edges restrict occupied low digits to an independent set, and all chosen low classes are parallel. Reuse the unit span in each of $a(p)$ low classes and each of $p$ second-digit fibers. This is optimal by restriction and induction. These constructions contain widths equal to one in some cases; a source theorem additionally requiring widths strictly below one has no larger supremum.
+\end{proof}
+
+For completeness, $a(p)\le\sqrt p$ when $p\equiv1\pmod4$. Let $Q_{xy}=\chi(y-x)$ where $\chi$ is the quadratic character, zero at zero. $Q$ is real symmetric, $Q\mathbf1=0$, and $Q^2=pI-J$. The off-diagonal character correlation is $-1$: after shifting and scaling, count $u^2=t(t-1)$ as $p-1$ solutions via $(2t-1-2u)(2t-1+2u)=1$; the diagonal is $p-1$. For an independent set of size $s$, $\mathbf1_S^TQ\mathbf1_S=-s(s-1)$. Subtracting the mean and applying the operator norm $\sqrt p$ on the orthogonal complement yields $s(s-1)\le\sqrt p(s-s^2/p)$, hence $s\le\sqrt p$. Thus an arbitrary rankable alphabet in a single $p\equiv1\pmod4$ square prime-power base has size at most $b^{3/4}$. For $p\equiv3\pmod4$ the exact height tradeoff implies a single component's reverse-rank exponent is at most $2/3$ in square base: $Q\le p^m\min(h,\tau^m)$ implies $Q^3\le(p^{2m}h)^2$, using $\tau\le p$ and splitting $h\le p^m$ or $h\ge p^m$. These are modular architecture bounds, not bounds for arbitrary integer sets.
+
+\section{CRT rank and six-prime barrier}
+\begin{theorem}
+For pairwise coprime moduli $b_i>1$ and nonempty subsets $S_i$, the square digraph on their full CRT Cartesian product is rankable iff every factor is rankable. Its minimal height is exactly $1+\sum_i(H(S_i)-1)$.
+\end{theorem}
+\begin{proof}
+A difference is a square modulo $\prod b_i$ iff it is a square modulo every $b_i$, by CRT on roots. Equality in other coordinates contributes zero, which is a square. Each factor edge lifts with all other coordinates fixed, so cycles lift and longest paths can be concatenated one coordinate at a time. This proves the lower bound on height. For the upper bound, sum minimal factor ranks. Every distinct directed edge has at least one changed coordinate, where the rank increases strictly, and no changed coordinate can decrease. This is the matching feasible rank. The argument applies to full Cartesian products only; proper selected subsets can break the concatenated paths.
+\end{proof}
+
+Let the allowed primes be $3,7,11,31,59,103$. Exact finite recursion gives their respective $\tau$ values $2,3,4,7,9,11$: for any nonempty candidate set $U$ the greatest transitive length $L(U)$ equals $1+\max_{v\in U} L(U\cap N^+(v))$, with $L(\varnothing)=0$. A maximum chain of size at least two can be translated and multiplied by the inverse of its first square difference so first two vertices are $0,1$. The search is therefore exact on $N^+(0)\cap N^+(1)$; no numeric-order restriction is permitted. The accompanying exact bitset replay checks witnesses and exhaustive recursion, with pruning only by the number of remaining vertices.
+
+Reuse the previous exact six-chain powered certificates, with $u=187,v=250,L=47,w_i=(14,8,9,8,5,3)$. They give
+\[
+ (p_i\tau_i)^{vL}\le(p_i^2)^{uL}\tau_i^{uw_i},
+ \qquad \sum_iw_i=L.
+\]
+These can be verified directly by integer powers. For any square prime-power base $b_i=p_i^{2m_i}$, exact rank profile implies $Q_i\le p_i^{m_i}\min(h_i,\tau_i^{m_i})$. Since $vL>uw_i$, the powered inequality at maximum height implies $Q_i^{vL}\le b_i^{uL}h_i^{uw_i}$ also for smaller or larger heights. For a full independent CRT product with actual minimal height $H\ge h_i$ (choose each $h_i$ minimal), multiply inequalities to get $Q^{vL}\le B^{uL}H^{uL}$, so $Q^v\le(BH)^u$. This extends the earlier fixed-chain barrier to all arbitrary component subsets and all rerankings of their full CRT product.
+
+More strongly, consider Naslund's source interval-moment sufficient criterion for some $\alpha\ge187/250$:
+\[
+ Z_{f_i}(C_i)\ge b_i^\alpha,\qquad f_i\ge0,\quad \sum_i f_i>\alpha.
+\]
+For each active modulus $m_i\ge1$ the exact moment capacity at $f_i\ge1$ is only $p_i^{m_i}<b_i^\alpha$, so $f_i<1$. At $f_i<1$ its upper moment is $(p_i\tau_i^{1-f_i})^{m_i}$. Taking logarithms in the exact powered certificates yields
+\[
+ \log p_i+(1-uw_i/(vL))\log\tau_i\le (2u/v)\log p_i.
+\]
+Thus $f_i\le uw_i/(vL)$ for every active component, since $\log\tau_i>0$ and $\alpha\ge u/v$. Consequently $\sum_i f_i\le u/v\le\alpha$, contradiction. Omitting some primes cannot help. This closes the arbitrary nonuniform prime-power interval route for precisely the six fixed primes, not composite-component schedules with genuinely correlated CRT choices, the binary case, variable prime mixtures, or arbitrary integer square-difference avoidance. No improved numerical bound or global upper bound is asserted.
+
+\section{Source and reproducibility}
+The actual RankedAlphabet and OrderedIntervalAlphabet are in the pinned \href{https://github.com/0thernes/erdos-142-dp1-behrend-sarkozy-crt-ag3-and-sa-duals/blob/416486b01fa50e87ffe1b598c9950ddb176c395f/Wave8Crowns/SarkozyIntervalMomentCRT.lean}{Lean source, lines 67--90 and 721--740}. The actual all-scale moment criterion appears in the pinned \href{https://github.com/0thernes/erdos142-sarkozy-4b-record/blob/9ad73e0908d0034d562f1b952fc0cb7c3eb7cae8/paper/CompositeBound.tex#L209}{CompositeBound.tex, lines 209--211}. Full content pins occur in the companion README. Credit Eric Naslund for interval-moment CRT and Paley-chain architecture. The prior six-fixed-chain powered weights are reused rather than optimized.
+
+The portable standard-library Python programs independently check small exact induced-graph height profiles, arbitrary subsets, actual extremizers, product heights by direct modular square tests, character correlations, finite width-vector moment optimization, and exact $\tau$ search and powered inequalities. They are computational controls, not the proof of the universal theorem. No new Lean process was launched.
+\end{document}
+
+

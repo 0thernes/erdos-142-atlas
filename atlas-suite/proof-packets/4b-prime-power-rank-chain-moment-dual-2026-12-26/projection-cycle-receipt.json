@@ -1,0 +1,48 @@
+{
+  "q215": {
+    "commit": "9ad73e0908d0034d562f1b952fc0cb7c3eb7cae8",
+    "path": "q215_kikuchi_d6.json",
+    "git_blob": "c18eb420612a74c917247805fc3e0937d5f56cae",
+    "sha256": "51a59b80579860c8f32cbb1dbbcd029a4c7cf5e18c80e4bf2dda7c57048f908b",
+    "kernel_vertices": 17,
+    "forward_edges": 78,
+    "projection_cycles": [
+      {
+        "prime": 5,
+        "distinct_projections": 5,
+        "cycle_length": 2,
+        "cycle_indices_sorted_projection": [
+          0,
+          1
+        ]
+      },
+      {
+        "prime": 43,
+        "distinct_projections": 16,
+        "cycle_length": 3,
+        "cycle_indices_sorted_projection": [
+          0,
+          6,
+          1
+        ]
+      }
+    ]
+  },
+  "q437": {
+    "source_manifest_sha256": "b76db348417f10a2ebeafe660dca21ec843dcd38390306fd6dfadf7c805e60fe",
+    "base_certificate_sha256": "3d6afa054a55a1897260d25d89c5289cc967a2f417ab7eada412e62555fa0140",
+    "projection_cycles": [
+      {
+        "prime": 19,
+        "distinct_projections": 380,
+        "cycle_length": 3
+      },
+      {
+        "prime": 23,
+        "distinct_projections": 143,
+        "cycle_length": 3
+      }
+    ]
+  },
+  "scope": "Historical exact source audit receipt only. Private q437 rows and row locators omitted; no new source-tree replay."
+}

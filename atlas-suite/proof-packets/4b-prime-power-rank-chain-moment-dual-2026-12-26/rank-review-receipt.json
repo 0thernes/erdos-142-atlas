@@ -1,0 +1,144 @@
+{
+  "status": "PASS",
+  "primary_manifest": "1d103f91cca65e6dd62bd3a145c940382cb761998c523242d59043002249a004",
+  "source_git_objects": 4,
+  "prior_manifest_trees": 2,
+  "tournament_recursion": [
+    {
+      "p": 3,
+      "tau": 2,
+      "unpruned_memo_states": 1
+    },
+    {
+      "p": 7,
+      "tau": 3,
+      "unpruned_memo_states": 2
+    },
+    {
+      "p": 11,
+      "tau": 4,
+      "unpruned_memo_states": 3
+    },
+    {
+      "p": 31,
+      "tau": 7,
+      "unpruned_memo_states": 18
+    },
+    {
+      "p": 59,
+      "tau": 9,
+      "unpruned_memo_states": 132
+    },
+    {
+      "p": 103,
+      "tau": 11,
+      "unpruned_memo_states": 1194
+    }
+  ],
+  "subset_controls": 10920,
+  "profiles": [
+    {
+      "p": 3,
+      "k": 1,
+      "valid": 7,
+      "max": 2
+    },
+    {
+      "p": 3,
+      "k": 2,
+      "valid": 169,
+      "max": 6
+    },
+    {
+      "p": 5,
+      "k": 1,
+      "valid": 11,
+      "max": 2
+    },
+    {
+      "p": 7,
+      "k": 1,
+      "valid": 50,
+      "max": 3
+    },
+    {
+      "p": 11,
+      "k": 1,
+      "valid": 232,
+      "max": 4
+    },
+    {
+      "p": 13,
+      "k": 1,
+      "valid": 79,
+      "max": 3
+    }
+  ],
+  "width_vectors": 56801,
+  "moment": [
+    {
+      "p": 3,
+      "k": 1,
+      "D": 2,
+      "feasible": 10,
+      "maxima": [
+        2,
+        2,
+        4,
+        2
+      ]
+    },
+    {
+      "p": 3,
+      "k": 2,
+      "D": 2,
+      "feasible": 226,
+      "maxima": [
+        6,
+        6,
+        12,
+        6
+      ]
+    },
+    {
+      "p": 5,
+      "k": 1,
+      "D": 3,
+      "feasible": 61,
+      "maxima": [
+        2,
+        6,
+        18,
+        2
+      ]
+    },
+    {
+      "p": 7,
+      "k": 1,
+      "D": 3,
+      "feasible": 106,
+      "maxima": [
+        3,
+        3,
+        9,
+        3
+      ]
+    },
+    {
+      "p": 3,
+      "k": 2,
+      "D": 8,
+      "feasible": 2107,
+      "maxima": [
+        6,
+        24,
+        96,
+        12
+      ]
+    }
+  ],
+  "modular_valuation_checks": 22164,
+  "CRT_controls": 720,
+  "character_correlations": 2693,
+  "scope": "Exact rank and moment profiles, fixed six full Cartesian square-prime-power bases only, no global integer upper or Lean."
+}

@@ -1,0 +1,140 @@
+{
+  "counterexample-controls.py": {
+    "cubic_histogram": {
+      "0": 1,
+      "1": 31,
+      "3": 31,
+      "2": 31,
+      "4": 31
+    },
+    "third_difference": 15625,
+    "small_graph_ordered_AP": 125,
+    "hyperbolic_controls": [
+      [
+        1,
+        9
+      ],
+      [
+        2,
+        145
+      ],
+      [
+        3,
+        3225
+      ]
+    ],
+    "parameter_checks": 129168,
+    "sampled_max_error_t3_exact": "1136868377216160287857055664062500/17763568394002504587173461914062501",
+    "exact_identity_tests": 30,
+    "residual_budget_ratios": [
+      [
+        0,
+        "875/2"
+      ],
+      [
+        1,
+        "21875/2"
+      ],
+      [
+        2,
+        "546875/2"
+      ],
+      [
+        3,
+        "13671875/2"
+      ],
+      [
+        4,
+        "341796875/2"
+      ],
+      [
+        5,
+        "8544921875/2"
+      ],
+      [
+        6,
+        "213623046875/2"
+      ],
+      [
+        7,
+        "5340576171875/2"
+      ],
+      [
+        8,
+        "133514404296875/2"
+      ],
+      [
+        9,
+        "3337860107421875/2"
+      ],
+      [
+        10,
+        "83446502685546875/2"
+      ],
+      [
+        11,
+        "2086162567138671875/2"
+      ],
+      [
+        12,
+        "52154064178466796875/2"
+      ],
+      [
+        13,
+        "1303851604461669921875/2"
+      ],
+      [
+        14,
+        "32596290111541748046875/2"
+      ],
+      [
+        15,
+        "814907252788543701171875/2"
+      ],
+      [
+        16,
+        "20372681319713592529296875/2"
+      ],
+      [
+        17,
+        "509317032992839813232421875/2"
+      ],
+      [
+        18,
+        "12732925824820995330810546875/2"
+      ],
+      [
+        19,
+        "318323145620524883270263671875/2"
+      ],
+      [
+        20,
+        "7958078640513122081756591796875/2"
+      ]
+    ],
+    "scope": "Finite arithmetic controls only; universal rank-filter and residual proof analytic."
+  },
+  "support-controls.py": {
+    "complex_permuted_CS_controls": 288,
+    "constant_equality": true,
+    "density_mass_controls": 5,
+    "hidden_graph_escape_controls": 1100,
+    "inverse_ceiling_controls": 44,
+    "mixed_rank_budget_controls": 5050,
+    "one_sided_mass_controls": 1215,
+    "rank_drop_controls": 1050,
+    "scope": "support-sensitive residual; strengthened rank-adaptive spread tiny epsilon, no polylog or global claim",
+    "source_commit": "1a96242e3076355162e8c8a36a5cefbeb871a871",
+    "source_pins_recorded_not_rechecked": {
+      "M03Effective/BSGAndRuzsaFreiman.lean": "103747d01d265b816c1a7c61656f745fe39e84b9ac3d36e562cba7252adaf28f",
+      "M03Effective/DarbouxSymplecticTwirl.lean": "6eef4db68878e61372542c2eab6522b1eb5f7b04988d32fc8c8c55309b1f5c18",
+      "M03Effective/F5Vec.lean": "e689a9404cf28cf3914b967f258de641ed6991fef888064f8eebcbc612140d3d"
+    }
+  },
+  "independent-controls.py": {
+    "density_power_controls": 5050,
+    "independent_gaussian_integer_permuted_CS": 744,
+    "rank_budget_controls": 19900,
+    "stronger_graph_affine_escape_controls": 2100
+  }
+}

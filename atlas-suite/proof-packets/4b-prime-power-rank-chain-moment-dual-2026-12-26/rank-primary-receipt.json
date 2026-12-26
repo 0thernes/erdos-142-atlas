@@ -1,0 +1,187 @@
+{
+  "taus": [
+    {
+      "p": 3,
+      "tau": 2,
+      "witness": [
+        0,
+        1
+      ],
+      "states": 1
+    },
+    {
+      "p": 7,
+      "tau": 3,
+      "witness": [
+        0,
+        1,
+        2
+      ],
+      "states": 2
+    },
+    {
+      "p": 11,
+      "tau": 4,
+      "witness": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "states": 3
+    },
+    {
+      "p": 31,
+      "tau": 7,
+      "witness": [
+        0,
+        1,
+        8,
+        5,
+        2,
+        9,
+        10
+      ],
+      "states": 8
+    },
+    {
+      "p": 59,
+      "tau": 9,
+      "witness": [
+        0,
+        1,
+        20,
+        29,
+        27,
+        21,
+        46,
+        49,
+        36
+      ],
+      "states": 61
+    },
+    {
+      "p": 103,
+      "tau": 11,
+      "witness": [
+        0,
+        1,
+        29,
+        92,
+        2,
+        61,
+        17,
+        30,
+        93,
+        18,
+        19
+      ],
+      "states": 760
+    }
+  ],
+  "small": [
+    {
+      "p": 3,
+      "k": 1,
+      "acyclic_subsets": 7,
+      "profile": [
+        0,
+        1,
+        2,
+        2
+      ]
+    },
+    {
+      "p": 3,
+      "k": 2,
+      "acyclic_subsets": 169,
+      "profile": [
+        0,
+        3,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ]
+    },
+    {
+      "p": 5,
+      "k": 1,
+      "acyclic_subsets": 11,
+      "profile": [
+        0,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "p": 7,
+      "k": 1,
+      "acyclic_subsets": 50,
+      "profile": [
+        0,
+        1,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "p": 11,
+      "k": 1,
+      "acyclic_subsets": 232,
+      "profile": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "p": 13,
+      "k": 1,
+      "acyclic_subsets": 79,
+      "profile": [
+        0,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    }
+  ],
+  "extremizer_checks": 67,
+  "max_extremizer_size": 216,
+  "random_subset_height_checks": 4000,
+  "CRT_product_height_checks": 600,
+  "Paley_character_correlations": 33563,
+  "partial_height_power_checks": 106,
+  "scope": "Exact graph and arithmetic controls; all-scale profile and additive CRT minimal-height proof in note. No actual integer 4b upper or new global lower."
+}

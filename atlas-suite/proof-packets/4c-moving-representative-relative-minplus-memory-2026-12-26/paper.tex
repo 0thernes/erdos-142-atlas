@@ -1,0 +1,316 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,geometry}
+\geometry{margin=.83in}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\title[Moving lifts and relative memory]{Moving representatives and signed relative memory for deterministic torus towers}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\thanks{ORCID 0009-0006-8168-9648. AI-assisted mathematical reconstruction and exact independent audit.}
+\subjclass[2020]{11B25,11B30,28A75,05D40}
+\date{26 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Three independently reviewed geometric transfer mechanisms are combined: compact localization for moving real lifts of history-fixed circle maps, convex relative-head memory with a signed matrix, and nonconvex min-plus compensation. We also give an exact piecewise-affine min-plus example, including a counterexample to midpoint substitution. These are sufficient conditions for a fixed-dimensional construction, not a new volume-rate certificate, global asymptotic improvement, or Lean theorem.
+\end{abstract}
+
+\section{Moving unique representatives}
+\begin{theorem}
+In the compact transformed-prefix mesh transfer,
+replace each standard real representative by a
+finite Borel real lift of the same history-fixed
+nonzero scalar integer affine torus map. Require that
+for actual APs with common preceding ordinary
+history and common preceding real lifts, the current
+integer real carry is never negative; if the current
+lifts also agree, their ordinary labels agree.
+Then the identical fixed-dimensional volume-to-4c
+bound holds. In particular deterministic vector/cone
+sum-state towers with the amended Borel hypothesis
+may select their unique real representative from
+the moving arc $(p,p+3/4)$, with the same low/high
+subinterval restrictions and state bounds, without
+any fixed representative seam clipping.
+\end{theorem}
+\begin{proof}
+Fix dimension $D$ and desired volume $0<v<|X|$.
+There are finitely many ordinary histories.
+Remove null preimages of all standard representative
+seams using the nonzero scalar maps.
+For each row on each history, the real lift differs
+from its ordinary $[0,1)$ representative by a
+Borel integer-valued sheet number. For a sufficiently
+large finite integer bound, trim the sheet numbers
+to that bound in all rows with total retained
+measure still above $v$: the increasing truncations
+exhaust every finite real lift. Refine the history
+partition by these finitely many sheet numbers.
+Inner regularity gives compact cores with total
+measure above $v$. On each core the real lifts are
+continuous (ordinary maps avoid seams and sheet
+numbers are fixed). Translate all real lifts by
+one common real constant to put them in a bounded
+nonnegative interval; carries and equality are
+unchanged.
+
+For each triple of cores, physical torus APs form
+a compact set. For row $i$ with common earlier
+ordinary history, consider the subset where the
+current real carry is negative. It is compact,
+because the common affine map makes the real
+defect an integer and it is bounded and continuous.
+The common-prefix span is strictly positive there
+by the hypothesis, hence has a positive minimum.
+Current ordinary label disagreement similarly implies
+a positive minimum of maximum prefix/current spans,
+using continuity and label-fixed cores.
+Choose a common mesh diameter below all these
+positive minima and below $1/2$. Trim small
+neighborhoods of the finitely many real mesh
+boundary preimages, preserving volume above $v$.
+These preimages are null by the history-fixed
+nonzero multiplier (a real level maps to a single
+torus level). Refine ordinary labels by mesh cells.
+Integer sheet numbers are used for compactness only,
+not required as extra differing labels.
+
+Before a first differing refined label, the current
+mesh span is less than $1/2$, so the carry is zero.
+At the first difference, common-prefix closeness
+excludes every negative integer carry; any positive
+carry $c\ge1$ yields square defect
+\[
+ (r_x-r_z)^2/2+2c r_y+c^2/2\ge1/2
+\]
+in the translated nonnegative lifts. Zero-carry
+ordinary or mesh disagreement gives positive
+uniform square defect by compactness and mesh
+separation. Later defects are uniformly bounded
+because lifts are bounded; geometric row weights
+make the first positive defect dominate their tail.
+If the total defect is sufficiently small, all
+refined histories agree and each transformed
+step has magnitude $O(\sqrt s)$, where $s$ is
+the defect. The history-fixed nonzero scalar
+integer map sends physical steps to transformed
+steps; their preimages of short arcs have Haar
+measure $O(\sqrt s)$ in each coordinate.
+A finite history union yields $O(s^{D/2})$.
+Thus the same random affine score-bin/deletion
+transfer proves the bound
+$2\sqrt{(2/D)\log_2(1/v)}$.
+
+For the vector/cone tower, select each head
+unique real lift in $(p,p+3/4)$ of its fixed
+shifted torus coordinate. This is Borel, e.g.
+choose the unique integer translate of the
+standard representative satisfying the strict
+interval test; the at-most-one property follows
+from interval length below one. Keep the original
+low/high subintervals, endpoint $U$, state
+admissibility and fixed high shifted map
+$w\mapsto1/2-2w$ modulo one. All Haar volume
+integrals are the real interval lengths, since
+the lift projection is injective on the arc.
+The original positive-target proof uses
+$\sum p_i\ge0$, $\sum U_i\le3/2$ only, not a
+fixed seam. At actual AP with common previous
+lifts and histories, the deterministic state
+is common, so all three current real lifts
+lie in the same arc of width $3/4$.
+Their integer carry has absolute value less
+than $3/2$, so only $-1,0,1$ occur; the negative
+case is excluded by the same low-low-high
+sum-state invariant. The label is uniquely
+determined by the strict real branch intervals.
+Terminal lifts remain in $(1/6,1/2)$.
+Hence both generalized mesh hypotheses hold.
+\end{proof}
+This removes an artificial clipping restriction from the
+proof architecture, not any actual previously certified
+rate bottleneck. No rate gain is claimed. The source
+vector/cone theorem's Borel memory qualification and all
+other positivity and finite-depth transfer constraints
+remain mandatory.
+
+\section{Relative convex signed memory}
+\begin{theorem}
+Use a bounded Borel deterministic state domain $D$,
+root $(0,0)$, state $(x,h)\in\mathbb R^r\times\mathbb R^s$,
+and the shifted physical convention of the vector/cone
+tower. The Borel endpoints satisfy
+\[
+ p(x,h)\ge\ell\cdot x+\alpha\cdot h,\quad
+ U(x,h)\le1/2+u\cdot x-\beta\cdot h,
+ \qquad \alpha,\beta\ge0.
+\]
+Put $r_0=w-p(x,h)$ for the relative head.
+Low and high have respectively $r_0\in(0,1/2)$
+and $r_0\in(1/2,3/4)$, with $w<U$.
+One may use either the original fixed seam or the
+moving representative arcs with its local gate proof.
+Let each component of $F:(0,1/2)\to\mathbb R^s$
+be finite convex and satisfy
+$F_j(r_0)\ge\kappa_j(1/6-r_0)$, $\kappa_j\ge0$.
+Let $B$ be any real $s\times s$ matrix with
+$B+\kappa\alpha^{\mathsf T}$ entrywise nonnegative.
+The child state maps are
+\[
+ S_L=(Mx+b(w-1/6),Bh+F(r_0)),\qquad
+ S_H=(-2Mx-2b(w-2/3),-2Bh-2F(r_0-1/2)).
+\]
+Accept only when the child state belongs to $D$.
+Use identity low tails, fixed high transformed map
+$w\mapsto1/2-2w\pmod1$, and terminal interval
+$(1/6,1/2)$. Then the same positive-target and
+local negative-carry gates hold, so any
+proved positive volume eigenfunction bound yields
+the fixed-dimensional transfer theorem.
+\end{theorem}
+\begin{proof}
+Assume triple states with $\sum x_i=0$, $\sum h_i\ge0$.
+Their endpoints give $\sum p_i\ge0$, $\sum U_i\le3/2$.
+Every head sum lies strictly between $0,3/2$.
+Modulo-one target $1/2$ forces actual sum $1/2$;
+a high head would force sum $>1/2$. Thus all low,
+$\sum r_{0,i}=1/2-\sum p_i$, and the next $x$ sum
+is zero. The next $h$ sum satisfies componentwise
+\begin{align*}
+ \sum h_i'&=B\sum h_i+\sum F(r_{0,i})\\
+ &\ge B\sum h_i+\kappa\sum p_i\\
+ &\ge (B+\kappa\alpha^{\mathsf T})\sum h_i\ge0.
+\end{align*}
+No convexity of the endpoint policy is used. The
+terminal interval excludes the positive target,
+giving induction.
+
+At common-state actual AP, negative carry forces
+both endpoints low and midpoint high, with
+$r_x+r_z=2r_y-1$ as in the base construction.
+The transformed suffix is an all-positive target
+$1/2$ modulo one. The linear $x$ terms cancel to
+zero, and
+\[
+ \sum h_i'=F(r_x)+F(r_z)-2F(r_y-1/2)\ge0
+\]
+by componentwise convexity at the exact average.
+The $B$ terms cancel regardless of sign. Thus the
+positive-target induction forbids the negative carry.
+Previous equal real lifts and ordinary histories give
+common state by determinism. Labels are unique at
+each allowed head; Borel measurability follows
+because finite convex functions on the open interval
+are continuous and all other maps Borel. The original
+compact-mesh (or moving-lift) theorem applies.
+
+In particular scalar $F(r)=1/6-r$ permits any
+$B\ge-\alpha$ rather than $B\ge0$. The memory is
+updated from relative heads even when the lower
+endpoint policy is nonlinear and discontinuous.
+More generally convex hinges may be added to the
+supporting affine function (e.g. nonnegative
+multiples of $(r-r_*)_+$); the cone proof remains
+exact. This is new sufficient flexibility relative
+to the absolute-memory proof, not a claim of
+universal necessity or a stronger numerical rate.
+\end{proof}
+
+\section{Nonconvex min-plus compensation}
+\begin{theorem}
+Retain the relative-cone tower with Borel endpoints and
+$B+\kappa\alpha^{\mathsf T}\ge0$ entrywise.
+Let each $q_j:[0,1/2]\to\mathbb R$ be continuous
+(not necessarily convex or nonnegative). Assume
+\[
+ \sum_{i=1}^3q_j(r_i)\ge0
+ \quad(0\le r_i\le1/2,\quad \sum_i r_i\le1/2).
+\]
+Define $Q_j(s)=\min_{0\le t\le s}
+(q_j(t)+q_j(s-t))$ for $s\in[0,1/2]$.
+Replace the low memory update by
+$Bh+\kappa(1/6-r)+q(r)$ and high memory update by
+$-2Bh+2\kappa(r-2/3)-Q(2r-1)$.
+The original relative-cone positive-target and
+negative-carry gates still hold.
+\end{theorem}
+\begin{proof}
+For a positive-target triple all heads low and
+$\sum r_i=1/2-\sum p_i\le1/2$.
+Then
+\[
+ \sum h_i'=B\sum h_i+\kappa\sum p_i+\sum q(r_i)
+ \ge(B+\kappa\alpha^{\mathsf T})\sum h_i\ge0.
+\]
+At common-state negative split, low endpoint relative
+heads $r_x,r_z$ sum to $2r_y-1$, which lies in $(0,1/2)$.
+The $B$ and affine $\kappa$ terms cancel exactly.
+What remains in each component is
+$q_j(r_x)+q_j(r_z)-Q_j(r_x+r_z)\ge0$.
+Thus the prior target invariant and terminal
+contradiction apply. $Q_j$ is continuous: write its
+minimum as over $t=su$, $u\in[0,1]$, and use uniform
+continuity of the integrand in $(s,u)$ on the compact
+rectangle. Borel state updates follow and the
+compact-mesh transfer's hypotheses are unchanged.
+\end{proof}
+\section{Exact finite polyhedral design}
+For rational continuous piecewise-affine $q$,
+the triple constraint is a finite rational set:
+partition the closed tetrahedron
+$\{r\in[0,1/2]^3:\sum r_i\le1/2\}$ by all
+coordinate knot planes. On each cell the score
+sum is affine, so its minimum is at a vertex.
+Every vertex either has all three coordinates knots
+or two knot coordinates and third determined by
+$\sum r_i=1/2$. Test all such feasible vertices.
+
+At fixed $s$, $q(t)+q(s-t)$ is affine between the
+endpoints $0,s$, knot locations in $[0,s]$ and
+reflected knots $s-k$ in $[0,s]$. Hence its minimum
+is at one of these finitely many candidates.
+Over $s\in[0,1/2]$, each candidate is piecewise
+affine on finitely many rational interval domains
+(the knots and their sums suffice for changes of
+its affine formula). Split further at pairwise
+intersection points to obtain the exact rational
+piecewise-affine lower envelope. Importantly this
+is a minimum over allocations, not $2q(s/2)$,
+which is valid only with a separate Jensen
+condition.
+For example add to $1/6-r$ a nonnegative triangular
+bump with value $1/10$ at $r=1/6$ and zero outside
+$[1/12,1/4]$, linear on either side. The triple
+constraint follows from the affine support, but
+$q(1/12)+q(1/4)=0<2q(1/6)=1/5$,
+so naive midpoint substitution fails at $s=1/3$.
+This nonconvex design is safe with the specified
+min-plus compensation. No rate gain claimed.
+
+
+\section{Exact independent min-plus envelope}
+For the triangular-bump example above, write
+\[
+ q(t)=1/6-t+\frac65\max\{0,\min(t-1/12,1/4-t)\}.
+\]
+Then its entire allocation minimum is
+\[
+ Q(s)=1/3-s+\frac65\max\{0,\min(s-1/6,1/4-s)\},
+ \qquad 0\le s\le1/2.
+\]
+Indeed, to certify the lower bound, partition the triangle $x,y\ge0$, $x+y\le1/2$ by the $q$ knot lines for $x,y$ and the sum-level lines $x+y\in\{0,1/6,5/24,1/4,1/2\}$. On every clipped polygon the difference between $q(x)+q(y)$ and the displayed function of $x+y$ is affine. The independent exact verifier enumerates the polygon vertices as intersections of pairs of boundary lines and checks all 99 vertex occurrences (28 distinct, 36 nonempty cells), so the lower inequality holds throughout. To attain it, choose respectively
+\[
+ t=s/2,\qquad t=1/12,\qquad t=0,\qquad t=0
+\]
+on the four successive intervals with the displayed breakpoints. On each interval the selected $t$ and $s-t$ stay in fixed affine pieces of $q$ and endpoint equality gives equality throughout. In particular $Q(1/3)=0$, whereas $2q(1/6)=1/5$. Thus the naive Jensen replacement does not give the required safe compensation for this nonconvex function.
+
+\section*{Evidence and limits}
+\raggedright
+The prior compact mesh theorem is pinned by manifest
+\texttt{d899f095644f712a}\allowbreak\texttt{6ce08c608ea4f29b}\allowbreak\texttt{d4b1e763c16ef8ad}\allowbreak\texttt{d624d0dfaa29bbfe}.
+The input vector/cone theorem is bound by manifest
+\texttt{c6a06da9663e8a6b}\allowbreak\texttt{8ff7bd0e6ed88720}\allowbreak\texttt{7142ae642c1a1d4e}\allowbreak\texttt{007c7fb87f916e0b}
+with its required Borel amendment
+\texttt{84677f985fd90de7}\allowbreak\texttt{b97ce3a646230947}\allowbreak\texttt{abd2046f3ebbc71a}\allowbreak\texttt{b714058d9caf0e5a}.
+The three primary proof bodies and independent arithmetic checks have separate manifests in the companion source-provenance file. The public portable verifier runs exact mathematical controls, not a private source or Lean kernel replay. These are sufficient local gates and transfer hypotheses only; an improved physical all-depth volume witness is still required. No improved coefficient, priority, or global closure is claimed.
+\end{document}

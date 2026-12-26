@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "primary_manifest": "f7a283758c0e9a22c1fb74949d051d9054f3b66521cdce688503e940d2bce310",
+  "mixed_signed_individual_state_controls": 6699,
+  "exact_convex_quadratic_Jensen_controls": 595,
+  "corrected_matrix_negative_control": true,
+  "scope": "Actual relative heads, nonnegative corrected matrix sufficient; no necessity, numerical gain or Lean."
+}

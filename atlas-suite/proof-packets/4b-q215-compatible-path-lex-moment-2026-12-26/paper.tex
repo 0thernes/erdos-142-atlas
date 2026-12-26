@@ -1,0 +1,93 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Compatible-Path Tensor Covers for the $(5,43)$ Modular Word Moment}
+\author{Alexander Stephen Donahue\\Independent Researcher, Spokane, Washington\\ORCID: 0009-0006-8168-9648}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the actual 17-letter $(5,43)$ low-word kernel in the computational S\'ark\H{o}zy lower-bound source, we give a tensorizable path-distribution upper certificate that respects first-difference carries even though both prime projections have cycles. Explicit one- and two-letter-block rational path distributions bound all depths of the fixed full word family and arbitrary interval widths. A simple independent product lower schedule provides a component-level bracket. Neither result improves or disproves the existing global 4b bound.
+\end{abstract}
+\noindent MSC2020: 05C20, 05C35, 11A07, 11B30, 90C25.
+
+\section{Source and exact word relation}
+The source is the 17-letter ordered kernel $K$ from \texttt{q215\_kikuchi\_d6.json} at the \href{https://github.com/0thernes/erdos142-sarkozy-4b-record/blob/9ad73e0908d0034d562f1b952fc0cb7c3eb7cae8/q215_kikuchi_d6.json}{pinned 4b repository revision}, and the literal low-word embedding in \href{https://github.com/0thernes/erdos142-sarkozy-4b-record/blob/9ad73e0908d0034d562f1b952fc0cb7c3eb7cae8/paper/CompositeBound.tex}{CompositeBound.tex}. Indices 0 through 16 are in the actual source order. Write the two coordinates of a letter as $a_5,a_{43}$. For a depth-$d$ word of letters $a^{(0)},\ldots,a^{(d-1)}$ and an independent free word $v_{p,j}\in\{0,\ldots,p-1\}$, the physical residue in prime-power coordinate $p=5,43$ is
+\[
+ x_p=\sum_{j=0}^{d-1}(a^{(j)}_p p^{2j}+v_{p,j}p^{2j+1})\pmod{p^{2d}}.
+\]
+The full lifted alphabet has modulus $B=215^{2d}$ and $215^d17^d$ distinct residues by CRT. Read digits from lowest index first, as in the source. On two low words define $R_p(A,B)$ to hold if their $p$-coordinate words are equal, or the first differing low digit changes by a nonzero square mod $p$. A directed low-word edge is between distinct words satisfying both $R_5$ and $R_{43}$. For an actual nonzero square jump on full lifted residues, any changed coordinate must have an even first-difference valuation, so its first differing digit is low, with a square change mod $p$. Thus every actual edge maps to a directed low-word edge. Equal low words cannot have a nontrivial square jump: any differing physical coordinate with the same low word has first differing digit free, of odd valuation. Conversely, holding each entire free word fixed, any directed low-word edge becomes an actual square edge. Indeed for a unit whose leading coefficient is square mod odd $p$, lift a root through successive powers of $p$ by solving a linear congruence using its invertible derivative; an even valuation supplies the square factor. CRT glues roots, including zero if a coordinate is equal.
+
+Exact direct replay verifies 78 base low edges, all forward in source order, and none with unchanged $43$ coordinate. A nonzero edge of arbitrary low-word depth cannot have an unchanged whole $43$ projection: at the first differing letter the $43$ entries would agree, while the first differing $5$ entry would have to be square, contrary to the base check. Hence $43$ first differs on every low edge. Lexicographic order makes all low-word graphs acyclic: at the first differing letter, both changed coordinates (if any) have square changes; unchanged coordinates satisfy equality, so this is a forward base edge. This characterization includes partial conditions when one prime digit agrees.
+
+\section{Compatible paths and multiplicative coverage}
+Call a nonempty directed path $P$ of low words \emph{compatible} if $R_5(\text{last}(P),\text{first}(P))$ holds. The condition may be equality; modulo 5 reciprocity of squares also makes the orientation reversible. No analogous reset condition is needed for 43 because every low edge changes that projection.
+\begin{lemma}
+If $P$ and $Q$ are compatible directed paths of respective lengths of words $r,s$, the lexicographic concatenation of the Cartesian list
+\[
+ \{a b:a\in P,\ b\in Q\},
+\]
+traversing $Q$ in its path order inside each successive $a$, is a compatible directed path on words of depth $r+s$.
+\end{lemma}
+\begin{proof}
+Within a fixed $a$ block, cancel the identical prefix and use the $Q$ edge. Across adjacent $P$ blocks, the transition is from $a\,\text{last}(Q)$ to $a'\,\text{first}(Q)$. The $43$ word first changes within the prefix, where $a\to a'$ is a square edge. If the $5$ prefix words differ, their first change is already square. If equal, the suffix reset is allowed exactly by compatibility of $Q$. Thus each transition is an actual low edge. For endpoints of the concatenation, if the $5$ prefixes differ, their reverse endpoint relation is provided by compatibility of $P$; otherwise the suffix relation is provided by $Q$. No repeated word occurs, so the path is compatible.
+\end{proof}
+The reset condition is essential. Direct source control: the same-$5$ edge $4\to6$ is present, but the reset from last letter 16 to first letter 0 is not permitted in the $5$ coordinate. Hence $(4,16)\to(6,0)$ is not a low edge. Likewise this graph is not transitive: the path $0\to2\to7$ exists but $0\to7$ does not. One cannot simply drop intermediate vertices and use the same path cover as an upper certificate for arbitrary proper selected subsets.
+
+For independently selected compatible paths on blocks, lexicographic concatenation gives a path on the full word alphabet; its vertex coverage probability is the product of the block coverages, since a vertex occurs iff each of its block words occurs in the corresponding chosen path. Upon choosing a uniform complete free word independently and retaining it throughout the path, we obtain an actual physical directed path with each vertex coverage reduced by factor $215^d$.
+
+\begin{theorem}
+For a probability distribution on compatible paths at depth $s$ covering every low word, let $p_x>0$ be coverage and define
+\[
+ U_f=\left(\sum_{x\in K^s}p_x^{-f/(1-f)}\right)^{1-f},\qquad 0<f<1.
+\]
+Then for depths $d=ks$ the maximum moment of arbitrary positive feasible intervals on the \emph{full free-digit lifted alphabet} is at most $215^dU_f^k$. More generally with different block depths, use the product of their $U_f$ values. This also bounds schedules with widths at most one allowed to vary arbitrarily across free words.
+\end{theorem}
+\begin{proof}
+For any random directed path $C$ in the actual full graph, the interval schedule satisfies $\sum_{x\in C}w_x\le1$. If $\pi_x$ is coverage, H\"older gives
+\[
+ \sum_x w_x^f\le\left(\sum_x\pi_xw_x\right)^f
+ \left(\sum_x\pi_x^{-f/(1-f)}\right)^{1-f}
+ \le\left(\sum_x\pi_x^{-f/(1-f)}\right)^{1-f}.
+\]
+Coverage tensorizes across independent blocks. With the uniformly chosen complete free word, each of the $215^d$ free lifts of any low word has probability its low coverage divided by $215^d$. The resulting factor in the final moment is $215^d$, as asserted. This proves an upper bound without optimizing the interval widths or assuming any factorization of them. No claim about missing intermediate vertices in proper selected subsets is made.
+\end{proof}
+
+\section{Explicit exact upper certificates}
+The three one-block paths are
+\begin{align*}
+ &(0,2,4,6,8,9,10,11,13,15),\\
+ &(1,3,4,6,8,9,10,11,12,14,16),\\
+ &(1,3,5,7,8,9,10,11,12,14,16),
+\end{align*}
+with respective probabilities $9/20,1/20,1/2$. They cover all 17 vertices. The accompanying rational two-block list, replayed by primary and independent exact checkers, gives 19 compatible paths with weights summing to $10^6$, covering all $17^2=289$ low words. Path selection used numerical optimization only as a candidate generator; the exact checker verifies each edge, reset and positive coverage.
+
+At $f=1/37$, a dyadic upper bracket $T$ of $\sum_x p_x^{-1/36}$ uses 48-bit roots checked by integer powers. The exact comparison is $T^{9000}<215^{4773}$. Thus $U_{1/37}<215^{129/250}$, and for every depth, if $\alpha\ge379/500=0.758$, no full fixed-kernel word schedule passes $Z_f\ge B^\alpha$ at $f\ge1/37$. Monotonicity in $f$ follows from widths at most one.
+
+A tighter source-specific certificate uses $f=663/25000=0.02652$ and the actual candidate $\alpha=758076596813/10^{12}$. Let $u_1,u_2$ be the logarithmic upper dual bounds from the one- and two-block distributions and $b$ a lower bound on $(2\alpha-1)\log215$. Exact rational log and exp enclosures give
+\[
+ 2b-u_2\ge 59332143116801689455/2^{80}>0,\qquad
+ 3b-u_1-u_2\ge 49335936496357153359/2^{80}>0.
+\]
+These use only the identity $\log x=k\log2+\log z$ with $1\le z\le2$ and
+\[
+ \log z=2\sum_{j=0}^{m-1}\frac{t^{2j+1}}{2j+1}+R,
+ \quad t=\frac{z-1}{z+1},\quad
+ 0\le R\le\frac{2t^{2m+1}}{(2m+1)(1-t^2)}.
+\]
+For $0\le x<1$, the exponential Taylor upper tail is bounded by the first omitted term divided by $1-x/(m+1)$; the ratio of subsequent positive terms is at most $x/(m+1)$. Outward rounding is exact rational dyadic. For even $d$, use only depth-two blocks. For odd $d\ge3$, use one depth-one and at least one depth-two block. The positive two- and three-depth reserves imply a strict failure of the moment test for every $d\ge2$ and $f\ge0.02652$ at the candidate $\alpha$ or above. The actual source depth-six budget $0.026495054335779$ is strictly below this cap; there is no contradiction and no assertion that this upper is sharp.
+
+\section{Simple independent product lower certificate}
+Take the following integer widths, scaled by $10^6$, in source letter order:
+\[
+ \bigl(\underbrace{118181,\ldots,118181}_{8},\underbrace{57994,\ldots,57994}_{4},98432,147648,98432,147648,98432\bigr).
+\]
+The longest weighted directed path has length at most 999996 in this scale (exact topological recurrence), so assign each interval its longest-path endpoint and subtract its width for its start. All 78 ordered edges pass exact checks. In word powers, compose increasing affine interval maps with lowest digit outermost. At first differing letter every low edge is a forward base edge as proved above; suffix intervals stay inside their first-difference parent interval. Thus the full free-digit lift admits positive feasible intervals with product widths. At $f=1/38$, a dyadic lower bound $Z$ for the sum of the 17 base widths to this power satisfies $Z^{5000}>215^{2581}$. For every depth the full moment therefore exceeds $B^{7581/10000}$ with this component budget $1/38$. This is an independently chosen schedule on the actual source kernel, giving a component lower construction at deliberately different $f$, not a new 4b record: the all-$N$ criterion also requires other components and strict total budget sum larger than the target. No such new budget is claimed.
+
+\section{Scope}
+The results address exactly the fixed public 17-letter kernel with full word powers and all free lifts; changing the kernel, selecting arbitrary proper subalphabets, using different composite projections or alternate methods is open. Both projected digraphs contain cycles, so this is not the earlier rankable-projection obstruction. The prior path-cover dual is used only through its upper direction, not an assertion of optimality. The primary historical exact checker replayed all 4,795,616 adjacent concatenation transitions and same-free-word physical square relations. The accompanying independent source-linked replay factorizes these transitions into within-block adjacency and all 47,696 boundaries; it checks both graphs, coverage, integer powers, rational logarithm comparisons and negative controls. The arithmetic-only replay does not certify source edges. No new Lean process, no claim of peer review or global upper/lower, and no publication.
+\end{document}
+
+

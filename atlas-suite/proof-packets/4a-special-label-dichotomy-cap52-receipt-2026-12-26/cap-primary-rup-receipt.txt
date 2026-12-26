@@ -1,0 +1,1 @@
+PASS RUP additions=51879 ignored_deletions=50138 propagations=31511544 variables=2626 initial_clauses=5321

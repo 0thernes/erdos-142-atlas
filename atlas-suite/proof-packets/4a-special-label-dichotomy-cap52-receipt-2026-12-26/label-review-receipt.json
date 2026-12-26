@@ -1,0 +1,34 @@
+{
+  "label_space_count": 6561,
+  "extendable_count": 2187,
+  "nonextendable_count": 4374,
+  "status": "PASS",
+  "primary_manifest": "a18e0ea1e876e79fb7b493de4e7b3421b18a4185b16923934445a23c0973c6f2",
+  "source_hashes": {
+    "anc/geometry.py": "63a7c2701bde827b70a3c8d083d1b5c4b943f1c616167840db361f5485116908",
+    "anc/tables.json": "d16da24a2cca4162cc6371b3d47009007a584d21e3bf7f8b7e1f9d9999afee8f",
+    "words.tex": "8c816394a47463bcb8ef695f1ea53ecd6c6994d141f30cf33bdc791327aa17e1"
+  },
+  "T": 74,
+  "V": 88,
+  "T_lines": 126,
+  "V_lines": 280,
+  "rank_T": 66,
+  "rank_V": 81,
+  "nullity_T": 8,
+  "nullity_V": 7,
+  "restriction_rank": 7,
+  "singleton_checks": 14,
+  "all_pair_constraints": 128,
+  "scope": "Fixed label extension of exact source T,V only; no private row IDs exported, no global cap-rate or Lean.",
+  "all_singleton_ranks": [
+    68
+  ],
+  "all_singleton_nullities": [
+    7
+  ],
+  "all_singleton_compatibility_ranks": [
+    1
+  ],
+  "all_actual_labels_conflict": true
+}

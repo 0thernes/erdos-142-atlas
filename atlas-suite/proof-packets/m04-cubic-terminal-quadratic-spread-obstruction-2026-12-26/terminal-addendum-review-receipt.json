@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "squared_reserve": "9489/17506250000",
+  "margin": "2452/14706125",
+  "threshold": "101/125",
+  "subset_cases": 37352,
+  "role_controls": 186760,
+  "scope": "independent check of exact proper-only subtraction, monotonic worst case and constants; no low-density increment"
+}

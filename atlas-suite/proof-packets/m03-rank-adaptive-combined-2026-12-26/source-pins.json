@@ -1,0 +1,18 @@
+{
+  "repository":"https://github.com/0thernes/erdos-142-m03-f5-r4-effective",
+  "commit":"1a96242e3076355162e8c8a36a5cefbeb871a871",
+  "files":{
+    "M03Effective/DarbouxSymplecticTwirl.lean":{"sha256":"6eef4db68878e61372542c2eab6522b1eb5f7b04988d32fc8c8c55309b1f5c18","declarations":["u3_inverse_f5_unconditional","u3InvLoss"],"line":1063},
+    "M03Effective/F5Vec.lean":{"sha256":"e689a9404cf28cf3914b967f258de641ed6991fef888064f8eebcbc612140d3d","declarations":["exists_isotropic_subspace_f5"],"line":1480},
+    "M03Effective/BSGAndRuzsaFreiman.lean":{"sha256":"103747d01d265b816c1a7c61656f745fe39e84b9ac3d36e562cba7252adaf28f","declarations":["affineLoss"],"line":419},
+    "M03Effective/GowersU3F5.lean":{"sha256":"4bbfafcbab2abb38df38dad346cd19bb3bab5557a2dda0be9990cc75a3807e77","declarations":["U3Sum","Lambda4"],"line":104}
+  },
+  "prior_own_packets":[
+    {"title":"Relative quadratic-cell mixing","manifest_sha256":"c022034306a4f1940476a2120de121822f9548e3e592f21a734aa6825463247c"},
+    {"title":"Rank-filter obstruction","manifest_sha256":"ff89426e4b33ecd432167db6802aba87a741208b5e167036f927fd0db5cd9da9"}
+  ],
+  "literature":[
+    "https://arxiv.org/abs/math/0503014",
+    "https://arxiv.org/abs/math/0509560v3"
+  ]
+}

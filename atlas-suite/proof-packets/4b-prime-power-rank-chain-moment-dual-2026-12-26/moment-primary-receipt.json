@@ -1,0 +1,59 @@
+{
+  "integer_moment_censuses": [
+    {
+      "p": 3,
+      "k": 1,
+      "D": 2,
+      "vectors": 27,
+      "feasible": 10,
+      "max_moments_0_1_2": [
+        2,
+        2,
+        4
+      ]
+    },
+    {
+      "p": 3,
+      "k": 2,
+      "D": 2,
+      "vectors": 19683,
+      "feasible": 226,
+      "max_moments_0_1_2": [
+        6,
+        6,
+        12
+      ]
+    },
+    {
+      "p": 5,
+      "k": 1,
+      "D": 3,
+      "vectors": 1024,
+      "feasible": 61,
+      "max_moments_0_1_2": [
+        2,
+        6,
+        18
+      ]
+    },
+    {
+      "p": 7,
+      "k": 1,
+      "D": 3,
+      "vectors": 16384,
+      "feasible": 106,
+      "max_moments_0_1_2": [
+        3,
+        3,
+        9
+      ]
+    }
+  ],
+  "half_moment": {
+    "vectors": 19683,
+    "feasible": 2107,
+    "max_sqrt_width_sum": 12,
+    "square": 144
+  },
+  "scope": "Full width-vector enumeration, direct modular graph and exact longest path, f=0,1,2 and restricted-square-width f=1/2; mathematical theorem covers all positive real widths."
+}

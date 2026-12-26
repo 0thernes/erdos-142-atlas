@@ -696,6 +696,55 @@
       "scope": "Constant-profile L/H deterministic tag operator under low closure, reversed-empty extension, generator-only counterexample; exact spectral cap (7+sqrt97)/32, no continuous-state or global claim.",
       "members": 16,
       "manifestSha256": "25f0071e0cdf84a61344238d9f258065cce2c855ce3c92dc68a4caa0e8671422"
+    },
+    {
+      "slug": "4b-prime-power-rank-chain-moment-dual-2026-12-26",
+      "title": "4b: prime-power rank and grouped chain-cover dual",
+      "scope": "Fixed six-prime .748 interval-moment barrier and exact path-cover dual, grouped rankable projection scope, no general composites or global 4b.",
+      "members": 24,
+      "manifestSha256": "724ef8ae86fd7e1c1b4dfb7416bfb7b5da3ef339763b5b1a6e8590cb19b2e920"
+    },
+    {
+      "slug": "4c-moving-representative-relative-minplus-memory-2026-12-26",
+      "title": "4c: moving representatives and relative signed/min-plus memory",
+      "scope": "Local transformed-prefix mesh and signed-memory cone, nonconvex min-plus compensation, Borel and negative-carry conditions; no improved all-depth rate or Lean.",
+      "members": 23,
+      "manifestSha256": "67fe81737812d4494492cec599ab13f93cef22b566eaf733ab340d1af21b2d67"
+    },
+    {
+      "slug": "4a-special-label-dichotomy-cap52-receipt-2026-12-26",
+      "title": "4a: special finite label dichotomy and cap 52 receipt",
+      "scope": "Historical exact private source-aligned label classification and single V88 cap optimum52 RUP receipt; portable controls synthetic only, not fresh source replay or power asymptotics.",
+      "members": 17,
+      "manifestSha256": "d719a4591479282daf5aedacfe7711892b00279c646ad8ed506021e3637969d7"
+    },
+    {
+      "slug": "4b-q215-compatible-path-lex-moment-2026-12-26",
+      "title": "4b: q215 compatible-path lexicographic moment",
+      "scope": "Actual full kernel powers and free-digit lifts, fixed component f=.02652 obstruction and f=1/38 candidate; optional pinned public source-linked replay, no total budget/global gain.",
+      "members": 14,
+      "manifestSha256": "475d5d8e0feaf1d3b9b48197394188a4b91331953b179e456155cf90c29234d8"
+    },
+    {
+      "slug": "m03-rank-adaptive-combined-2026-12-26",
+      "title": "M03: rank-filter disproof and rank-adaptive repair",
+      "scope": "Hidden cubic counterexample to fixed high-rank-only residual implication; stronger sufficient very-tiny-tolerance adaptive finite-field test under named inverse. No ordinary spread/iteration/global 4AP.",
+      "members": 14,
+      "manifestSha256": "32cbc9281f2e64488b51d3583a17b7959ad3e37021e43a143addbf76f57fbef4"
+    },
+    {
+      "slug": "m03-constant-spread-direct-residual-2026-12-26",
+      "title": "M03: constant-spread direct residual obstruction",
+      "scope": "Quantified probabilistic all-rank quadratic spread with large fixed residual but desired AP count holds; adaptive factor can escape. No general counting disproof or global 4AP.",
+      "members": 12,
+      "manifestSha256": "83d73c62fb13098ca05e7f84cd9cfb4d5b29a4ebfb486a2961997adf25e28076"
+    },
+    {
+      "slug": "m04-cubic-terminal-quadratic-spread-obstruction-2026-12-26",
+      "title": "M04: polar-star terminal and quadratic-spread obstruction",
+      "scope": "High-joint-rank F7 cubic atom proper terminal at .808 with exact count margin; lower-order spread no-go with positive limiting count. No AP-free construction, integer transfer or complete density theorem.",
+      "members": 20,
+      "manifestSha256": "280b6d5ede7ad0b5a7a16514de7ebc8e8ce9ae38cd409df6131c471027abf760"
     }
   ]
 }

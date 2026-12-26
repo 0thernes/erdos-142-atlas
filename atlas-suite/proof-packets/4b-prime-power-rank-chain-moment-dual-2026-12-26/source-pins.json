@@ -1,0 +1,43 @@
+{
+  "sources": [
+    {
+      "repo": "erdos-142-dp1-behrend-sarkozy-crt-ag3-and-sa-duals",
+      "commit": "416486b01fa50e87ffe1b598c9950ddb176c395f",
+      "path": "Wave8Crowns/SarkozyIntervalMomentCRT.lean",
+      "git_blob": "f383973d320d7f8dc88a61fcc8e7592dd491af61",
+      "sha256": "0d0a709923011d840cd783e6cb237523bc6516b32860da803898d06ed211069d"
+    },
+    {
+      "repo": "erdos142-sarkozy-4b-record",
+      "commit": "9ad73e0908d0034d562f1b952fc0cb7c3eb7cae8",
+      "path": "paper/CompositeBound.tex",
+      "git_blob": "69630c9b64e3f95d9e9a5a1140fbe109f37b17a9",
+      "sha256": "120f97c7802dccb7a2abb6abaf1c445df9e2a1e6484f121df72ff88954c39428"
+    },
+    {
+      "repo": "erdos142-capset-4a-lu-v2-record",
+      "commit": "81f1d6ff8859991267b06cc859e937f56168b6d2",
+      "path": "README.md",
+      "git_blob": "610bd95d034b574f96d215e16cf2c559341b98de",
+      "sha256": "3b987645194f27515fc19291919d9a5a85de28b7272da5e1ea516d8f77c4f3fe"
+    },
+    {
+      "repo": "erdos-142-capset-deg6-unconditional-closure",
+      "commit": "c9ed573779b5630e21cd832da2e4cf81e103e668",
+      "path": "README.md",
+      "git_blob": "7192c1e83959ec07e63c716a72b974a2aa6d012e",
+      "sha256": "d445a0207eb84625d899106fbdb5ba8cbaa8a57482755d1a9a0e47194ce40c47"
+    }
+  ],
+  "prior": [
+    {
+      "packet": "Dot-4b-PaleySix-Product-Barrier-2026-12-25",
+      "manifest": "aebcd4f3d22db722c35e0255f7803f60d6afbb726563630824926cfc2ea607eb"
+    },
+    {
+      "packet": "Dot-4-Unified-Obstruction-2026-12-24",
+      "manifest": "37a58439e8d8182e5bc9f37f76e7a158b4edba722910f4d53b99b0e2b8139705"
+    }
+  ],
+  "scope": "immutable Git bytes and prior packets checked, no upstream rebuild"
+}

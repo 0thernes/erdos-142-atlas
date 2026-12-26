@@ -1,0 +1,272 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,geometry}
+\geometry{margin=.9in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\title[Constant spread versus direct residual]{Constant all-rank quadratic spread does not force the tiny direct $U^3$ residual}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\thanks{ORCID 0009-0006-8168-9648. AI-assisted research, not peer reviewed.}
+\date{26 December 2026}
+\subjclass[2020]{11B25,11B30,05D10}
+\begin{document}
+\begin{abstract}
+We give an all-rank counterexample to inferring the tiny direct Gowers residual from constant quadratic spread over $\mathbb F_5$. Every eligible nonempty affine/quadratic cell has near-uniform relative density, and the desired half-density-fourth-power ordered progression count holds simultaneously. Nevertheless a simple linear modulation forces the direct residual above the sufficient norm tolerance. The obstruction extends to an actual arbitrarily high-rank nonempty quadratic atom. It applies to the direct balanced function or a fixed factor independent of the modulation, not an adaptively selected factor or the actual mixing conjecture. The argument is a quantified finite probabilistic existence proof, with independent analytic review and exact arithmetic controls.
+\end{abstract}
+\maketitle
+\begin{theorem}
+Let $r\ge1$ be any integer and $0<a\le1/10$.
+Let $n$ be any even integer with
+\[
+ n\ge\max\{64,\ 2(12r+\lceil\log_5 a^{-8}\rceil)\}.
+\]
+There exists $A\subset V=\F_5^n$ of density $\alpha$ with
+$199a/200\le\alpha\le201a/200$, such that every nonempty
+cell cut out by at most $r$ affine equations and at most $r$
+quadratic equations (arbitrary homogeneous ranks) satisfies
+\[
+ \frac{131}{134}\alpha
+ \le\Pr(A\mid E)\le\frac{211}{199}\alpha .
+\tag{1}
+\]
+Nevertheless
+\[
+ \|1_A-\alpha\|_{U^3(V)}\ge\alpha/134>\alpha^3/10.
+\tag{2}
+\]
+At the same time its normalized ordered four-progression
+count, including zero difference, satisfies
+$\Lambda_4(1_A)>\alpha^4/2$.
+\end{theorem}
+
+This applies even when $r$ is prescribed as an arbitrary
+function of the nominal density, and includes all nonempty
+rank-adaptive affine/quadratic probes of the stated
+complexity. The density bound extends to disjoint unions of
+eligible cells, or to nonnegative weighted mixtures of their
+normalized densities; overlaps are counted with the corresponding
+multiplicities. No claim for an arbitrary ordinary union of overlapping
+cells follows from this averaging argument.
+It disproves deriving the direct tiny residual solely from
+constant two-sided spread, not the actual half-count
+conjecture, nor the existence of an adaptive refinement
+with small residual.
+
+\begin{lemma}
+A nonempty set of solutions of $s$ affine and $k$ quadratic
+equations in $\F_5^n$ has cardinality at least
+$5^{n-4s-8k}$, irrespective of rank.
+\end{lemma}
+\begin{proof}
+The solution indicator, as an $\F_5$-valued function, is the
+product of $1-P_j^4$ over all equation polynomials $P_j$
+with target absorbed into the constant. Its degree is at
+most $D=4s+8k$. Reduce using $x_i^5=x_i$; degree does not
+increase, each variable degree is at most four, and
+nonemptiness means the reduced polynomial is nonzero.
+A nonzero reduced polynomial of total degree at most $D$
+has support fraction at least $5^{-D}$. To prove this,
+induct on the number of variables: for a variable of
+positive degree $j\le4$, the nonzero leading coefficient
+has degree at most $D-j$ in the remaining variables.
+At every point where that coefficient is nonzero the
+univariate polynomial has at least one nonzero value
+among five, a conditional support fraction at least
+$1/5\ge5^{-j}$. Multiply by the induction bound.
+A constant nonzero polynomial has full support.
+This also proves the assertion in the degenerate case
+where the remaining polynomial involves fewer variables.
+\end{proof}
+
+\begin{proof}[Proof of the theorem]
+Let $N=5^n$, $q(x)=x_1$, and define
+$h(0)=1$, $h(t)=-1/4$ for $t\ne0$ in $\F_5$.
+Independently include each point $x$ with probability
+\[
+ p(x)=a(1+h(q(x))/20).
+\]
+These probabilities lie in $[79a/80,21a/20]\subset[0,1]$.
+Their mean is exactly $a$, since $q$ uniform and $\E h=0$.
+
+There are at most
+\[
+ T=(r+1)^2 5^{r(n+1)+r\binom{n+2}{2}}
+\]
+descriptions of cells with these equation budgets:
+affine polynomials have $n+1$ coefficients, quadratics
+have $\binom{n+2}{2}$, and targets may be absorbed into
+constants. Every nonempty cell has size at least $5^{n-12r}$
+by the lemma. For independent Bernoulli variables, additive
+error $\tau$ above or below their (possibly non-identical)
+mean on $M$ points has probability at most
+$2\exp(-2M\tau^2)$. For completeness the log moment
+generating function of a centered Bernoulli variable
+has value and derivative zero at the origin and second
+derivative at most $1/4$ (the variance under exponential
+tilt), hence is at most $t^2/8$. Multiplying the moment
+bounds and optimizing the exponential Markov inequality
+gives both tails.
+
+Take $\tau=a/200$ and union bound across the $T$ cells.
+Writing $b=\lceil\log_5 a^{-8}\rceil$, the dimension
+hypothesis implies $5^{n-12r}a^2\ge5^{n/2}$, because
+$a^{-2}\le5^b$.
+Thus the union failure probability is at most
+$2T\exp(-5^{n/2}/20000)<1/4$.
+Indeed $n\ge64$ and $r\le n/24$ imply
+$n+1+\binom{n+2}{2}\le n^2$ and
+$\log(8T)<3+2r+2rn^2<n^3$ (natural logarithms).
+For even $n\ge64$, $5^{n/2}/20000>n^3$:
+it holds at 64 by integer squaring/powers and persists
+as $n$ increases by two, since 5 exceeds
+$(1+2/n)^3$.
+
+On success the empirical density on every nonempty cell
+lies within $\tau$ of the mean of $p$ there.
+The whole-space cell has density $\alpha$ in the
+asserted range. Every cell density is between
+$(79/80-1/200)a=393a/400$ and
+$(21/20+1/200)a=211a/200$. Dividing by the upper
+or lower bound on $\alpha$ gives (1).
+
+In particular the five linear fibers $q=t$ are tested.
+With $\zeta=e^{2\pi i/5}$,
+\[
+ \E p(x)\zeta^{q(x)}
+ =\frac{a}{20}\E h(q)\zeta^q=\frac{a}{80},
+\]
+using $\sum_{t\ne0}\zeta^t=-1$.
+Their empirical errors change this average by at most
+$a/200$ in modulus. Since $\E\zeta^q=0$,
+$|\E(1_A-\alpha)\zeta^q|\ge3a/400\ge\alpha/134$.
+The $U^3$ norm is invariant under multiplication by
+linear (indeed quadratic) phases, and dominates the
+absolute mean by successive Cauchy--Schwarz. Thus
+(2) follows, since
+$\alpha\le201/2000$ implies
+$\alpha^2/10<1/134$.
+
+Finally simultaneously control four-progression count.
+For each ordered start and difference, let $Y_{x,y}$
+be the product of its four included-point indicators.
+For $y\ne0$ its vertices are distinct over $\F_5$;
+for $y=0$ it is one Bernoulli variable. Thus in either
+case $\E Y_{x,y}\ge(79a/80)^4$. Disjoint vertex sets
+give independent variables. A fixed ordered progression
+has at most four vertices and each vertex occurs in at
+most $4N$ ordered progressions. Hence at most $16N^3$
+ordered pairs of progressions overlap, each covariance
+bounded above by one. Therefore
+$\operatorname{Var}(N^{-2}\sum_{x,y}Y_{x,y})\le16/N$.
+Chebyshev's probability of an additive downward error
+$a^4/10$ is at most $1600/(Na^8)\le1600/5^{n/2}<1/4$.
+Both the spread event and this count event thus hold
+simultaneously with positive probability. On them
+\[
+ \Lambda_4(1_A)\ge\big[(79/80)^4-1/10\big]a^4
+ >\tfrac12(201/200)^4a^4\ge\alpha^4/2 .
+\]
+All constants are rational except for the explicit
+dimension ceiling, and strict inequalities are
+checked by integer comparisons.
+\end{proof}
+
+\section{Nonempty high-rank baseline}
+The result also holds relative to an actual high-rank
+quadratic atom, not only the empty factor.
+For $d\ge1$ use independent blocks
+$Q_{0,i}=u_i\cdot v_i$ with $u_i,v_i\in\F_5^H$ and
+$W=\{Q_{0,1}=\cdots=Q_{0,d}=0\}$. Take $H$ as large
+as any desired base-rank threshold requires; the
+nonzero pencil ranks are at least $2H$.
+Let $q=x_1$ be an independent extra coordinate and
+put $\nu=5^{-d}$, $\mu=|W|/|V|$.
+Take even
+\[
+ n\ge\max\{64,\ 2Hd+1,\ 2(8d+12r+b)\},
+ \qquad b=\lceil\log_5 a^{-8}\rceil .
+\]
+Include points of $W$ independently with the same
+probabilities as before, and no points outside $W$.
+Test every nonempty intersection of $W$ with at most
+$r$ additional affine and $r$ additional quadratic
+equations, regardless of rank. The polynomial-cell
+lower support bound now has total degree at most
+$8d+12r$. The same test count and union estimate
+apply because $5^{n-8d-12r}a^2\ge5^{n/2}$.
+Since $q$ stays uniform on $W$, the event (1)
+holds relative to $W$ with $\alpha=|A|/|W|$ in the
+same range; moreover
+\[
+ \|1_A-\alpha1_W\|_{U^3(V)}\ge\mu\alpha/134.
+\tag{3}
+\]
+For each hyperbolic block, conditioned on $u$, the
+zero-atom equation is one homogeneous linear equation
+in $v$, so $\mu\ge5^{-d}=\nu$. In a progression
+condition on $u$ and its difference $\dot u$.
+All four labels zero is equivalent to the three
+coefficient equations
+$u\cdot v=0$,
+$u\cdot\dot v+\dot u\cdot v=0$,
+$\dot u\cdot\dot v=0$.
+These are homogeneous linear in $(v,\dot v)$,
+of rank at most three. Thus the ordered AP probability
+in each block is at least $5^{-3}$, independently
+over blocks: $\Lambda_4(1_W)\ge\nu^3$.
+The expected count of $A$ is at least
+$(79a/80)^4\Lambda_4(1_W)$, with the same covariance
+bound $16/N$. Chebyshev with tolerance
+$a^4\Lambda_4(1_W)/10$ now fails with probability
+at most $1600/(Na^8\nu^6)\le1600/5^{n/2}<1/4$.
+This proves simultaneous half relative count
+$\Lambda_4(1_A)>\alpha^4\Lambda_4(1_W)/2$ and
+the spread condition. Nevertheless (3) exceeds the
+new direct residual tolerance $\alpha^3\nu^{3/2}/10$
+by a factor at least $(5/67)\alpha^{-2}\nu^{-1/2}$.
+In particular a nonempty high-rank baseline does
+not fix the all-rank constant-spread/direct-residual
+implication. The adaptive refinement caveat has
+exactly the same scope here.
+
+\section{Precise relationship to M03}
+Take the empty base factor $W=V$, so $\nu=1$.
+The prior support-sensitive sufficient direct tolerance
+is $\alpha^3/10$; the counterexample violates it even
+though it passes stronger all-rank two-sided spread
+than the proposed high-rank-only tests. It also
+satisfies the intended half-progression count.
+The ratio between its residual and that sufficient
+tolerance is at least $(5/67)\alpha^{-2}$.
+
+The witness phase is deliberately simple and can be
+absorbed into a factor which records $q=x_1$.
+Accordingly the theorem is not an obstruction to the
+existence of an adaptive factor with small residual,
+nor to a strategy treating modest structured oscillation
+directly in a weighted count. For any preassigned
+factor independent of $q$ (for example depending only
+on the remaining coordinates), its conditional mean
+has zero $q$ phase correlation, so the same residual
+counterexample applies to that fixed factor. No
+assertion about every adaptive quadratic refinement
+follows. The theorem shows why a direct tiny-residual
+conclusion cannot be the sole engine for the actual
+constant-spread mixing objective. It gives existence
+by a quantified finite probabilistic argument, not an
+explicit enumerated set at the enormous dimension,
+no new global $r_4$ bound, integer transfer or Lean claim.
+
+\section{Catalogue scope and verification}
+OP-13 (M03 stronger/quasipolynomial four-progression bounds) remains WIP; S4 (Gowers inverse and polynomiality) remains open. This result disqualifies a direct residual inference at constant spread even with all-rank probes. It does not invalidate the independently reviewed tiny-spread rank-adaptive sufficient criterion; its tolerance is far smaller. A factor containing the actual modulation can evade this example. No new numerical or asymptotic bound is claimed.
+
+The preceding support-sensitive criterion is the own analytic research development with manifest SHA-256
+\begin{center}\texttt{569b45ed43258a7f46b69301a022a015f}\
+\texttt{64e24c35ba43a1dbae86ecd1cbef73a}.\end{center}
+Its inverse theorem and Witt source are pinned to the public repository
+\texttt{0thernes/erdos-142-m03-}\allowbreak\texttt{f5-r4-effective}, commit
+\texttt{1a96242e3076355162e8c8}\allowbreak\texttt{a36a5cefbeb871a871}.
+The present construction itself does not depend on that inverse theorem; it tests the direct sufficient tolerance derived there. All primary/review hashes are bound in the companion provenance. Exact portable controls reproduce synthetic finite arithmetic, not the astronomical witness. The original primary is preserved; the explicit disjoint/weighted-mixture qualification is incorporated in this clarified edition.
+\end{document}

@@ -1,0 +1,25 @@
+{
+  "chain_parts": 471,
+  "modular_chain_pairs": 35200,
+  "six_prime_partitions": 203,
+  "exact_group_weight_tests": 2490,
+  "uniform_chain_quantile_paths": 761,
+  "rank_coverage_checks": 3025,
+  "moment_dual_controls": 100,
+  "actual_CRT_example": {
+    "modulus": 441,
+    "points": 126,
+    "directed_edges": 2394,
+    "rank_width_numerators": [
+      1,
+      4,
+      4,
+      1
+    ],
+    "denominator": 10,
+    "new_moment_squared": 4410,
+    "uniform_rank_moment_squared": 3969,
+    "independent_product_moment_squared": 2646
+  },
+  "scope": "Finite replay of exact analytical chain-cover and two-factor moment theorems; no global 4b bound."
+}

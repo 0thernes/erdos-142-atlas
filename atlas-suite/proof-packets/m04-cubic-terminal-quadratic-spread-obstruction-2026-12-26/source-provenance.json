@@ -1,0 +1,68 @@
+{
+  "sources": [
+    {
+      "repository": "erdos-142-m04-higher-order-frontier",
+      "commit": "37f8afa70ebc0f93fa1d171680aac8aa4e2433ce",
+      "path": "M04Frontier/GowersU4AndAllOrderHierarchy.lean",
+      "blob": "ab24999144ddbc2f4a0f1d4056c3ad6ed55d48ea",
+      "sha256": "b2b991067f2feff1142e4a0a888ec86a0d27783a1cde67b6c3c55f1b1e055ed8",
+      "url": "https://github.com/0thernes/erdos-142-m04-higher-order-frontier/blob/37f8afa70ebc0f93fa1d171680aac8aa4e2433ce/M04Frontier/GowersU4AndAllOrderHierarchy.lean"
+    },
+    {
+      "repository": "erdos-142-m04-higher-order-frontier",
+      "commit": "37f8afa70ebc0f93fa1d171680aac8aa4e2433ce",
+      "path": "M04Frontier/ConditionedCubicVarietyF7.lean",
+      "blob": "77999183ef07fb7d1f91f2501f46a0b9055f443d",
+      "sha256": "0302529c654ff00b2fcd9f1f3d60a7243a03f5aa77f9205e23b882b181250a24",
+      "url": "https://github.com/0thernes/erdos-142-m04-higher-order-frontier/blob/37f8afa70ebc0f93fa1d171680aac8aa4e2433ce/M04Frontier/ConditionedCubicVarietyF7.lean"
+    },
+    {
+      "repository": "erdos-142-m04-higher-order-frontier",
+      "commit": "37f8afa70ebc0f93fa1d171680aac8aa4e2433ce",
+      "path": "M04Frontier/M04FiveTierRegimeAndReductions.lean",
+      "blob": "0baff1551c59286850bf110ec5565605612e7445",
+      "sha256": "2c94d3ad1c3ed0fa42251ea58de6bdf280d0dc2219bb56bdf3adacb970d9b215",
+      "url": "https://github.com/0thernes/erdos-142-m04-higher-order-frontier/blob/37f8afa70ebc0f93fa1d171680aac8aa4e2433ce/M04Frontier/M04FiveTierRegimeAndReductions.lean"
+    },
+    {
+      "repository": "erdos-142-ops10-to-21-campaign-v67",
+      "commit": "deea5e2ec257bd6e37f303a9e0d27a0f8a2bcf98",
+      "path": "CampaignV66/TensorRankAndCubicM04.lean",
+      "blob": "dbca8fb6e7fa3a34cab1192f9886f1bd7159bfe0",
+      "sha256": "941236e06b6e319082bbe8402ab00608fe23db9c67deb79a2b33771a39a73e6e",
+      "url": "https://github.com/0thernes/erdos-142-ops10-to-21-campaign-v67/blob/deea5e2ec257bd6e37f303a9e0d27a0f8a2bcf98/CampaignV66/TensorRankAndCubicM04.lean"
+    }
+  ],
+  "war_room": {
+    "manifest_sha256": "385923aa17f2abd80fee24ec4e0067ea732744465899ea11cca283bb400961bd",
+    "ledger_sha256": "b0bbd7cb42f704005982485adb81cba8f14588ce287bbd95b649dd6d8c7ba1bb",
+    "labels": [
+      "W04",
+      "W05",
+      "W06",
+      "W07",
+      "W08"
+    ],
+    "current_ledger_sha256": "99e0e49e82a52906bf636951c622c340cb34ef56f3b582d51f1ca5118f92c8f3"
+  },
+  "proof_seals": {
+    "terminal-primary": "f0e3b08a14a818f835d264343721bf6d53989368ec647d93972732d423be4bf3",
+    "terminal-review": "cf91ab50bfc288fb48753c3f6e7b2f1e02785ea48fa05ddf2602ac98645c03cb",
+    "terminal-addendum-review": "67ce23ba280459a385b8eea75650ea9cbe0a8ecd0bed895c719018d0db41a87b",
+    "obstruction-primary": "a066371ee41ef0eb3bd0d7b9b6c02e4edc05195a8c13d90513b239c3e6940017",
+    "obstruction-review": "d7cd1ca71f836d15d22fb5bbf2a6c68eea25615cefd9276a9d15317690ea6fbd"
+  },
+  "own_original_sources": {
+    "terminal_tex": "c7f7d135393b908d09794949738a98139584438374faf3e845956055082c4caf",
+    "terminal_addendum_tex": "fd943a9833a4bd65800b2672e3f6a0ea38b460fcb4c3a63fe7292f7823ea0804",
+    "obstruction_tex": "f8d67fdf6e2eaf605078a3e8ba027b4304eecc9d272ad213472cac6642ce6694"
+  },
+  "original_verifier_sha256": {
+    "terminal-primary": "8dc37f19059189cfd7adafe05168e5fbd85d171dbe975d3f958688db7b730118",
+    "terminal-review": "d99bbc5eacd4dbe3ecf626d3f3132c0ccdd1dafbfd59db20083b8a03003e5ff8",
+    "terminal-addendum-review": "d65cfdd03b7862917335211255ae68b7e71b087f6b0e0616e4594c7135325bfb",
+    "obstruction-primary": "482dbea0d69abd05310b75c3b179d5a8554a42a554309ef97105e116668d813e",
+    "obstruction-review": "e646e71a13d13bf0535a5a31f78407d4d7eeb42a7f39ba529b1852c48a01b40b"
+  },
+  "scope": "Source provenance, not a new upstream Lean replay; source raw files not redistributed. Own exact controls were made portable by removing historical local-path verification preambles."
+}

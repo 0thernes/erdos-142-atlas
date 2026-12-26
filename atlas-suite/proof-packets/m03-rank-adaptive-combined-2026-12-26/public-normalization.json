@@ -1,0 +1,26 @@
+{
+  "reviewed_packet_manifest_sha256": "d3923c72bdca81987cbe3c7f7bcbb4fd26e0a5e3ce05509d744c45292208e700",
+  "reviewed_manifest_name": "SHA256SUMS",
+  "all_unmodified_reviewed_members_byte_exact": true,
+  "changes": [
+    {
+      "file": "CLAIMS.md",
+      "reviewed_packet_sha256": "0f326bb89638b042ff4fbf32e194e5a5285810ca622c87ecbabe6bd398a80b80",
+      "public_sha256": "1aa44094ebb246a73db56bdf509e4dc1b2e12a60c4b97b430e09f2bbb433edbe",
+      "scope": "Unicode prose operator and trailing whitespace normalization only."
+    },
+    {
+      "file": "README.md",
+      "reviewed_packet_sha256": "11cb0c0457bb74062a4c4f5e8f9b1691ae34ae7553c8bd13c823e0d376196338",
+      "public_sha256": "857e4485688c05156827772b272aaf5619a0075d81ad6a018715a95f5bc6030c",
+      "scope": "Unicode prose operator and trailing whitespace normalization only."
+    },
+    {
+      "file": "verify.py",
+      "reviewed_packet_sha256": "a106f5588f45770618ce152e29f9fe145d43921d1fb76b1339b0e15680d09162",
+      "public_sha256": "2381751775b34730d4ab898a2bd7a5d2560f8d46aaf2757b4ea78f9bc305575a",
+      "scope": "Outer atlas SHA256SUMS excluded from inner payload enumeration; all inner payload members still checked and outer manifest independently checked by index."
+    }
+  ],
+  "scope": "Outer SHA256SUMS, exact inner payload manifest rebound after documented prose typography and outer wrapper adaptation. No mathematical proof or computational algorithm altered."
+}

@@ -1,0 +1,21 @@
+{
+  "primary": {
+    "manifest_sha256": "b73513f3d2cecc2bb6e1c68facf0975679cd3129158743ee76b2ab195591555e",
+    "members": {
+      "paper.tex": "fccbdd183f8ed37c08820ecf2a8970c8f0a7ccec20010930842950952eafbb62",
+      "paper.pdf": "11d4cb7a3b3432b980b7b66555a5dca448e6e126bd267dd20967ea8f89d6a959",
+      "README.md": "ac5dbdb7a587e69ac0cc5acc2e5ce7d755d618f57a92a9f0beea4fff07b5c661",
+      "verify.py": "8dbdc463bc2beaaabce2306888127a7e2bb70d236251569276b2c2a0b23173e3",
+      "result.json": "471cd2ab2a57e4ce4ea35bd8e152e7ad41bcb34558dc2e9ae86a5ea1f81dde81",
+      "tex-build-final.log": "4ba6c2cddeda41bf08569e9328a67fddcfdf5e3a6a056c2c261b1d13858bd798"
+    }
+  },
+  "review": {
+    "manifest_sha256": "dd29189310cfbe5783908f796d26ad76698c07769f253eeefb44655276a90803",
+    "members": {
+      "replay.json": "a302d8ca52d4eedca7a33ce8aa916a49d8dbca6a5fe5f335dad7d971f999d071",
+      "REVIEW.md": "21ad037f3aeb2999dc1453f85cedd49cf503f47ce6dbf39943c19f796b70297c",
+      "verify.py": "a37633a9dc662dae3b145d7442e8fd4ce76b151f926b11c3394c5e94be2f4f1c"
+    }
+  }
+}

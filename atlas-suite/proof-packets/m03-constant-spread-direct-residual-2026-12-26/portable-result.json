@@ -1,0 +1,43 @@
+{
+  "primary-controls.py": {
+    "dimension_controls": 30,
+    "empty_cells_ignored": 223,
+    "nonempty_cell_support_controls": 497,
+    "ordered_AP_overlap_controls": 650,
+    "phase_exact": true,
+    "relative_dimension_controls": 36,
+    "scope": "probabilistic all-rank constant spread defeats tiny direct residual; actual half count simultaneously holds, adaptive refinement not excluded",
+    "strict_half_count": true
+  },
+  "independent-controls.py": {
+    "dimension_budget_controls": 2871,
+    "hyperbolic_coefficient_controls": [
+      [
+        1,
+        625,
+        49,
+        1
+      ],
+      [
+        2,
+        390625,
+        6625,
+        5
+      ]
+    ],
+    "ordered_AP_overlap_controls": [
+      [
+        1,
+        565,
+        17
+      ],
+      [
+        2,
+        208825,
+        97
+      ]
+    ],
+    "reduced_polynomial_support_controls": 4104,
+    "scope": "Exact finite tests, independently analytic review; no explicit huge set or Lean replay."
+  }
+}

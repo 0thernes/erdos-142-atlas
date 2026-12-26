@@ -1,0 +1,96 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{A Chain-Cover Dual for Ordered-Interval Moments and a Six-Prime Grouping Barrier}
+\author{Alexander Stephen Donahue\\Independent Researcher, Spokane, Washington\\ORCID: 0009-0006-8168-9648}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+An exact concave moment dual over distributions on directed paths is established for every finite acyclic graph, giving optimality certificates for interval schedules. A two-factor CRT Paley-chain product has a closed rank-layer moment formula, strictly improving equal-width schedules in a finite example. Nevertheless an exact six-prime barrier survives arbitrary grouping, arbitrary nonuniform intervals, and selected composite subsets whose prime projections remain rankable. These are construction-class results, not an upper bound on the integer S\'ark\H{o}zy problem.
+\end{abstract}
+\noindent MSC2020: 05C20, 05C35, 11A07, 11B30, 90C25.
+
+\section{General interval-moment dual}
+Let $G$ be a finite nonempty directed acyclic graph. A feasible interval assignment gives each vertex $x$ a positive length $w_x$ in $[0,1]$ and requires the right endpoint at $x$ at most the left endpoint at $y$ for every edge $x\to y$. A nonnegative width vector can be scheduled (allowing zero widths) iff $\sum_{x\in C}w_x\le1$ for every directed path $C$, including singleton paths. Necessity follows from the endpoint inequalities. Sufficiency follows by assigning each vertex its longest weighted path endpoint, with left endpoint obtained by subtracting its width. Finite acyclicity makes this well-defined.
+
+For $0<f<1$ write $r=f/(1-f)$. Let $\pi$ range over probability distributions on the finitely many paths, and write $p_x=\Pr_\pi(x\in C)$. Distributions not covering some vertex have infinite dual objective.
+\begin{theorem}
+The maximal moment over positive feasible widths is exactly
+\[
+ M_f(G)=\min_{\pi}\left(\sum_xp_x^{-r}\right)^{1-f}.
+\]
+For any minimizer with $T=\sum_xp_x^{-r}$, optimal widths are
+\[
+ w_x=p_x^{-1/(1-f)}/T.
+\]
+\end{theorem}
+\begin{proof}
+H\"older gives
+\[
+ \sum_x w_x^f=\sum_x(p_xw_x)^f p_x^{-f}
+ \le\left(\sum_xp_xw_x\right)^f
+      \left(\sum_xp_x^{-r}\right)^{1-f}
+ \le T^{1-f}.
+\]
+The simplex is compact; uniform mass on singleton paths gives finite objective, and the function extended by infinity at uncovered vertices is lower semicontinuous, so a minimizer exists with all $p_x>0$. Perturb toward any individual path $C$ via $(1-t)\pi+t\delta_C$ for $t\ge0$. The right derivative at zero is
+\[
+ -r\left(\sum_{x\in C}p_x^{-r-1}-\sum_xp_x^{-r}\right)\ge0.
+\]
+Thus every path satisfies $\sum_{x\in C}p_x^{-1/(1-f)}\le T$. The displayed strictly positive vector is feasible by the path-scheduling criterion, and its moment is $T^{-f}\sum_xp_x^{-r}=T^{1-f}$. This proves equality and attainment.
+\end{proof}
+A candidate chain distribution and a feasible width vector are independent upper and lower certificates, even when not optimal. A sparse exact distribution of rational chain weights is suitable for outward arithmetic. The result does not require transitive closure, but a path's distinct vertices follow from acyclicity. We do not assert a computationally inexpensive optimal chain distribution for the 13-million-vertex source code; finding one is a separate optimization problem.
+
+\section{Exact nonuniform moment of two full Paley chains}
+Consider distinct primes $p,q\equiv3\pmod4$, ordered transitive Paley chains of lengths $m,n$. In modulus $p^2$ and $q^2$, respectively, free high digits give $p,q$ parallel copies per low-chain rank. On their full CRT product the number of points per rank pair is $K=pq$. Rank sum $s$ has $N_s$ rank pairs, where
+\[
+ N_s=\min(m-1,s)-\max(0,s-(n-1))+1,\quad 0\le s\le m+n-2.
+\]
+Every nonzero edge strictly increases rank sum. At a fixed coordinate rank, an edge with that coordinate unchanged must keep the actual residue (not merely its rank); the construction below respects this.
+\begin{theorem}
+For $0<f<1$, the exact maximal moment on this full product is
+\[
+ K\left(\sum_s N_s^{1/(1-f)}\right)^{1-f}.
+\]
+\end{theorem}
+\begin{proof}
+For a uniformly random $U\in[0,1)$ set
+\[
+ i_s=\max(0,s-(n-1))+\lfloor N_s U\rfloor,\qquad j_s=s-i_s.
+\]
+Successive rank pairs increase exactly one coordinate by one. Indeed the lower and upper endpoints of the allowed integer interval each increase by zero or one: with equal increments, the quantile shifts by that increment; with only the upper endpoint increasing, $\lfloor(N_s+1)U\rfloor-\lfloor N_sU\rfloor\in\{0,1\}$; with only the lower endpoint increasing, $1+\lfloor(N_s-1)U\rfloor-\lfloor N_sU\rfloor\in\{0,1\}$. Each rank pair at rank sum $s$ is uniform by construction. Independently choose a uniform free digit for each rank in each factor. Retain this digit whenever its rank stays fixed; when rank increases, the cross-rank edge is permitted for any free digits. This gives a directed path in the CRT product (one coordinate changes, the other actual residue is fixed). Every vertex at rank sum $s$ is covered with probability $1/(K N_s)$. The chain-cover upper bound therefore gives the formula. For the lower bound, give every rank-sum layer a sequential interval of length proportional to $N_s^{1/(1-f)}$. All edges increase rank sum, hence these intervals are feasible. Their moment is the stated value.
+\end{proof}
+For $p=3,q=7$ use chain lengths 2 and 3 in base $441$. The full alphabet has 126 points. At $f=1/2$, $N_s=(1,2,2,1)$ and widths $(1,4,4,1)/10$ are exactly feasible; the moment squared is $4410$, strictly above equal rank widths ($3969$) and independent interval product ($2646$). This is a finite composite gain, not a competitive exponent.
+
+\section{Six-prime grouping barrier}
+We use the exact odd-prime-power profile from the companion proof (immutable packet SHA in README). For an odd prime $p\equiv3\pmod4$ and exponent $2m$, every rankable subset of the square digraph on $\mathbb Z/p^{2m}\mathbb Z$ embeds, preserving and reflecting edges, into the canonical maximal alphabet with low digits from a largest transitive Paley chain and free digits arbitrary. Proof by induction: occupied low residues form a transitive tournament, so map them in order into a largest chain. Within each low residue, distinct second digits have no edges and can be mapped distinctly; each $(a,b)$ fiber is a rankable smaller square-power graph, and is mapped recursively. The square relation from the companion lemma verifies all ordered pairs, including the cases of equal low digits and distinct second digits. Base exponent zero is the singleton. The maximal alphabet has size $(p\tau(p))^m$, partitioned into $p^m$ complete transitive chains of length $\tau(p)^m$ by fixing each free-digit word: any first differing low-chain digit determines a forward square irrespective of higher digits. Order the low words lexicographically with lowest digit first.
+
+Let $G$ be any nonempty group of primes among $3,7,11,31,59,103$, with one square prime-power component $p_i^{2m_i}$, $m_i\ge1$, per prime. Write $B=\prod_{i\in G}p_i^{2m_i}$ and consider an arbitrary selected composite alphabet $S\subseteq\mathbb Z/B\mathbb Z$ whose projection to each prime-power coordinate is rankable. These projected subsets need not be full canonical alphabets. By the embeddings above and CRT, $S$ is isomorphic to an induced subset of the canonical full Cartesian product, preserving all directed edges (componentwise equality contributes zero-square). Set
+\[
+ Q=\prod_{i\in G}(p_i\tau_i)^{m_i},\qquad T=\max_{i\in G}\tau_i^{m_i}.
+\]
+Partition the canonical full product into $Q/T$ complete transitive chains of length $T$ by choosing a longest factor and fixing all other coordinates, then using its free-word partition. Restrict to $S$. Each occupied subchain must have total width at most one, because every pair is joined by the appropriate directed edge. Therefore for any $f\ge0$ and arbitrary positive feasible intervals,
+\[
+ Z_f(S)\le Q/T^{\min(f,1)}.
+\]
+For $0\le f\le1$, this follows from concavity with at most $T$ positive widths, including $f=0$ count. For $f\ge1$, $w^f\le w$ for $0<w\le1$. Empty intersection contributes zero, no $0^0$ convention. This bound does not require the full product to be the chosen alphabet, or a rank-height constraint on the composite.
+
+The exact six weights in the companion proof are $u=187,v=250,L=47$ and $w_i=(14,8,9,8,5,3)$, with
+\[
+ (p_i\tau_i)^{vL}\le (p_i^2)^{uL}\tau_i^{uw_i}.
+\]
+Raising to $m_i$, multiplying over $G$, and bounding every $\tau_i^{m_i}$ by $T$ gives
+\[
+ Q\le B^{u/v}T^{\gamma_G},\qquad
+ \gamma_G=\frac{u}{vL}\sum_{i\in G}w_i.
+\]
+Thus $Z_f(S)\ge B^\alpha$ at $\alpha\ge u/v$ implies $\min(f,1)\le\gamma_G$, since $T>1$. But $\gamma_G\le u/v<1$, hence $f\le\gamma_G$. Any partition into composite groups with pairwise coprime bases has disjoint prime supports, so the sum of all certified exponents $f$ is at most $u/v\le\alpha$, contradicting the strict $\sum f_i>\alpha$ in the source sufficient all-scale criterion.
+
+This closes not only separate prime-power schedules but arbitrary grouping and proper selections within rankable prime projections for precisely these six fixed primes. It does not constrain a composite alphabet whose projected sets have directed cycles, yet whose simultaneous square relation is acyclic. That is a genuine way to escape the theorem. Indeed the pinned (5,43) source kernel has a reciprocal 2-cycle in its projection to 5 and a directed triangle in its projection to 43, while all 78 composite directed edges are forward in the supplied order. The pinned (19,23) source base projections have 380 and 143 words respectively, and each contains a directed triangle, independently checked by its first differing low digit. They are distinct prime families outside the six-prime theorem, and these projection witnesses illustrate why the rankable-projection hypothesis is substantive. No full new source replay is claimed. It also does not constrain binary, changing prime families, other construction methods, or arbitrary integer square-difference-free sets.
+
+\section{Evidence and attribution}
+The companion prime-power theorem and source audit are pinned by the README. Exact source interval definitions and all-N criterion are at the pinned Git commits linked there. Eric Naslund's interval-moment CRT construction is the starting point. The new path-cover dual and grouping argument are written analytical results, not a claim of novelty over the general theory of chain polytopes or convex optimization. Portable Python exact controls check chain partitions and their actual modular edge pairs, all 203 partitions of the six primes with sample exponent vectors, uniform rank paths via rational quantile intervals, the exact half-moment dual equality, and the actual 126-point CRT example. No Lean process, third-party source modification or record claim.
+\end{document}
+

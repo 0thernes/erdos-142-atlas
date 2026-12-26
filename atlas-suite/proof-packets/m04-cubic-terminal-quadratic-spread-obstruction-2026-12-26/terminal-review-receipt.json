@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "primary_members": 5,
+  "source_blobs": 3,
+  "primary_replay": {
+    "status": "PASS",
+    "checks": {
+      "diagonal_grid_rank": 12,
+      "coefficient_eval": 33957,
+      "anchored_role": 24255,
+      "star2_pair": 235641,
+      "atom_moments": 61,
+      "rank_restriction": 24,
+      "terminal_constants": 4
+    },
+    "terminal_lower": "69977/150000",
+    "rank_cubic_per_coordinate": "13/49",
+    "scope": "Finite controls only; all-n theorem proved analytically in note.tex"
+  },
+  "axis_polynomial_pivots": 1995,
+  "alternate_anchored_role_controls": 470596,
+  "nonzero_direction_controls": 100842,
+  "quadratic_restriction_controls": 2744,
+  "restriction_equality_cases": 336,
+  "proper_terminal_margin": "2452/14706125",
+  "squared_reserve": "9489/17506250000",
+  "terminal_threshold": "101/125",
+  "terminal_grid_controls": 19800,
+  "actual_diagonal_subtraction_controls": 940,
+  "scope": "primary mathematical PASS; proper-density threshold sharpened under identical joint-rank and dimension assumptions, no low-density increment, full Lean, integer or global r5"
+}

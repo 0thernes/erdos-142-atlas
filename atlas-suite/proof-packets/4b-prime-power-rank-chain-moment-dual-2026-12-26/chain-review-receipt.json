@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "primary_manifest": "9dedd2db425fe21c40faba64a40c8c980400ae135269f601ee5d6bc3462b8412",
+  "adjacent_transport_positive_cells": 8866,
+  "exact_marginal_controls": 11880,
+  "half_moment_controls": 144,
+  "actual_modulus_441_directed_edges": 2394,
+  "actual_moment_squared": 4410,
+  "six_prime_partitions": 203,
+  "individual_group_exact_power_checks": 1348,
+  "q215_forward_edges": 78,
+  "source_projection_cycles": 4,
+  "scope": "DAG path dual, distinct-prime full CRT chain product, and six-prime grouped selected sets with rankable all projections; no unrestricted/global bound or Lean."
+}

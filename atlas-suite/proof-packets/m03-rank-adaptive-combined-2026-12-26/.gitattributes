@@ -1,0 +1,7 @@
+counterexample-controls.py -text !eol whitespace=cr-at-eol
+independent-controls.py -text !eol whitespace=cr-at-eol
+paper.tex -text !eol whitespace=cr-at-eol
+portable-result.json -text !eol whitespace=cr-at-eol
+source-pins.json -text !eol whitespace=cr-at-eol
+source-receipts.json -text !eol whitespace=cr-at-eol
+support-controls.py -text !eol whitespace=cr-at-eol

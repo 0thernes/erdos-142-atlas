@@ -1,0 +1,20 @@
+{
+  "reviewed_packet_manifest_sha256": "7ac458daf2b0256861a3f485e49d06c96b30a517b5029e1bfcd38b4ea59fdfd4",
+  "reviewed_manifest_name": "MANIFEST.sha256",
+  "all_unmodified_reviewed_members_byte_exact": true,
+  "changes": [
+    {
+      "file": "independent-review.md",
+      "reviewed_packet_sha256": "1b1389603923190b530afcb56dd8e64a4c5859538c3c70748c20770d772be3a8",
+      "public_sha256": "64803f075ac7692c28c6019c3d5dfa3d62b5021baef3e839b7696747b693a333",
+      "scope": "Unicode prose operator and trailing whitespace normalization only."
+    },
+    {
+      "file": "README.md",
+      "reviewed_packet_sha256": "5874d8d623a03b6ac615a19697748eca3a7b2771907e9e465d861b9d49e74889",
+      "public_sha256": "e3949b142df02b53537ce1199185a8e1bd403a1c29e24d7d558a3ccb091d47c7",
+      "scope": "Unicode prose operator and trailing whitespace normalization only."
+    }
+  ],
+  "scope": "Outer SHA256SUMS, exact inner payload manifest rebound after documented prose typography and outer wrapper adaptation. No mathematical proof or computational algorithm altered."
+}

@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "source_pins": 4,
+  "evaluation_image": 2401,
+  "scalar_solutions": 33,
+  "tensor_ratio": "77/81",
+  "cube_controls": 2401,
+  "dual_characters": 2400,
+  "convolution_evaluation_stages": 24,
+  "proper_m14_half": [
+    1,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24
+  ],
+  "rankindependent_fiber_example": "1/49",
+  "growing_r_base": "1183/2401"
+}

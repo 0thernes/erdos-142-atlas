@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "primary_manifest": "e1902186e883ef447d4cefb6003ea5088aa69229aa55bee397fda57b999d25e1",
+  "moving_lift_uniqueness_controls": 3367,
+  "negative_arc_controls": 15561,
+  "positive_arc_controls": 15561,
+  "general_integer_carry_identity_controls": 4851,
+  "integer_carries": [
+    -5,
+    -4,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "scope": "Borel finite lift values, fixed-history scalar affine maps and actual local prefix conditions; no numerical rate improvement."
+}

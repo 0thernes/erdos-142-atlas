@@ -1,0 +1,17 @@
+{
+  "T": 74,
+  "T_lines": 126,
+  "T_nullity": 8,
+  "T_rank": 66,
+  "V": 88,
+  "V_lines": 280,
+  "V_nullity": 7,
+  "V_rank": 81,
+  "scope": "Historical exact source receipt, all source witness coordinates/labels omitted.",
+  "source_pins": {
+    "anc/geometry.py": "63a7c2701bde827b70a3c8d083d1b5c4b943f1c616167840db361f5485116908",
+    "anc/tables.json": "d16da24a2cca4162cc6371b3d47009007a584d21e3bf7f8b7e1f9d9999afee8f",
+    "words.tex": "8c816394a47463bcb8ef695f1ea53ecd6c6994d141f30cf33bdc791327aa17e1"
+  },
+  "omitted_witness_count": 14
+}

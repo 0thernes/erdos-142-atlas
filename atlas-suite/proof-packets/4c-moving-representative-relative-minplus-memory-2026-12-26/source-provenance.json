@@ -1,0 +1,150 @@
+{
+  "packets": {
+    "moving-primary": {
+      "source_manifest_sha256": "e1902186e883ef447d4cefb6003ea5088aa69229aa55bee397fda57b999d25e1",
+      "public_copies": {
+        "moving-primary-receipt.json": {
+          "source_member": "result.json",
+          "source_sha256": "752a6e0f98e8c7e12ca3e1effdda6836be4f05578f03a9603506da2d4b947956",
+          "sha256": "752a6e0f98e8c7e12ca3e1effdda6836be4f05578f03a9603506da2d4b947956",
+          "scope": "byte-exact source"
+        },
+        "verify-moving-primary.py": {
+          "source_member": "verify.py",
+          "source_sha256": "383cf07d2ffe9fc3e958e879d3d44ae88a0483e3119c7992c70a78b781ebb13c",
+          "sha256": "383cf07d2ffe9fc3e958e879d3d44ae88a0483e3119c7992c70a78b781ebb13c",
+          "scope": "byte-exact source"
+        }
+      }
+    },
+    "moving-review": {
+      "source_manifest_sha256": "3660933b0b36a66a353bd60ffe0f7a8663e774aba75693dec9d0b06f58fd013a",
+      "public_copies": {
+        "moving-review-receipt.json": {
+          "source_member": "result.json",
+          "source_sha256": "6976653d3fb753f9e0d8f40bba3f678c78d642c058e5c99d83a3bf0ec2a13961",
+          "sha256": "6976653d3fb753f9e0d8f40bba3f678c78d642c058e5c99d83a3bf0ec2a13961",
+          "scope": "byte-exact source"
+        },
+        "moving-review.md": {
+          "source_member": "README.md",
+          "source_sha256": "5cfb37fa34cf5c16d5136843fe80baa9e52399b32ff472aac2e51ae1a44c87c1",
+          "sha256": "d6c44648b591b8007c03c38d8a6949cd2b3a93d30ade1727c53849baa3935e00",
+          "scope": "byte-exact source"
+        },
+        "verify-moving-review.py": {
+          "source_member": "verify.py",
+          "source_sha256": "c112c7395406d41b88cd68728f4ee5ac04a3699e7d032ad15a448b15e6b8d7aa",
+          "sha256": "6c3a5c7e5c31ff7c334571ef811f56e79b2b922b7684248ccf87f93596127555",
+          "scope": "Private manifest-tree access excluded; exact own arithmetic preserved and source-only output field omitted."
+        }
+      }
+    },
+    "convex-primary": {
+      "source_manifest_sha256": "f7a283758c0e9a22c1fb74949d051d9054f3b66521cdce688503e940d2bce310",
+      "public_copies": {
+        "convex-primary-receipt.json": {
+          "source_member": "result.json",
+          "source_sha256": "a68fc8cc3c0246b97b92367fe3905a20061bc32a7bf18490b7eba105714906cd",
+          "sha256": "a68fc8cc3c0246b97b92367fe3905a20061bc32a7bf18490b7eba105714906cd",
+          "scope": "byte-exact source"
+        },
+        "verify-convex-primary.py": {
+          "source_member": "verify.py",
+          "source_sha256": "6512303fed691db88da3bbaff29c70f78a4693878e3a98c1f85062dc2aa0b0d6",
+          "sha256": "6512303fed691db88da3bbaff29c70f78a4693878e3a98c1f85062dc2aa0b0d6",
+          "scope": "byte-exact source"
+        }
+      }
+    },
+    "convex-review": {
+      "source_manifest_sha256": "d183cb36775fc4abaaf93793330690ca2667e82339fa18477e253230565c942d",
+      "public_copies": {
+        "convex-review-receipt.json": {
+          "source_member": "result.json",
+          "source_sha256": "897df81f12ae48b94217a76880c935d0bd00436ffb2612b9c5e0c31cd1c680e6",
+          "sha256": "897df81f12ae48b94217a76880c935d0bd00436ffb2612b9c5e0c31cd1c680e6",
+          "scope": "byte-exact source"
+        },
+        "convex-review.md": {
+          "source_member": "README.md",
+          "source_sha256": "d58890979c9df64e635b08da42f32c00483803ffc5ccd9e51f77bfb7913841ac",
+          "sha256": "5d6fa12c1db49822fb0ae489d479fde62b3e68fc9b885852f8c9ed187e039b16",
+          "scope": "byte-exact source"
+        },
+        "verify-convex-review.py": {
+          "source_member": "verify.py",
+          "source_sha256": "2f47305c38591640edee8e9d071830d1e2399ebe53c1a79c5b4ec07943225130",
+          "sha256": "4bf3e94a00f3b2bd39aad3ba0d169eb2290f495cf328ed28f9f6a7e68416667b",
+          "scope": "Private manifest-tree access excluded; exact own arithmetic preserved and source-only output field omitted."
+        }
+      }
+    },
+    "minplus-primary": {
+      "source_manifest_sha256": "4c9e7e5b66306a939a98acabbb535793a18769001807504ebaccd7642b3d7e6d",
+      "public_copies": {
+        "minplus-primary-receipt.json": {
+          "source_member": "result.json",
+          "source_sha256": "6f13f08b729f2d3d3f12826fb6acd27d269e56eb98afc12445d9a4881bfc743b",
+          "sha256": "6f13f08b729f2d3d3f12826fb6acd27d269e56eb98afc12445d9a4881bfc743b",
+          "scope": "byte-exact source"
+        },
+        "verify-minplus-primary.py": {
+          "source_member": "verify.py",
+          "source_sha256": "cdb9ca48affd66b20e061f686e35e1b2ec50f33f6312163ea111551b53e921e6",
+          "sha256": "cdb9ca48affd66b20e061f686e35e1b2ec50f33f6312163ea111551b53e921e6",
+          "scope": "byte-exact source"
+        }
+      }
+    },
+    "minplus-review": {
+      "source_manifest_sha256": "e09fb09cebaa29d17982d0020593e76162029f89c894d21c1872570fb30b9cb8",
+      "public_copies": {
+        "minplus-review-receipt.json": {
+          "source_member": "result.json",
+          "source_sha256": "612ca5772eb84c8d2f86b3be41841ebf526de684ad7d41fb09267617836eae9e",
+          "sha256": "612ca5772eb84c8d2f86b3be41841ebf526de684ad7d41fb09267617836eae9e",
+          "scope": "byte-exact source"
+        },
+        "minplus-review.md": {
+          "source_member": "README.md",
+          "source_sha256": "7b71da1949b31ef614a2d78999ca40e1990b15739172c7dbaa8035b3d0234acc",
+          "sha256": "da77e6a7f44dda44db2e152bfc70ceeaf94ee239a6b52dc1bb73de073dc11872",
+          "scope": "byte-exact source"
+        },
+        "verify-minplus-review.py": {
+          "source_member": "verify.py",
+          "source_sha256": "4de06f00fef773fcf597fc017d903de845d4b847205bc85205c94b5e2d7d28d0",
+          "sha256": "0c52754bdd02918f2212486f9434eaa40bb4d8715b301814e65390736a2573a4",
+          "scope": "Private manifest-tree access excluded; exact own arithmetic preserved and source-only output field omitted."
+        }
+      }
+    }
+  },
+  "combined_paper": {
+    "sha256": "c8519f3a20341a34b3aec09d59c0cb94761d509776caed1d769384abbaf0589a",
+    "source_bodies": {
+      "moving-primary": {
+        "source_member": "paper.tex",
+        "source_sha256": "9f44a7f6a65668c2c557f179dff3c28df9c0e488eb8c9637904bbe29ba42a1c0",
+        "body_sha256_LF": "4069aa84dcf83efdb42fcc7311dddffea1733c61af159b37d6926cf4946821e2",
+        "scope": "Primary mathematical body retained verbatim apart from line endings and new section heading."
+      },
+      "convex-primary": {
+        "source_member": "paper.tex",
+        "source_sha256": "97e2485abd7726a46e2b9e70298933065af0c9b8bc7be46f97ee4d60ed9fab08",
+        "body_sha256_LF": "7bc2f7acd5c3fbcae3165f535758139369822943dc844e70386310c35780c473",
+        "scope": "Primary mathematical body retained verbatim apart from line endings and new section heading."
+      },
+      "minplus-primary": {
+        "source_member": "paper.tex",
+        "source_sha256": "208f49db7025f02e6674d971b02e7923cacce4be72ee7dcf0a1b5ba9b0b6dec9",
+        "body_sha256_LF": "d5b136f8e0d297b971d6f4a8300e40f809686b1f8e5c27caa8d96dd27808e5b1",
+        "scope": "Primary mathematical body retained verbatim apart from line endings and new section heading."
+      }
+    },
+    "addendum_source_manifest": "e09fb09cebaa29d17982d0020593e76162029f89c894d21c1872570fb30b9cb8",
+    "scope": "Integrated own source bodies, new titling and headings, exact independent envelope addendum, no new rate.",
+    "pdf_sha256": "49a83c1cd4b00e0ce497284206f610bd11cb4ba9f57f5fbd7c9ed0cc898972e2"
+  }
+}

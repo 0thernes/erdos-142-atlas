@@ -1,0 +1,14 @@
+# M03 rank filter counterexample and rank-adaptive repair
+
+Alexander Stephen Donahue · Independent Researcher, Spokane, Washington · ORCID 0009-0006-8168-9648. AI-assisted mathematics; independently checked, not peer reviewed.
+
+The combined paper contains two complementary quantified results:
+1. **Disproof of the fixed high-rank-only residual implication.** Over F5, for any additional linear/quadratic complexity r, baseline d, and error parameter t, a hidden cubic graph gives relative density 1/5, two-sided spread as small as 8·5^(−t)/(1−5^(−2t−3)) at R≥4r+2d+4t+6, and exact relative ordered-AP ratio (1+4·5^(−m))/25. Its actual U3 residual exceeds both old and new sufficient tolerances. The omitted intermediate-rank one-quadric detector Q=q≠0 or affine probe u=0,z=q finds a 24% density increment. This does not disprove rank-adaptive spread or any general r4 upper bound.
+2. **A sufficient repaired finite-field interface.** Three Cauchy–Schwarz steps preserve actual support and density factors. Direct residual tolerance α³ν^(3/2)/10 (or /30 for the weighted-model version), replacing α⁴ν³/25, gives a smaller inverse argument. With the exact named inverse theorem, rank-adaptive affine tests of complexity C_R=min(R,floor((R−1)/2)+2) plus one high-rank quadric enforce the residual under a very tiny explicit ε, e.g. 1/(4L(M)). This is not an ordinary 10% spread theorem or a polylogarithmic density iteration.
+
+The exact catalogue gates **OP-13 (M03 quasipolynomial/stronger 4-AP) remains WIP** and **S4 (Gowers U³/U⁴ inverse and polynomiality) remains open**. The disproof closes an invalid inference, not the problem. The constructive interface reduces one loss and specifies a valid, stronger test; constant-spread and useful complexity, all-density iteration, integer transfer, and any new asymptotic r4 bound remain open. No new 4a/4b/4c bound, #142 closure, priority, or fresh Lean claim.
+
+## Reproduce
+Run python -B verify.py. It runs three adapted synthetic exact scripts, compares their complete JSON outputs to the sealed portable receipt, and checks the packet manifest. No external source is fetched or private source reproduced. The optional command python -B verify.py --source-repo <checkout> additionally checks the actual named dependency blobs using git show on the exact public commit (read-only), independently of the working tree. This is byte verification, not a Lean rebuild. Use tectonic paper.tex for the paper. Python standard library only.
+
+source-receipts.json records exact original primary/review manifest digests and member hashes, not copies of protected source. source-pins.json defines public pinned source hyperlinks and dependency names; earlier own proof packet references are digest-only. portable-result.json records exact source-independent outputs. CLAIMS.md records theorem/verification scopes. The combined paper is our own exposition with no redistribution of upstream PDF, private data, or third-party code.

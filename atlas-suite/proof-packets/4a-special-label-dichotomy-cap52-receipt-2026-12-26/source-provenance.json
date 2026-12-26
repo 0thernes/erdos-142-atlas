@@ -1,0 +1,104 @@
+{
+  "packets": {
+    "label-primary": {
+      "source_manifest_sha256": "a18e0ea1e876e79fb7b493de4e7b3421b18a4185b16923934445a23c0973c6f2",
+      "public_copies": {
+        "label-primary-receipt.json": {
+          "source_member": "result.json",
+          "source_sha256": "ebfab0fc49e99e53d60070c1f1ff4864e2b3efd3a05b1460da72fbfd79956425",
+          "sha256": "55ef793d2ce5e1f156150aa0ef055b5d749f3b4f66678bd0eba68218d7bd51e6",
+          "scope": "Removed all omitted source witness point IDs and forced label values; retained aggregate count only."
+        }
+      }
+    },
+    "label-review": {
+      "source_manifest_sha256": "9382742f78b06e601f9d8c24a5ea5b5c481a5f521d9f0e66de46a458d0f4ed6f",
+      "public_copies": {
+        "label-review-receipt.json": {
+          "source_member": "result.json",
+          "source_sha256": "a84a286815f297ddcf5f8169bf61d0557dd9306434c3affc3e74ca00bb847732",
+          "sha256": "e2349891f800d4c08d7f5ff8e1fa37b9d2a6eb81f3657e7de26824088e4787fd",
+          "scope": "Removed per-singleton row metadata, retained only aggregate ranks and counts."
+        },
+        "label-independent-review.md": {
+          "source_member": "README.md",
+          "source_sha256": "997b281612281bc33467d469c59a71d0247fda9cce7e6cc222ec094a97edf79d",
+          "sha256": "7518cbec169924776ea24f1123d7953a149cefb95b09467e9ad415546f4b4964",
+          "scope": "byte-exact source"
+        }
+      }
+    },
+    "cap-primary": {
+      "source_manifest_sha256": "eee674c01e5bbe0e6d3328416478f79bc79d984ff33b0dda5d8ac7b3591cb919",
+      "public_copies": {
+        "cap-primary-cnf-receipt.json": {
+          "source_member": "cnf-result.json",
+          "source_sha256": "0c3537e1aef9b78706e097fb25497760c7ffebda361944759a9ecd161dc4d2e6",
+          "sha256": "0c3537e1aef9b78706e097fb25497760c7ffebda361944759a9ecd161dc4d2e6",
+          "scope": "byte-exact source"
+        },
+        "cap-primary-rup-receipt.txt": {
+          "source_member": "rup-result.txt",
+          "source_sha256": "bf24ea95025f40b7bf03ddfac2e2f787a9a6197a078630fd55008681fd5832cc",
+          "sha256": "bf24ea95025f40b7bf03ddfac2e2f787a9a6197a078630fd55008681fd5832cc",
+          "scope": "byte-exact source"
+        },
+        "cap-primary-controls-receipt.json": {
+          "source_member": "controls-result.json",
+          "source_sha256": "0d11379904d44779c4a21a2000a53c639890fc0712cf8e9f5bdb49c9a448bc5e",
+          "sha256": "0d11379904d44779c4a21a2000a53c639890fc0712cf8e9f5bdb49c9a448bc5e",
+          "scope": "byte-exact source"
+        }
+      }
+    },
+    "cap-review": {
+      "source_manifest_sha256": "d8f4ee0199d4be5b3835bb37d323406dae40e3464b49dccfc3319d5a04e56c83",
+      "public_copies": {
+        "cap-review-receipt.json": {
+          "source_member": "result.json",
+          "source_sha256": "5e7a1089b017735d50dd6f9804a1037baf59a4f0888599c0c8e8e2ff1fac8286",
+          "sha256": "5e7a1089b017735d50dd6f9804a1037baf59a4f0888599c0c8e8e2ff1fac8286",
+          "scope": "byte-exact source"
+        },
+        "cap-independent-review.md": {
+          "source_member": "README.md",
+          "source_sha256": "7f0e8888a9cfc6866ccf488b87a3f1ed50927e66a6cea70cfa94705d334a1365",
+          "sha256": "6a0b899da063566824dcd823747cd363416eb372a608ffa077cc6d3d59ba1b19",
+          "scope": "byte-exact source"
+        },
+        "generic-rup-checker.rs": {
+          "source_member": "review-rup.rs",
+          "source_sha256": "4680090f9736b311ae1b3a1ed46cff88ded45f88834157a438cb62e8b1f78918",
+          "sha256": "4680090f9736b311ae1b3a1ed46cff88ded45f88834157a438cb62e8b1f78918",
+          "scope": "byte-exact source"
+        }
+      }
+    }
+  },
+  "combined_paper": {
+    "sha256": "0e3bad36baad099a5ce880ed54952b041b424afbb0713ed5d7a03b1b72cad5eb",
+    "source_bodies": {
+      "label-primary": {
+        "source_member": "paper.tex",
+        "source_sha256": "4331cd60bf2b5c221405ec5a2600de6990b25a592d6ac9e7712192d87fc3919c",
+        "body_original_sha256_LF": "09d6e9023b258d9186b7023047f36d15b96e002a8e563a24458ec7c06d5465b7",
+        "public_body_sha256_LF": "09d6e9023b258d9186b7023047f36d15b96e002a8e563a24458ec7c06d5465b7",
+        "scope": "Own original primary theorem/proof body; only cap certificate wording clarifies private receipt projection."
+      },
+      "cap-primary": {
+        "source_member": "paper.tex",
+        "source_sha256": "4551acf4c1842722bb91c3aca326264d519bf2dde09aae5651fad0f7acf38c21",
+        "body_original_sha256_LF": "23e576d479d98f2270f51eadcf0de527e1bda1d5e9a509639169f38d8fe6743a",
+        "public_body_sha256_LF": "413b11dbc6e40f752c9ae5161da2c358d63a3df602e57fd73c63605da1c64b74",
+        "scope": "Own original primary theorem/proof body; only cap certificate wording clarifies private receipt projection."
+      }
+    },
+    "scope": "Own paper proof bodies combined, cap private certificate status explicit, independent aggregate addendum.",
+    "pdf_sha256": "c437c5ffd163e1d891ab601fc4ad454d6eb0b1886b6cad10c8614183064922f0"
+  },
+  "private_artifact_digests": {
+    "alpha53-own.cnf": "7b594321815ea68ff13b015737a5200adf23e21e38ce16adf9100fe061afeeba",
+    "alpha53-own.drup": "23258761fa14e9c68a1f94bdcdb9d3db5868ad7fb814062ec15392229e0076b1"
+  },
+  "private_artifacts_included": false
+}

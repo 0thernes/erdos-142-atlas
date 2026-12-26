@@ -1,0 +1,274 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Cubic Polar-Star Terminal Counting and the Quadratic-Spread Obstruction for Five-Term Progressions}
+\author{Alexander Stephen Donahue\\Independent Researcher, Spokane, Washington\\ORCID: 0009-0006-8168-9648}
+\date{26 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We present two complementary scoped finite-field results for M04 over $\mathbb F_7^n$. A joint cubic polar-rank hypothesis provides uniform coefficient-star counts, explicit affine-restriction rank losses, and a proper 5-AP in every sufficiently dense subset of any atom. Independent proper-direction subtraction sharpens the sufficient relative density to $101/125$. Conversely, a union of high-dimensional cubic atoms can have arbitrarily small balanced $U^3$ norm and near-uniform density on every bounded (even certain linearly growing) family of arbitrary quadratic fibers, yet proper 5-AP density below an arbitrary fixed fraction of the independent-density baseline. These results identify which lower-order shortcut fails and establish an actual higher-order terminal interface. They do not establish an inverse theorem, density increment, global bound on $r_5$, or integer transference.
+\end{abstract}
+\noindent MSC2020: 11B25, 11B30, 11T23, 11L07, 05D10.
+\clearpage
+\tableofcontents
+\section*{Reading guide}
+Part I proves the high-rank cubic terminal theorem and the independent refinement. Part II proves the lower-order obstruction. The two progression normalization conventions are deliberately distinct: Part I measures proper progressions as a proportion of all ambient pairs, while Part II divides by the number of pairs with nonzero direction. The difference is explicitly accounted for in each proof. The obstruction concerns unions of cubic atoms and the independent-density baseline; it is not a counterexample to factor-aware counting on a single high-rank atom. Both are independent mathematical derivations with exact finite controls, not priority claims.
+
+
+The finite-field W06/OP-14 terminal counting gate is now available under explicit joint rank and relative-density assumptions. W04 (low-cost $U^4$ inverse), W05 (conditioned rank and density preservation), W07/W08 (actual iterative boost) and OP-15/W10 (integer nil-Bohr transfer) still require proof. The lower-order counterexample rules out substituting bounded quadratic spread for cubic-aware mixing at the random-density baseline. Neither result is an unconditional asymptotic upper bound for integer or finite-field $r_5$.
+\clearpage
+\part{Constructive high-rank cubic terminal gate}
+\section{Setting and source interface}
+Let $V=\mathbb F_7^n$, $p=7$, and let $P_{r,i}:V\to\mathbb F_7$ have total degree at most $r$ for $1\le r\le3$, $1\le i\le d_r$. Write $P_{r,i}^{[r]}$ for its degree-$r$ homogeneous part. Set
+\[
+ d=\sum_r d_r,\quad s=\sum_r r d_r,\quad m_t=d+ts.
+\]
+The atom at any vector $c$ of $d$ prescribed values is
+$W_c=\{y:P_{r,i}(y)=c_{r,i}\ \forall r,i\}$.
+This supplies a concrete high-rank terminal counting interface for M04 W06 (Killer C), OP-14 and its finite-field A1/A2 interfaces, with B19 (rank distinction); it does not supply the distinct OP-15 integer nil-Bohr engine.
+The existing \href{https://github.com/0thernes/erdos-142-m04-higher-order-frontier/blob/37f8afa70ebc0f93fa1d171680aac8aa4e2433ce/M04Frontier/M04FiveTierRegimeAndReductions.lean}{M04 three-killer model} lines 214--263 is explicitly a conditional density-increment closure. The conditioned-cubic elimination and U4 phase-graph modules do not by themselves ensure the joint rank or arbitrary-set mixing used here.
+
+For a multilinear $r$-form $T$, set
+\[
+ b(T)=\mathbb E_{v_1,\ldots,v_r\in V}e_p(T(v_1,\ldots,v_r)),\qquad
+ e_p(z)=\exp(2\pi iz/p).
+\]
+For $r\ge2$, orthogonality gives $b(T)=\Pr[T(v_1,\ldots,v_{r-1},\cdot)=0]\in(0,1]$. The polar form $T_{r,i}$ is the $r$-fold additive derivative of $P_{r,i}^{[r]}$; it is symmetric multilinear (factor $r!$ on a repeated diagonal). Assume:
+\begin{itemize}
+\item The leading linear forms $P_{1,i}^{[1]}$ are linearly independent.
+\item For each $r=2,3$ and every nonzero $a\in\mathbb F_7^{d_r}$, $b(\sum_i a_i T_{r,i})\le7^{-R_r}$.
+\end{itemize}
+Missing degree blocks impose no condition. These are assumptions on \emph{all nonzero combinations} of the same degree, not individual form rank or a slice/partition rank declaration.
+
+\section{Star count: explicit uniform coefficient arrays}
+For $t\ge0$ consider variables $(y,h_1,\ldots,h_t)$ in $V^{t+1}$. For each $P_{r,i}$ use the common constant coefficient $P_{r,i}(y)$, and for each leg $j$ all coefficients of $z^k$ ($1\le k\le r$) in the univariate polynomial $P_{r,i}(y+zh_j)$. There are exactly $m_t$ coefficients, not $t$ independent full sets of five point values.
+\begin{theorem}
+For every prescribed array $C\in\mathbb F_7^{m_t}$,
+\[
+ \left|\Pr[\text{coefficient array}=C]-7^{-m_t}\right|
+ \le 7^{-m_t}(7^{m_t}-1)\,\eta,
+ \qquad \eta=\max_{r=2,3:\ d_r>0}7^{-R_r/2^r},
+\]
+where the maximum over no higher degrees is zero. More precisely, the sum may be replaced by the individual bounds for each nonzero Fourier coefficient, with linear top degree giving zero.
+\end{theorem}
+\begin{proof}
+Expand the indicator by character orthogonality. For a nonzero Fourier coefficient combination $F$, choose the largest degree index $r$ with a nonzero coefficient. Restrict to a direction subspace
+\[
+ (y,h_1,\ldots,h_t)=(u,\lambda_1u,\ldots,\lambda_tu),\quad u\in V.
+\]
+The degree-$r$ homogeneous part of the restriction is
+\[
+ \sum_i\left(a_{r,i,0}+\sum_{j=1}^t\sum_{k=1}^r
+ a_{r,i,j,k}\binom rk\lambda_j^k\right)P_{r,i}^{[r]}(u).
+\]
+The bracket polynomials in $\lambda$ are nonzero for at least one $i$, since the monomials $1,\lambda_j^k$ are distinct and $\binom rk\ne0$ in characteristic 7. A nonzero polynomial of degree in each variable less than 7 cannot vanish on the full field grid, by the univariate root bound inductively. Choose a single $\lambda$ with nonzero vector of brackets. The same top homogeneous part holds on every translate of this subspace; translations change only lower degrees. If $r=1$, independence gives a nonconstant linear phase, hence zero bias. If $r\ge2$, repeated Cauchy--Schwarz on the $u$ variable gives
+\[
+ |\mathbb E_u e_p(F(z_0+(u,\lambda_1u,\ldots)))|^{2^r}
+ \le \mathbb E_{v_1,\ldots,v_r,u} e_p(\Delta_{v_1}\cdots\Delta_{v_r}F)=b(T),
+\]
+where conjugates in the cube expansion effect the additive derivative up to the harmless overall sign. For completeness, the first identity $|\mathbb E f|^2=\mathbb E_{u,v}f(u+v)\overline{f(u)}$ and iterative Cauchy--Schwarz in the previously fixed shifts bound each squared mean by the mean square of conditional means, producing the displayed cube. The derivative is constant in $u$ and has polar form the indicated nonzero combination; the bound is uniform in the affine coset. Average over cosets then use triangle inequality. Every nonzero Fourier coefficient is bounded as stated. The zero coefficient is exactly $7^{-m_t}$. Summation yields the absolute error.
+\end{proof}
+
+For 5-APs, a degree-$r\le3$ univariate polynomial equals a fixed constant at $z=0,1,2,3,4$ if and only if its constant coefficient equals that value and all higher coefficients vanish, since these are distinct elements and five roots exceed degree. Thus for the star with $t$ legs contained in one atom,
+\[
+ \tau_t=\Pr[y\in W_c,\ y+\ell h_j\in W_c\ (j=1,\ldots,t,\ \ell=1,2,3,4)]
+ =7^{-m_t}(1+\theta_t),\quad |\theta_t|\le(7^{m_t}-1)\eta.
+\]
+In particular $\tau_0=|W_c|/7^n$. The raw 5-point density is $7^{-(d+s)}$ up to the error, not $7^{-5d}$. Replacing the coefficient map by five unconstrained independent factor-values is false (fourth difference vanishes for a cubic).
+
+\section{Dense proper progression terminal gate}
+\begin{theorem}
+Suppose $R_r\ge 2^r(m_2+5)$ for each present degree $r=2,3$, and the leading linears are independent. If $n\ge s+1$, then every $W_c$ is nonempty and every $A\subseteq W_c$ with $|A|\ge(9/10)|W_c|$ contains a proper 5-term progression. In fact
+\[
+ \Pr_{x,h\in V}[x,x+h,\ldots,x+4h\in A]>(2/5)7^{-(d+s)}.
+\]
+\end{theorem}
+\begin{proof}
+For $t=0,1,2$, the star relative error is at most $7^{-5}<10^{-4}=\epsilon$. Hence $\tau_0>0$. On $W_c$ define $a(y)=\Pr_h[y+\ell h\in W_c\ (\ell=1,2,3,4)]$. Then $\mathbb E_{y\in W_c}a(y)=\tau_1/\tau_0$ and $\mathbb E_{y\in W_c}a(y)^2=\tau_2/\tau_0$. In particular,
+\[
+ \mathbb E_{y\in W_c}(7^sa(y)-1)^2
+ =\frac{7^{2s}\tau_2-2\,7^s\tau_1+\tau_0}{\tau_0}
+ \le \frac{4\epsilon}{1-\epsilon}.
+\]
+The same bound applies to the degree at each progression position $i=0,\ldots,4$: reanchor $(x,h)$ at $y=x+ih$. The five evaluation parameters become $-i,\ldots,4-i$; their distinctness and presence of 0 give exactly the same coefficient condition. In fact the anchored degree function is pointwise identical for every $i$ by the polynomial-root argument, not by a spurious symmetry of 5-element subsets of the field.
+
+Let $B=W_c\setminus A$ and $\beta=|B|/|W_c|\le1/10$. For any role $i$, the proportion of all ambient pairs forming a 5-AP in $W_c$ with that point in $B$ is
+\[
+ \tau_0\mathbb E_{y\in W_c}1_B(y)a(y)
+ \le 7^{-(d+s)}(1+\epsilon)
+ \left(\beta+\sqrt{\frac{4\beta\epsilon}{1-\epsilon}}\right).
+\]
+Subtract all five bad-role counts from $\tau_1$ (a union bound, so overlaps cause no issue). Since $4\beta\epsilon/(1-\epsilon)\le4/99990<(1/150)^2$,
+\[
+ 7^{d+s}\Pr[\text{5-AP in }A]\ge
+ 1-\epsilon-5(1+\epsilon)(1/10+1/150)>2/5.
+\]
+The only degenerate progressions have $h=0$, contributing $|A|/7^{2n}\le(1+\epsilon)7^{-d-n}$. The latter is $\le(1+\epsilon)7^{-d-s-1}<(2/5)7^{-d-s}$ by $n\ge s+1$. Thus a pair with $h\ne0$ exists, and its five points are distinct in characteristic 7.
+\end{proof}
+This is a genuine relative-density terminal theorem for arbitrary subsets of an explicitly high-rank atom, not mere nonemptiness of the atom. It cannot furnish a density increment when $A$ has small density: no arbitrary-$A$ U4 inverse, relative counting or spread-to-mixing claim is made.
+
+\section{Rank survives affine restrictions quantitatively}
+\begin{lemma}
+For a codimension-$c$ linear subspace $H\le V$ and $r\ge2$,
+\[
+ b(T|_{H^r})\le7^{rc}b(T).
+\]
+Consequently a joint rank threshold $R_r$ decreases by at most $rc$ under restriction to an affine translate of $H$.
+\end{lemma}
+\begin{proof}
+The restricted bias is the probability over $r-1$ independent uniform $H$-vectors that their contraction into $V^*$ belongs to $H^\perp$ (not necessarily zero on $V$). Enlarge the averaging set to all $V^{r-1}$; since the indicator is nonnegative, this costs at most $7^{(r-1)c}$. For each fixed first $r-2$ ambient vectors, the last contraction variable is a linear map $V\to V^*$. In its image, the intersection with $H^\perp$ contains at most $7^c$ values, each fiber having the same size as the zero fiber. This costs at most $7^c$ relative to zero-contraction probability. Combine. Affine translation does not change top homogeneous parts after identification with $H$. The argument applies to every original nonzero coefficient combination.
+\end{proof}
+For linear factors use independence after restriction, or remove dependent equations and test consistency of their targets, since restriction may destroy linear independence. This lemma is only about affine restrictions. Conditioning on arbitrary quadratic or cubic equations is not an affine restriction; preserving rank or fresh gain under those operations remains a separate obligation.
+
+\section{Nonvacuity and negative controls}
+For disjoint coordinate blocks take independent linear coordinate functions, quadratic sums of squares of block length $b_2$, and cubic sums of cubes of block length $b_3$. A nonzero quadratic polar combination on any one active block has bias $7^{-b_2}$. A nonzero cubic combination has polar term $6\gamma uvw$ coordinatewise; its bias per coordinate is the exact fraction $13/49$ (at least one of two variables zero). Disjoint blocks multiply bias. Since $(13/49)^2<1/7$, choices $b_2\ge R_2$ and $b_3\ge2R_3$ meet the joint conditions. Additional unused coordinates ensure $n\ge s+1$. In particular the theorem has explicit families satisfying every hypothesis, while not guaranteeing that arbitrary inverse-theorem outputs have those properties.
+
+Individual high rank is insufficient: two identical high-rank factors with distinct target values define an empty atom, even if each individual factor passes its rank threshold. Even for an independent linear factor on $V=\mathbb F_7$ with singleton atom, density one does not produce a proper AP: terminal dimension cannot be silently omitted. A degree-three evaluation tuple with zero first four values and nonzero fifth value is impossible, demonstrating that the naive independent-five-values heuristic is false. A hyperbolic quadratic $P(a,b)=ab$ restricted to $H=\{a=0\}$ shows the codimension bias penalty $7^{2c}$ can be attained for degree two.
+
+The exact accompanying controls check coefficient expansion and five-evaluation equivalence, independently enumerate finite 0-, 1- and 2-leg configurations for scalar and mixed-degree examples, verify anchored-role equality and the moment formula, and confirm the rank and terminal constants. These experiments are not used to infer the all-dimensional theorem. No new Lean build; no claim of novelty or global M04 closure.
+\section{Independent proper-direction refinement}
+\begin{theorem}
+Under the assumptions of the reviewed cubic polar-star terminal theorem ($R_r\ge2^r(m_2+5)$, independent leading linears, $n\ge s+1$), every subset of a cubic atom of relative density at least $101/125$ contains a proper five-term progression. Its count as a probability over all ambient $(x,h)$ pairs, with $h\ne0$, is strictly greater than
+\[
+                  \frac{2452}{14706125}\,7^{-d-s}.
+\]
+\end{theorem}
+\begin{proof}
+Use the original notation $\tau_t$ and anchored function $a(y)$, with $\epsilon=7^{-5}$. The reviewed star theorem gives relative error at most $\epsilon$, and
+\[
+ \mathbb E_{y\in W}(7^sa(y)-1)^2\le4\epsilon/(1-\epsilon).
+\]
+For $B=W\setminus A$ and $\beta=|B|/|W|\le24/125$, put
+$q=17/2500$. Then
+\[
+ q^2-4(24/125)\epsilon/(1-\epsilon)=
+ \frac{9489}{17506250000}>0 .
+\]
+In particular the bad-role count, before removal of its diagonal, is at most
+$\tau_0\cdot 7^{-s}(\beta+q)$, by Cauchy--Schwarz and the strict inequality above (if $\beta=0$, the role count is zero).
+The proper bad-role count is exactly that all-direction actual count minus
+$\beta\tau_0 7^{-n}$, because each $y\in B$ contributes precisely one zero direction to any anchored role. Similarly the proper original atom count equals $\tau_1-\tau_0 7^{-n}$. Applying the union bound only over proper directions gives
+\begin{align*}
+ \Pr[\text{proper 5-AP in }A]&\ge
+ \tau_1-5\tau_0\mathbb E_{y\in W}1_B(y)a(y)
+      -(1-5\beta)\tau_0 7^{-n}\\
+ &\ge 7^{-d-s}\left[1-\epsilon-5(1+\epsilon)(\beta+q)
+       -(1-5\beta)(1+\epsilon)7^{s-n}\right].
+\end{align*}
+Because $\beta\le24/125<1/5$, the bracket decreases with $7^{s-n}$ and hence is bounded below at $1/7$. For this fixed value the bracket decreases in $\beta$, so use $\beta=24/125$. Direct rational arithmetic yields
+\[
+ 1-\epsilon-5(1+\epsilon)(24/125+17/2500)
+      -(1-5\cdot24/125)(1+\epsilon)/7
+     =\frac{2452}{14706125}>0 .
+\]
+The strict Cauchy--Schwarz reserve gives a strict inequality when $B$ is nonempty. If $B$ is empty the actual bad-role sum is zero and the unused positive $q$ also gives strictness. Thus a proper progression exists with all five entries distinct in $\mathbb F_7^n$.
+\end{proof}
+This sharper constant is only a sufficient high-density gate in the already high-joint-rank cubic atom. It does not claim optimality, preserve rank under arbitrary nonlinear conditioning, or establish an all-$n$ density increment. The independent lower-order quadratic-spread counterexample is not in conflict with this theorem.
+\part{Lower-order quadratic-spread obstruction}
+\section{Source-specific lower-order shortcut}
+The pinned M04 War Room ledger W04--W08 distinguishes the genuine $U^4$ inverse/energy gate, conditioned cubic elimination, and safe-interior equidistribution. The source modules
+\begin{itemize}
+\item \texttt{GowersU4AndAllOrderHierarchy.lean}
+\item \texttt{ConditionedCubicVarietyF7.lean}
+\item \texttt{M04FiveTierRegimeAndReductions.lean}
+\end{itemize}
+at revision\begin{center}\href{https://github.com/0thernes/erdos-142-m04-higher-order-frontier/tree/37f8afa70ebc0f93fa1d171680aac8aa4e2433ce}{\texttt{37f8afa70ebc0f93fa1d171680aac8aa4e2433ce}}\end{center}
+give lower-order norm identities, conditional cubic decomposition/density-preserving pigeonhole, and a conditional increment recurrence. The separate \texttt{M04R5F7Spec} at revision\begin{center}\href{https://github.com/0thernes/erdos-142-ops10-to-21-campaign-v67/blob/deea5e2ec257bd6e37f303a9e0d27a0f8a2bcf98/CampaignV66/TensorRankAndCubicM04.lean}{\texttt{deea5e2ec257bd6e37f303a9e0d27a0f8a2bcf98}}\end{center}
+is likewise a reduction, not an established density increment. We test the candidate shortcut of replacing actual conditioned cubic counting by bounded quadratic spread, even without a fiber rank restriction. We do not attribute the false shortcut as a theorem of those sources.
+
+All expectations below are normalized. In $V=\mathbb F_7^n$ let $\alpha=|A|/|V|$, and let
+\[
+ \Lambda_5^{\rm prop}(A)=\mathbb E_{x\in V,\,d\in V\setminus\{0\}}
+       \prod_{i=0}^4 1_A(x+id).
+\]
+All five entries are distinct when $d\ne0$. We count ordered starts/directions, not an unoriented count or the torsion-2 convention. MSC2020: 11B25, 11B30, 11L07.
+
+\section{A scalar exact defect and its tensor}
+Take $S=\{0,1,3\}\subset\mathbb F_7$. The image of degree-at-most-three polynomials evaluated at $0,1,2,3,4$ is the hyperplane of vectors $z$ with
+\[
+       z_0-4z_1+6z_2-4z_3+z_4=0 .
+\]
+Indeed the fourth finite difference vanishes, and evaluations at the first four distinct points are invertible by Vandermonde. The source of the defect is the following elementary exact count. For pair sums $t\in\mathbb F_7$, the ordered pair counts of $S+S$ are
+\[
+       c=(1,2,1,2,2,0,1).
+\]
+Reducing the relation modulo 7, the pair endpoints have coefficient 1, the next pair coefficient $3$, and the center coefficient $-1$. Thus the number of ordered solutions in $S^5$ is
+\[
+    \sum_{u,v\in\mathbb F_7}c(u)c(v)1_S(u+3v)=33.
+\]
+For the uniform polynomial evaluation law the probability of all five in $S$ is $33/7^4$, while the independent density baseline is $(3/7)^5$; their ratio is $77/81$. Tensor $m$ independent factors to obtain ratio $(77/81)^m$.
+
+\section{Actual cubic sets and quadratic uniformity}
+For positive integers $m,L$ set $V=\mathbb F_7^{mL}$, variables $x_{j\ell}$, and
+\[
+ C_j(x)=\sum_{\ell=1}^L x_{j\ell}^3,\qquad
+ A_L=\{x:C_j(x)\in S\text{ for all }1\le j\le m\},
+ \qquad \delta=(3/7)^m .
+\]
+Write $e_7(t)=e^{2\pi\mathrm{i}t/7}$. For $a\in\mathbb F_7^m$ with exactly $k>0$ nonzero entries, the normalized $U^3$ norm of the phase $e_7(a\cdot C)$ satisfies exactly
+\[
+ \|e_7(a\cdot C)\|_{U^3}^8=(13/49)^{kL}.
+\]
+Every coordinate's third derivative is $6a_juvw$. Averaging the last variable gives the indicator $uv=0$ on a coordinate with nonzero coefficient. There are $13$ such ordered pairs out of $49$. Independence across coordinates gives the identity. Adding an arbitrary degree-at-most-two polynomial to the phase leaves this third derivative unchanged. Repeated Cauchy--Schwarz (or the monotonicity of normalized Gowers norms) bounds the absolute average of this phase by its $U^3$ norm.
+
+Set $\theta=(13/49)^{1/8}<1$. Fourier expansion of $1_{S^m}$ on $\mathbb F_7^m$ gives constant coefficient $\delta$ and each other coefficient magnitude at most 1. Therefore
+\[
+ |\alpha_L-\delta|\le 7^m\theta^L,\qquad
+ \|1_{A_L}-\alpha_L\|_{U^3}\le 2\cdot7^m\theta^L .
+\]
+The second assertion uses the triangle inequality of $U^3$ and the bound for the constant adjustment. It also quantifies actual balanced lower-order uniformity, not merely failure of linear tests.
+
+\begin{lemma}[Nonempty fiber minimum density]
+If $W\subset\mathbb F_7^n$ is a nonempty common fiber of $u\le r$ polynomial equations of degree at most two, then $|W|/7^n\ge7^{-2r}$.
+\end{lemma}
+\begin{proof}
+In the polynomial-function ring, $1_W=\prod_{i=1}^u(1-(Q_i-v_i)^6)$ has total degree at most $12r$. Reduce exponents using $x^7=x$ without raising degree to obtain a nonzero polynomial of individual degrees at most six. For some leading exponent vector $(a_1,\ldots,a_n)$ of total degree at most $12r$, its support has size at least $\prod_i(7-a_i)$: induct in the last variable, taking its highest nonzero coefficient polynomial, and apply the univariate root bound on each input where that coefficient is nonzero; recursively select the leading exponent in that coefficient. For $0\le a\le6$, concavity gives $\log(7-a)\ge(1-a/6)\log7$. Multiplying thus gives support size at least $7^{n-2r}$. The same argument remains valid when this last bound is less than 1. No rank condition on the equations is needed.
+\end{proof}
+Expand each fiber indicator into its normalized additive characters. In the product expansion with $1_{S^m}(C)$, the zero cubic character contributes exactly $\delta\mathbb E1_W$. Each nonzero term, times any degree-two phase, has average at most $\theta^L$; the normalized fiber expansion has sum of coefficient magnitudes at most 1 before regrouping. For every nonempty $W$ as above,
+\[
+ \left|\frac{|A_L\cap W|}{|W|}-\alpha_L\right|
+      \le(7^{2r}+1)7^m\theta^L .
+\]
+In particular this is uniform even over singular fibers, with explicit cost in $r$ and no fixed equation or distribution assumption. Compared to the positive limiting density $\delta$, this implies arbitrarily small relative upper and lower spread error for fixed $r,m$ as $L$ grows. In fact the bound allows linearly growing $r$: for $r\le L/32$,
+\[
+ (7^{2r}\theta^L)^{16}\le (1183/2401)^L,
+\]
+so the displayed density discrepancy is at most $2\cdot7^m(1183/2401)^{L/16}$, still tending to zero for fixed $m$. No uniform assertion for arbitrarily many equations is made.
+
+\section{True progression asymptotics}
+For one block the polynomial $C_j(x+td)$ has coefficients
+\[
+ \sum_{\ell=1}^L
+    (x_{j\ell}^3,\,3x_{j\ell}^2d_{j\ell},\,
+     3x_{j\ell}d_{j\ell}^2,\,d_{j\ell}^3) .
+\]
+With independent uniform $x,d$, this is the sum of $L$ IID vectors in $\mathbb F_7^4$. Every nontrivial additive character of a single vector is the phase of a nonzero homogeneous cubic polynomial in two variables, with degree in each variable less than seven. It is not identically zero as a function (successive root bounds), and takes zero at the origin. Hence its average is strictly smaller than 1 in absolute value. Quantitatively in the squared modulus average there are at least two ordered pairs among the $49^2$ input pairs with distinct values in $\mathbb F_7$. The minimum value of $1-\cos(2\pi j/7)$ at nonzero $j$ is $2\sin^2(\pi/7)\ge8/49$ by concavity of sine on $[0,\pi/2]$. Therefore the squared modulus is at most $1-16/7^6$, and the modulus at most $\kappa=1-8/7^6<1$. Fourier inversion then bounds the pointwise deviation of the density of the summed coefficient law relative to uniform by $(7^4-1)\kappa^L$. For the event that all five polynomial values lie in $S$, its probability $p_L$ satisfies
+\[
+ |p_L-33/7^4|\le(7^4-1)\kappa^L .
+\]
+The $m$ factor laws are independent because their coordinate blocks are disjoint. Thus the full count with all directions, including zero, is $p_L^m$ and approaches $(33/7^4)^m$. For bounded numbers in $[0,1]$ the product error is at most $m(7^4-1)\kappa^L$. The proper count has the exact identity
+\[
+ p_L^m=7^{-mL}\alpha_L+(1-7^{-mL})\Lambda_5^{\rm prop}(A_L).
+\]
+In particular deleting the zero direction changes the normalized count by at most $7^{-mL}$, no loss of a factor depending on $m$. Consequently
+\[
+ \lim_{L\to\infty}
+ \frac{\Lambda_5^{\rm prop}(A_L)}{\alpha_L^5}=(77/81)^m.
+\]
+\begin{theorem}
+For every integer $r\ge0$, every $\varepsilon>0$, every $c>0$, there exist a fixed positive limiting density and sets in arbitrarily large dimensions such that the balanced $U^3$ norm is below $\varepsilon$, the relative density in every nonempty common fiber of at most $r$ arbitrary degree-two-or-less equations lies within $(1\pm\varepsilon)\alpha_L$, and
+\[
+    \Lambda_5^{\rm prop}(A_L)<c\alpha_L^5.
+\]
+\end{theorem}
+\begin{proof}
+Choose $m$ with $(77/81)^m<c$. Then $\delta=(3/7)^m$ is fixed and positive; the explicit exponentially vanishing errors above establish all three strict inequalities for every sufficiently large $L$. This gives arbitrarily large dimensions. No finite simulation is needed for the quantified conclusion.
+\end{proof}
+For instance $m=14$ already gives limiting ratio below one half, checked exactly by $2\cdot77^{14}<81^{14}$. The independent coefficient-convolution arithmetic also gives actual proper count below half the actual density baseline at $L=15$ (dimension $210$), and every tested $15\le L\le24$. These finite checks alone do not certify small spread at dimension 210. This does not construct progression-free sets: their limiting count is positive. It disproves any lower bound by a fixed universal fraction of random density arising only from these bounded quadratic tests. It does not disprove density-dependent weaker counting bounds, cubic-factor uniformity, genuine $U^4$ inverse/regularization, or the source's conditional M04 engine. The integer-domain question is untouched. No claimed literature priority or new Lean proof. The finite exact controls and source fingerprints accompanying this written proof verify the arithmetic and source scope.
+
+\end{document}

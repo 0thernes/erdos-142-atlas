@@ -1,0 +1,3 @@
+cap-primary-cnf-receipt.json -text !eol whitespace=cr-at-eol
+cap-primary-controls-receipt.json -text !eol whitespace=cr-at-eol
+cap-primary-rup-receipt.txt -text !eol whitespace=cr-at-eol

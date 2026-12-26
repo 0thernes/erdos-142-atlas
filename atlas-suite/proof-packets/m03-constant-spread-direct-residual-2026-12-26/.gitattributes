@@ -1,0 +1,5 @@
+independent-controls.py -text !eol whitespace=cr-at-eol
+paper.tex -text !eol whitespace=cr-at-eol
+portable-result.json -text !eol whitespace=cr-at-eol
+primary-controls.py -text !eol whitespace=cr-at-eol
+source-receipts.json -text !eol whitespace=cr-at-eol

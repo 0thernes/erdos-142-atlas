@@ -1,0 +1,32 @@
+{
+  "reviewed_packet_manifest_sha256": "420c12f26d8197816b1a92bcbdd2f0b08bce9feaaedbb8b09dec12362c24e906",
+  "reviewed_manifest_name": "MANIFEST.sha256",
+  "all_unmodified_reviewed_members_byte_exact": true,
+  "changes": [
+    {
+      "file": "cap-independent-review.md",
+      "reviewed_packet_sha256": "7f0e8888a9cfc6866ccf488b87a3f1ed50927e66a6cea70cfa94705d334a1365",
+      "public_sha256": "6a0b899da063566824dcd823747cd363416eb372a608ffa077cc6d3d59ba1b19",
+      "scope": "Unicode prose operator and trailing whitespace normalization only."
+    },
+    {
+      "file": "label-independent-review.md",
+      "reviewed_packet_sha256": "997b281612281bc33467d469c59a71d0247fda9cce7e6cc222ec094a97edf79d",
+      "public_sha256": "7518cbec169924776ea24f1123d7953a149cefb95b09467e9ad415546f4b4964",
+      "scope": "Unicode prose operator and trailing whitespace normalization only."
+    },
+    {
+      "file": "README.md",
+      "reviewed_packet_sha256": "1181735a76b719c8f94346168c15887c028f3276f14716822099f5f471aec004",
+      "public_sha256": "07f7f20966d229f3d038e39a11b10dc59edc744c649a7eae668e2d1a2cfee2aa",
+      "scope": "Unicode prose operator and trailing whitespace normalization only."
+    },
+    {
+      "file": "source-provenance.json",
+      "reviewed_packet_sha256": "e1bfe114a20186d547962edb32f3c0e1cbd555d3c8f32d246ea890d2818e2c0b",
+      "public_sha256": "da27bfa9c5a0da033e348f81e4bcc5e0542699d57918f1ae3f7e3864e81ad724",
+      "scope": "Rebind normalized public digest only; original source digest unchanged."
+    }
+  ],
+  "scope": "Outer SHA256SUMS, exact inner payload manifest rebound after documented prose typography and outer wrapper adaptation. No mathematical proof or computational algorithm altered."
+}

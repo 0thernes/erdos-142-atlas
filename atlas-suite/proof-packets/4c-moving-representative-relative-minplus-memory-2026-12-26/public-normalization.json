@@ -1,0 +1,38 @@
+{
+  "reviewed_packet_manifest_sha256": "1b2d1f418b7be1a0655a091cfb07cb695a8df4102dfd55f5aa9d9be9a394bbf4",
+  "reviewed_manifest_name": "MANIFEST.sha256",
+  "all_unmodified_reviewed_members_byte_exact": true,
+  "changes": [
+    {
+      "file": "convex-review.md",
+      "reviewed_packet_sha256": "d58890979c9df64e635b08da42f32c00483803ffc5ccd9e51f77bfb7913841ac",
+      "public_sha256": "5d6fa12c1db49822fb0ae489d479fde62b3e68fc9b885852f8c9ed187e039b16",
+      "scope": "Unicode prose operator and trailing whitespace normalization only."
+    },
+    {
+      "file": "minplus-review.md",
+      "reviewed_packet_sha256": "7b71da1949b31ef614a2d78999ca40e1990b15739172c7dbaa8035b3d0234acc",
+      "public_sha256": "da77e6a7f44dda44db2e152bfc70ceeaf94ee239a6b52dc1bb73de073dc11872",
+      "scope": "Unicode prose operator and trailing whitespace normalization only."
+    },
+    {
+      "file": "moving-review.md",
+      "reviewed_packet_sha256": "5cfb37fa34cf5c16d5136843fe80baa9e52399b32ff472aac2e51ae1a44c87c1",
+      "public_sha256": "d6c44648b591b8007c03c38d8a6949cd2b3a93d30ade1727c53849baa3935e00",
+      "scope": "Unicode prose operator and trailing whitespace normalization only."
+    },
+    {
+      "file": "README.md",
+      "reviewed_packet_sha256": "c7013d99d09d939ef0c67555670252a9b9abd9600fc2dd77ebeda5bcf40b4420",
+      "public_sha256": "82ec479f11faa8b2c3ea46d20d2158ee15d657fe95e6807eec12906df97bcb11",
+      "scope": "Unicode prose operator and trailing whitespace normalization only."
+    },
+    {
+      "file": "source-provenance.json",
+      "reviewed_packet_sha256": "a6a3195f4480e7ec06eb3c100f47e32b8c65187dfe0cb246fd55112be3fa0d36",
+      "public_sha256": "55be6896da4eeba7eaed58ecba8b26dc43ac1ec073cfea62691cb5bfc3619294",
+      "scope": "Rebind normalized public digest only; original source digest unchanged."
+    }
+  ],
+  "scope": "Outer SHA256SUMS, exact inner payload manifest rebound after documented prose typography and outer wrapper adaptation. No mathematical proof or computational algorithm altered."
+}

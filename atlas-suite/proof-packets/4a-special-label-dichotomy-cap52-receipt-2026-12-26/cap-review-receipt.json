@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "primary_manifest": "eee674c01e5bbe0e6d3328416478f79bc79d984ff33b0dda5d8ac7b3591cb919",
+  "source_pins": {
+    "anc/geometry.py": "63a7c2701bde827b70a3c8d083d1b5c4b943f1c616167840db361f5485116908",
+    "anc/tables.json": "d16da24a2cca4162cc6371b3d47009007a584d21e3bf7f8b7e1f9d9999afee8f",
+    "words.tex": "8c816394a47463bcb8ef695f1ea53ecd6c6994d141f30cf33bdc791327aa17e1"
+  },
+  "V": 88,
+  "cap_size": 52,
+  "cap_pair_checks": 1326,
+  "proper_lines": 280,
+  "variables": 2626,
+  "clauses": 5321,
+  "encoding_controls": 3586,
+  "RUP": "PASS RUP additions=51879 ignored_deletions=50138 propagations=30909988 variables=2626 initial_clauses=5321",
+  "mutation_controls": {
+    "bad_empty": 1,
+    "bad_unit": 1,
+    "missing_empty": 1,
+    "out_of_bounds": 1,
+    "deletion": 1,
+    "trailing_after_empty": 1,
+    "malformed": 1,
+    "valid": 0,
+    "valid_nontrivial": 0,
+    "removed_threshold": "RUP failed 15"
+  },
+  "scope": "Exact finite source V88 cap optimum; source rows/CNF/DRUP private, no global rate or Lean."
+}

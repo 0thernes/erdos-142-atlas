@@ -1,0 +1,13 @@
+{
+  "source_commit": "9ad73e0908d0034d562f1b952fc0cb7c3eb7cae8",
+  "source_url": "https://github.com/0thernes/erdos142-sarkozy-4b-record/blob/9ad73e0908d0034d562f1b952fc0cb7c3eb7cae8/q215_kikuchi_d6.json",
+  "source_path": "q215_kikuchi_d6.json",
+  "source_blob": "c18eb420612a74c917247805fc3e0937d5f56cae",
+  "source_sha256": "51a59b80579860c8f32cbb1dbbcd029a4c7cf5e18c80e4bf2dda7c57048f908b",
+  "paper_url": "https://github.com/0thernes/erdos142-sarkozy-4b-record/blob/9ad73e0908d0034d562f1b952fc0cb7c3eb7cae8/paper/CompositeBound.tex",
+  "primary_manifest": "8cc0dcfff099e0289a6c2e9064939f1e96f781df7e03ff550f69f331293622a4",
+  "independent_manifest": "5d60e1343e927d69d9e1582df512df1049e549ee4458fad7dc58578999ea8a48",
+  "primary_paper_sha256": "4b16e9a5cffe9e0f88d68cbe656ab486cf457b243f8fd89a667aa2a5b767a7d5",
+  "independent_verifier_sha256": "9bdba41621313d04f95928f90cf7bf7bca02dd856d9adfe4f08164640df2f50b",
+  "distribution": "Own mathematical candidates/source and aggregate verification receipts. Immutable source kernel not bundled; supplied separately for full replay."
+}

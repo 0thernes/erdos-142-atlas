@@ -1,0 +1,12 @@
+# Constant all-rank quadratic spread does not force the tiny direct U3 residual
+
+Alexander Stephen Donahue · Independent Researcher, Spokane, Washington · ORCID 0009-0006-8168-9648. AI-assisted research, independently mathematically reviewed, not peer reviewed.
+
+For any nominal density 0<a≤1/10 and any allowed complexity r, the paper constructs by a quantified finite random-indicator argument an actual set A whose density α is within 0.5% of a, and every eligible nonempty cell cut by up to r affine and r quadratic equations, regardless of rank, has relative density between (131/134)α and (211/199)α. The direct U3 residual is nevertheless at least α/134 > α³/10. **The actual desired half-α⁴ ordered AP count holds simultaneously.** This extends to a nonempty arbitrarily high-rank base W, with residual ≥μ(W)α/134 and the same half relative count. The ordered convention includes zero difference; the mathematical proof separates it.
+
+The scope is direct/fixed-factor residual, not impossibility of adaptive refinement. A factor recording the simple linear modulation escapes the example. The density bound extends to disjoint unions or nonnegative weighted mixtures of eligible cells, counted with the proper weights/multiplicities; no bound for arbitrary ordinary overlapping unions is inferred. This clarification is incorporated in the publication copy, original primary unmodified.
+
+The previous rank-adaptive sufficient criterion at very tiny spread tolerance remains valid. This newer theorem explains why a direct residual bound at ordinary constant spread cannot be the sole engine. **OP-13 M03 stronger/quasipolynomial upper bound remains WIP and S4 inverse/polynomiality remains open.** No new asymptotic rate, integer transfer, full M03 or #142 closure, priority, or fresh Lean claim.
+
+## Reproduce
+python -B verify.py checks this edition's manifest and portable exact primary/independent finite results using only the Python standard library. It does not enumerate the enormous probabilistic witness or rebuild Lean. The mathematical existence proof is in paper.tex/paper.pdf. Primary and independent original manifests and member hashes are recorded in source-receipts.json, without copying external/private source. The source reference is the existing public finite-field repository at 1a96242e3076355162e8c8a36a5cefbeb871a871, cited for context only; the probabilistic construction does not depend on the inverse theorem.
