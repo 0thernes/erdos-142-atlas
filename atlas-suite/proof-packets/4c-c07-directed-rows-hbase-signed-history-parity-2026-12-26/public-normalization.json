@@ -1,0 +1,74 @@
+{
+  "reviewed_packet_manifest_sha256": "049d106c8ccdd79c131a6ca5da9ad1df8bdadadb6d940e23f1370bc18ce15275",
+  "reviewed_manifest_name": "MANIFEST.sha256",
+  "all_unmodified_reviewed_members_byte_exact": true,
+  "changes": [
+    {
+      "file": "FORMAL-INTERFACES.md",
+      "reviewed_packet_sha256": "a149f0c483c808929efdb9ba3dcbf9bfb13b271d82fb41b47b5e32f668babc09",
+      "public_sha256": "9be3288aa3058e70d6aa70877f614eb9ef8cea65d79bba0053fff44c49c4b831",
+      "scope": "Unicode prose operator and trailing whitespace normalization only."
+    },
+    {
+      "file": "README.md",
+      "reviewed_packet_sha256": "12abecc89304aba459967960a8c6748c315ff80dc191341479aca5fb64ec05ee",
+      "public_sha256": "f563b1904499d8ea513721e1009239fceccd4e30b692e643f2c00054dcf2ede1",
+      "scope": "Unicode prose operator and trailing whitespace normalization only."
+    },
+    {
+      "file": "hBase/README.md",
+      "reviewed_packet_sha256": "30d3837724aa91a999bfbd7aa6222962f3576a819cabce3f2e9cdeabe369414f",
+      "public_sha256": "2d36c06e636b04f787adef087219b97bf70a9e076ce9c0ff4e9284f3fdc21990",
+      "scope": "Unicode prose operator and trailing whitespace normalization only."
+    },
+    {
+      "file": "history/README.md",
+      "reviewed_packet_sha256": "da598215d28aca08efefca1d597792664caccbd78c0f539056b0cfcf7a5873b0",
+      "public_sha256": "8819bbc541bada0b6d4e86e56178a2ab6f6ed4f9af5f97a791107e6c286f81e1",
+      "scope": "Unicode prose operator and trailing whitespace normalization only."
+    },
+    {
+      "file": "history-review/README.md",
+      "reviewed_packet_sha256": "a2c1e7c93ebdb36676556b464dc1c61b62bf687ceae42c33a145e5704cf09028",
+      "public_sha256": "b142807fbdc079dd501f78e85f6902022900e2fba7ac88a1b1107b396e86e934",
+      "scope": "Unicode prose operator and trailing whitespace normalization only."
+    },
+    {
+      "file": "parity/README.md",
+      "reviewed_packet_sha256": "c441988c9f75d2cfa74a159a409c6ee38dc5c46ba3168706206ca5bcd4051e44",
+      "public_sha256": "57f295929fc224a4349e06ee981639b140532fcbe06cc703d32b7e6704b9c237",
+      "scope": "Unicode prose operator and trailing whitespace normalization only."
+    },
+    {
+      "file": "parity-review/README.md",
+      "reviewed_packet_sha256": "b7174a4466efe51493e2fff4da1d4ea953aeefd4dedd6bdf1b77162523fec0c1",
+      "public_sha256": "8db1a8140328f8cc6963f3515638981c2025c0e03ecfa338a12fe66873518013",
+      "scope": "Unicode prose operator and trailing whitespace normalization only."
+    },
+    {
+      "file": "shift-parent/README.md",
+      "reviewed_packet_sha256": "0e56e1c434c47f5618fc0623083faa3d9bc3dc0d027714baa8ef75d6a6c622b6",
+      "public_sha256": "70d41a025ccc8997440ea72f4bdc445ca97668a0e6d900a19b15b62ce7ff3256",
+      "scope": "Unicode prose operator and trailing whitespace normalization only."
+    },
+    {
+      "file": "signed/README.md",
+      "reviewed_packet_sha256": "1e19ea65bd110a3d5eaebf17e920e2ca008884eace34ba4fdee051f547c62db1",
+      "public_sha256": "280a597121fbc8539aec4aae5a6edb1d9b2e16777fa913e3e76581f2beddb934",
+      "scope": "Unicode prose operator and trailing whitespace normalization only."
+    },
+    {
+      "file": "verify.py",
+      "reviewed_packet_sha256": "d7a1495cacf717cdf8dbc83a4127ac097faee3cabdd4987ac4eb48279663b040",
+      "public_sha256": "c766cff6eb99421b162bc09b9b72c46efabe4a736a6cdc6e67fb7004d2b35675",
+      "scope": "Outer atlas SHA256SUMS excluded from inner payload enumeration; all inner payload members still checked and outer manifest independently checked by index."
+    },
+    {
+      "file": "source-provenance.json",
+      "reviewed_packet_sha256": "2dc6d42bd2a88b77e92b25a104ea81d5496f20a9f763d9d1399f693c74bb0e65",
+      "public_sha256": "6e0344a7c74a578b26df14f487ed9e4fc7948757390864e7bfaf6fcaac4143f3",
+      "scope": "Updated only included/public_copies sha256 to actual normalized bytes; original_sha256 and original_members source pins preserved."
+    }
+  ],
+  "scope": "Outer SHA256SUMS, exact inner payload manifest rebound after documented prose typography and outer wrapper adaptation. No mathematical proof or computational algorithm altered."
+}

@@ -1,0 +1,10 @@
+{
+  "independent_symmetric_orders": 510,
+  "members": 5,
+  "original": {
+    "cases": 1152,
+    "geometric_controls": 14400,
+    "minimum_ratio_squared": "1600/2601"
+  },
+  "primary_manifest": "790d7b08d6339a2c7174ed7301e8bed08895f9086ef866b11826b7487bae0077"
+}

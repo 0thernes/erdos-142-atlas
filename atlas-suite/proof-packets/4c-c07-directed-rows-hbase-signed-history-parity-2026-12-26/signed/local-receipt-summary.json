@@ -1,0 +1,169 @@
+{
+  "axiom_free": 0,
+  "manifest_sha256": "658002a12ac2249e6bcc89631c495a9f509d7fc7190ddd533dfda597e642f696",
+  "modules": [
+    {
+      "exit": 0,
+      "log_sha256": "282018c4830d96db9d543431cd3da7b6ae468828e14f5e8a5d545458bdcdd517",
+      "module": "C07LiteralSignedAtomicDraft",
+      "named_axioms": {
+        "C07LiteralSignedAtomicDraft.C_budget": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "C07LiteralSignedAtomicDraft.R_lower": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "C07LiteralSignedAtomicDraft.R_upper_m_nonneg": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "C07LiteralSignedAtomicDraft.R_upper_m_nonpos": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "olean_sha256": "13e0d65f305fd3cbb55506e9a7aca3ffac62b14ebadf6704fdb97b96284bc90f",
+      "receipt_sha256": "8233d0df1fa182ef4d6137159cf12c5758af4e5e938ffae3f713c0397d2bf915",
+      "source_sha256": "364c0b147f4269cd6abc5943b5bf8b84f670e45257b995d0805e5bae60de9c8a"
+    },
+    {
+      "exit": 0,
+      "log_sha256": "6a2f46016e76d67915de9cdffbb3132518021f1def32e2c40a68cf6f93c0cf54",
+      "module": "C07LiteralSignedBridgeDraft",
+      "named_axioms": {
+        "C07LiteralSignedBridgeDraft.actual_hMinus_from_real": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "C07LiteralSignedBridgeDraft.actual_hPlus_from_real": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "olean_sha256": "5db2e139d1b1c73bcf87e75a2965f57bc949c246686888b5cb5117b190a1cca5",
+      "receipt_sha256": "6f1441f7eaf85541403f139867754bd709404adf4dd2b37411dbcb66a0249d47",
+      "source_sha256": "22e07146a8d6274c396f6a8b4c83b768b5832576271391b72c72b2a229888b82"
+    },
+    {
+      "exit": 0,
+      "log_sha256": "c653b3697a4de56c2a28d1c0aeaabce5cee4aea35ecf2fa57085565fadce7a2c",
+      "module": "C07LiteralSignedCaseDraft",
+      "named_axioms": {
+        "C07LiteralSignedCaseDraft.signed_actual_from_four": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "olean_sha256": "45f0bb88d22127fb51d94d5ec9f53e6157c7ba72c7200f84ee2e0ac002a0a12a",
+      "receipt_sha256": "4aef87f9331011c1543777b98061e5586c6c2ce4318670b5db60cca984a44c41",
+      "source_sha256": "b6f567170605cb61e94c900a4d881053b290cfedef0ddabfb71860e65b09e2db"
+    },
+    {
+      "exit": 0,
+      "log_sha256": "f272e7ac0c63d67ee38c0772cb058fd7a9e2e75f9a763cfe04a35e1f88afcb43",
+      "module": "C07LiteralSignedENeg",
+      "named_axioms": {
+        "C07LiteralSignedENeg.E_neg_integral": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "C07LiteralSignedENeg.Echild_upper": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "olean_sha256": "0899c5544d5f3f1fdaae021141c7887af6740b2e7827f8d04f871ac96ad575e4",
+      "receipt_sha256": "732c80139e4d285d0729536b2027d7cb46830c03ee77425a44eb808d22186240",
+      "source_sha256": "6c8e881cce465a2f84e09b76cb9ba16af0e20be642312ea8e573ccf1cb49d9b9"
+    },
+    {
+      "exit": 0,
+      "log_sha256": "d6f2fecb094d81132bfbeffc67792d626bd3b44e6cc621152ff5251ec1b8c911",
+      "module": "C07LiteralSignedIntegrable",
+      "named_axioms": {
+        "C07LiteralSignedIntegrable.actual_SI_decompose": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "C07LiteralSignedIntegrable.actual_reference_integrable": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "olean_sha256": "a2513d881ca5a299b11328cdc0479b654f42dda9a6dc5b59ab8d53fcd274366c",
+      "receipt_sha256": "b729bdc0f7cb8cfe216cf5e6b1934fbe6c077f50428ffa061de723c39a2d9d8b",
+      "source_sha256": "147e3c03f8b84ecfd30246ad85aeae8896f61dfcfd77628bb2de04828af7aff4"
+    },
+    {
+      "exit": 0,
+      "log_sha256": "9d81d4bd530834631d5d27411a8888c451fc1f2c4a00c65602ae0607ce816763",
+      "module": "C07LiteralSignedRE",
+      "named_axioms": {
+        "C07LiteralSignedRE.E_pos_integral": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "C07LiteralSignedRE.R_neg_integral": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "C07LiteralSignedRE.R_pos_integral": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "olean_sha256": "1bc9e22509ed79eb2c684531b3f56957a291db2c3859b4f947901e4faefb57f2",
+      "receipt_sha256": "f934da54bcf1b9a8f7a1996420a651670ee99d900ac768e0698963a7bb4989dc",
+      "source_sha256": "9984c463a55443f87845f8b9a8eb38694e5b31e39301b93f15ec94390b8e9fdd"
+    },
+    {
+      "exit": 0,
+      "log_sha256": "91dc0b456d5fa426ad3237bb26951deb2a0396b97cf19b0d1ab6b91eba2e1e86",
+      "module": "C07LiteralSignedReferenceDraft",
+      "named_axioms": {
+        "C07LiteralSignedReferenceDraft.LI_decompose_forward": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "C07LiteralSignedReferenceDraft.Lreal_decompose": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "C07LiteralSignedReferenceDraft.SI_decompose": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "C07LiteralSignedReferenceDraft.reference_endpoints": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "olean_sha256": "8ee4ae36fdf89b5d816e55eedf1b4a4545b2363c5f79e810253719607fe56f88",
+      "receipt_sha256": "664bbcabea7d584ed25df9c522d968c5bf4c4b5962cfc69c890d8537d3c66ce8",
+      "source_sha256": "ba4f57c4151f0d3fa16fc41b94a5a96fd757a5dd4b0ffdf8b405743aeef19eda"
+    }
+  ],
+  "named_report_count": 18,
+  "scope": "private local compilation verified from exact source/log/olean; no fresh whole replay or raw objects distributed",
+  "toolchain": "Lean 4.35.0"
+}

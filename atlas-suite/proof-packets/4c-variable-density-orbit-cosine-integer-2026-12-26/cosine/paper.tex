@@ -1,0 +1,26 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\title[Periodic cosine integer transfer]{An explicit periodic-cosine construction at the classical Behrend scale}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\thanks{ORCID: 0009-0006-8168-9648. AI-assisted derivation and verification.}
+\subjclass[2020]{11B25,11B30,42A55}
+\begin{document}\begin{abstract}A finite multiscale cosine potential with independently constrained radix digits gives an actual integer 3-AP-free construction, without an unproved continuous transfer. Its all-N asymptotic coefficient approaches the classical $2\sqrt2$ in base-two normalization, rather than improving known lower constructions. This proves a concrete baseline for assessing attempts to escape the density cost of independent sign masks.\end{abstract}\maketitle
+\section{Exact finite construction}
+Let $0<\delta<1/4$ be rational, put $\alpha=1/2-2\delta$, and restrict integers $B$ to multiples of a denominator of both $1/4+\delta$ and $3/4-\delta$. The interval $I=[1/4+\delta,3/4-\delta)$ is half-open with endpoints at digit boundaries. Let $\eta=\sin(2\pi\delta)>0$. Then $\cos(2\pi t)\le-\eta$ on $I$. Multiplication by $B^j$ modulo one reads the $(j+1)$st base-$B$ digit through this interval. Thus for $N=B^n$, $n\ge1$, define the integers
+\[D=\{0\le a<N:\{B^j a/N\}\in I\text{ for }j=0,\ldots,n-1\}.\]
+By the exact half-open digit convention $|D|=(\alpha B)^n$. Define $F(x)=\sum_{j=0}^{n-1}\cos(2\pi B^j x)$.
+\begin{theorem}\label{thm:finite} For these $B,n,\delta$, there exists a proper-three-term-progression-free subset of $[0,N)$ of cardinality at least
+\[\frac{(\alpha B)^n}{1+\lceil n B^2/\eta\rceil}.\tag{1}\]
+\end{theorem}
+\begin{proof} For a candidate proper integer progression with midpoint $a\in D$ and step $d\ge1$ in $[0,N)$, let $x=a/N$, $h=d/N$. Then $1/N\le h<1/2$. Every coordinate term in $\Delta_h F(x)$ equals $-4\sin^2(\pi B^j h)\cos(2\pi B^j x)\ge0$. Choose the largest $j\in\{0,\ldots,n-1\}$ with $B^jh\le1/2$; this exists since $h<1/2$. If $j<n-1$, maximality gives $B^jh>1/(2B)$. If $j=n-1$, $h\ge B^{-n}$ gives $B^jh\ge1/B$. Thus $1/(2B)<B^jh\le1/2$. By $\sin(\pi u)\ge2u$ on $[0,1/2]$,
+\[\Delta_h F(x)\ge4\eta\sin^2(\pi B^j h)>4\eta/B^2.\]
+On $D$, $F(a/N)\in[-n,-n\eta]\subset[-n,0]$. Partition this last interval into at most $1+\lceil nB^2/\eta\rceil$ consecutive disjoint bins of width at most $\eta/B^2$ (with endpoints assigned consistently). The largest bin contains at least the right side of (1). If a proper progression occurs in that bin, all three potential values lie in the same interval of width $\eta/B^2$, hence their second difference has magnitude at most $2\eta/B^2$, a contradiction. Translation from $[0,N)$ to $[N]$ preserves the progression property.\end{proof}
+\section{All-N bound and honest scope}
+For fixed $\alpha,\eta$ and large integer $X$, write $L=\log X$ and choose $n$ to be a positive nearest integer to $\sqrt{2L/\log(1/\alpha)}$. Let $B$ be the largest allowed multiple not exceeding $X^{1/n}$. Then $B\to\infty$, $N=B^n\le X$, and $\log(X/N)=O(n/B)=o(1)$ as $X\to\infty$ with fixed $\delta$. By (1),
+\[\begin{aligned}\log\frac{X}{r_3(X)}&\le n\log(1/\alpha)+2\log B+O_{\eta}(\log n)+o(1)\\
+&=2\sqrt{2\log(1/\alpha)\log X}+o(\sqrt{\log X}).\end{aligned}\]
+Equivalently the base-two loss coefficient for this certified construction is at most $2\sqrt{2\log_2(1/\alpha)}$. Letting fixed rational $\delta\downarrow0$ yields the standard classical coefficient $2\sqrt2$. This is not an improvement over stronger known constructions, and not a global lower bound on the optimal coefficient. The estimate optimizes this particular guaranteed bin-pigeonhole construction; the actual occupancies might differ. The key bridge is genuine: all steps in the integer interval are covered, not merely the geometric annuli from the fixed lacunary moving-domain model. It also exposes why independently requiring sign-negative masks with density at most $1/2$ at every digit and paying the $B^{-2}$ bin resolution does not, via this guarantee, approach sub-2. Different masks, correlated constraints, nonconstant routing or sharper transfer would be needed.
+
+The exact test script enumerates small radix masks, computes conservative rational cosine enclosures via the Machin arctangent formula and Taylor remainder for rational phases, forms certified narrow level bins, and directly checks proper integer 3-AP freedom. The trigonometric proof is analytical; no Lean or novel-record claim.\end{document}

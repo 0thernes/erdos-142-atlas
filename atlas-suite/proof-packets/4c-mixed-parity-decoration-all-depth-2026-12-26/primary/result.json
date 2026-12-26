@@ -1,0 +1,24 @@
+{
+  "pinned_members": 24,
+  "local_interval_cases": 10976,
+  "local_blocker_code_checks": 48,
+  "all_schedules": 120,
+  "all_unordered_cap_triples": 90750,
+  "random_cap_triples": 1000,
+  "repeated_history_cases": 23460,
+  "physical_row_checks": 369116,
+  "decoded_words": 7380,
+  "negative_static_decoration_control": true,
+  "finite_cap_bounds": {
+    "7": 822,
+    "8": 2781,
+    "9": 7398,
+    "10": 15579,
+    "11": 52407,
+    "12": 173160,
+    "13": 300888
+  },
+  "asymptotic_cube": "117649/5625",
+  "all_depth_strict_sub2_excluded": true,
+  "scope": "maximal contiguous shifted heads, history-only terminals, negative-first-carry exclusion"
+}

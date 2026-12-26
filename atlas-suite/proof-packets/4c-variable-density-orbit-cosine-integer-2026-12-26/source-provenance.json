@@ -1,0 +1,143 @@
+{
+  "original_manifests": [
+    {
+      "source_id": "Dot-4c-VariableDensityBoundaryComplexity-2026-12-26",
+      "manifest_sha256": "575d5b73aaa0a67416ab8c697e6fe0d9a91e27ecb2fd762e2918d3bd121d6812",
+      "source_members": 5,
+      "members": {
+        "paper.pdf": {
+          "original_sha256": "95995260ae9ecba410382addc0b7528739e8692786cf504d63be7a7ab4663e05",
+          "public_sha256": "95995260ae9ecba410382addc0b7528739e8692786cf504d63be7a7ab4663e05"
+        },
+        "paper.tex": {
+          "original_sha256": "5149ccb64c4e2f755e9262f9127300ea00d11e577759167bf491c5eeb4707fbb",
+          "public_sha256": "3cedf1000ee0513028ad15daf80b69c3e5235cb239875ca4cbf0730ed9373905"
+        },
+        "README.md": {
+          "original_sha256": "06d13e8b7556d665a36eebcd27ec26feb016971d31d3f20db9d9ff4e878ab028",
+          "public_sha256": "1d9e43a7042026dc390855b3ce2317f6bdd1b471ff81106aedb3a64877671805"
+        },
+        "result.json": {
+          "original_sha256": "0bcf13381612e98625f706afd59a674524dec92b8a60de3578bb8a2f2cdd28c6",
+          "public_sha256": "8eafce0af1238ef7f89307072a23877fad58d35bba4e5cbe31b909c2afa70cb5"
+        },
+        "verify.py": {
+          "original_sha256": "2cfbd3e830ea4f408ed910c32c4dfa4afb212a4927b89ff9506831ecfb257927",
+          "public_sha256": "f2ccabf582b435a52ca714f82c2269939b3f73bdec34cae74cbd9183df088cf4"
+        }
+      }
+    },
+    {
+      "source_id": "Dot-4c-VariableDensityBoundaryComplexity-IndependentReview-2026-12-26",
+      "manifest_sha256": "4e2a85ff40f2b754d7f0eb8c2ebdd7011f31e1c7190db60ebf385e72d6bc413b",
+      "source_members": 3,
+      "members": {
+        "README.md": {
+          "original_sha256": "7c456f9ee3c1c7bdadc8c189a346e92cca5baad8715800027e8c29c898ff9ce7",
+          "public_sha256": "6541fa4c6ff0b394beb930ad3a077360f0e94f2b57d069b8c8aeee8fa0e74111"
+        },
+        "result.json": {
+          "original_sha256": "2bccff81fe468d138716b48d5a4bea19b9331939e4c99d5fd5187340c7146b0b",
+          "public_sha256": "fc0c6c6ef616da633644fe03078b4bdcfa8001128d49837bbe394ae8f19d3563"
+        },
+        "verify.py": {
+          "original_sha256": "885fa361d269fa658cc638b0b5954e4c9cdabee112e280259feb8aea7281d243",
+          "public_sha256": "6a5008c52ed5abc56b9a8c2cae89e865cb1b20841427fed5381f6417c683b2d4"
+        }
+      }
+    },
+    {
+      "source_id": "Dot-4c-PeriodicOrbitSignBarrier-r2-2026-12-26",
+      "manifest_sha256": "f296374335e35f9b83b26554d389ffc1524d463b6c78ec8dbc696b2154ecd595",
+      "source_members": 5,
+      "members": {
+        "paper.pdf": {
+          "original_sha256": "40462ab0174d727c7aee489d05a5efeaf9e62ea7b5d874158849409f589fd67e",
+          "public_sha256": "40462ab0174d727c7aee489d05a5efeaf9e62ea7b5d874158849409f589fd67e"
+        },
+        "paper.tex": {
+          "original_sha256": "3b4812558f503c400a7f70677faf9b73a8874c12b83507ddd0ecf0e6bf6a2680",
+          "public_sha256": "d899accc78574499d5eb82c086b9f021c98414c7aa1d75c477185dbb27ba9b57"
+        },
+        "README.md": {
+          "original_sha256": "b95bb64fd2a01512c68c0786eeae60db2acdd2963cd16a34de66daec6288ec35",
+          "public_sha256": "c3f4d0fee4282a6f6dcf747b739d88d4ef385edc31070aab071b0dc21f5ba600"
+        },
+        "result.json": {
+          "original_sha256": "1d3bdf89b13a0ae077e21867b8e5c89605e4bed339e8f3d1994b157eeea768c6",
+          "public_sha256": "729c6836d09e309c92f2b32af13ca473ab1a4eed9fa6e2c6ec7685cb0047f5db"
+        },
+        "verify.py": {
+          "original_sha256": "fea919b385acb6aea35e5ca58eb227e69eaf87e7c7bb0cd07bdd267f0552ebe9",
+          "public_sha256": "0325d1eed05625471dfef42275381358b23e028a45d829bc3579b63598a4f5d9"
+        }
+      }
+    },
+    {
+      "source_id": "Dot-4c-PeriodicOrbitSignBarrier-r2-IndependentReview-2026-12-26",
+      "manifest_sha256": "ea46acb1001a8e501ed999a2c9c93a37feca294ad800b7357983a7eea3b11a17",
+      "source_members": 3,
+      "members": {
+        "README.md": {
+          "original_sha256": "1739467385376129ea13f857f2e32fa7c7bc5c65e93548f09a88754a19d30aae",
+          "public_sha256": "905bcb07b65b984dba52c329b223199bf12a3e6742c808c61e459e781aca40b0"
+        },
+        "result.json": {
+          "original_sha256": "4e6a5806930aa44d77f00540cf783eae02bc1fcb08cd04d2de73fb566ca4d919",
+          "public_sha256": "60dc06481fee7d63db498c86517d5da8a5a14097ec762c6c1da1d380914e6f08"
+        },
+        "verify.py": {
+          "original_sha256": "49ae27e3d14687fb79a51d4aa2e0e47cbfdefc455a5e36b1d4beb19a6bb29817",
+          "public_sha256": "fee7206c4cb357eb99f591af38f807550077d1dd1d34fb6e3a58343eb24c27ce"
+        }
+      }
+    },
+    {
+      "source_id": "Dot-4c-PeriodicCosineIntegerTransfer-2026-12-26",
+      "manifest_sha256": "0e15ef467d0e1d79d368b01e9775ed58dfa54fbae5da9b8ebf62e70198da91f0",
+      "source_members": 5,
+      "members": {
+        "paper.pdf": {
+          "original_sha256": "35d1a5b717852cc2425714b9a13b13006ac600d840d2131bae841ada4a0eb08a",
+          "public_sha256": "35d1a5b717852cc2425714b9a13b13006ac600d840d2131bae841ada4a0eb08a"
+        },
+        "paper.tex": {
+          "original_sha256": "bdb5baa0ba967c310c2bf85f37a2c27aea29038f0e1311030a5d8b9278b7bd77",
+          "public_sha256": "c784edac0038e13b9162c8bb5dad6a97beab0eabc2beaa3a3eab489cdefe014a"
+        },
+        "README.md": {
+          "original_sha256": "39cb742b0f0393cb5a3532eaf23f2a64ab15e6d023e261b5e32675453545ddd6",
+          "public_sha256": "4b5fb68cc554ff0a173ae923f92dca6876c2b248ba77ce5235aec1ec1402ccf5"
+        },
+        "result.json": {
+          "original_sha256": "cf623e4f2ee5a38a7d71a2f1b860b724c0f0d58b82127470b33bd485398b9ba7",
+          "public_sha256": "2f9ae848b0908dd4af38c2666579d59383b199853c0cc46ef5ce47228bdf6cfb"
+        },
+        "verify.py": {
+          "original_sha256": "1bae3d9aa11461e36d6433006d42f9546e4dcc4daac54680bd8eb26c5cb33a16",
+          "public_sha256": "d80f8a5e37ab5a8ba7ed1445403c61f32f21980eb8bd3e7df438891889c3055b"
+        }
+      }
+    },
+    {
+      "source_id": "Dot-4c-PeriodicCosineIntegerTransfer-IndependentReview-2026-12-26",
+      "manifest_sha256": "232fc44e8a7fd387fca2eb1e116d30ed93218da5b2e8ba90fcd30fdcc8eb88dc",
+      "source_members": 3,
+      "members": {
+        "README.md": {
+          "original_sha256": "afc1815c8294cb5d298d44deb3f81115381ee6adc63ae87b9ad5b548cb2a67f2",
+          "public_sha256": "9edae681e8d620bdc1acfe905ca3c0aba77c285bbf4cf2aedc6181475eb13756"
+        },
+        "result.json": {
+          "original_sha256": "ef1ae3b551c7a5c073ec6a5d2802b0d2226e3b0f8affb4d8256869ac224fee33",
+          "public_sha256": "b1cd1ffdfbc1a1bcecbeeeefd13bf1fb075e9ae899fec077492c2412e0c8abee"
+        },
+        "verify.py": {
+          "original_sha256": "c563ab8983107f6d52deaa06d18954a53da4afb3aa8079c781421bdc8c11e103",
+          "public_sha256": "cf5489093033943bc83bab5f57a3c15e5d4e576f66554cdddd948c370f541d80"
+        }
+      }
+    }
+  ],
+  "note": "Exact original source and review seals checked, complete independent original and portable replay. LF/operator typography only, and portable path adapters, no mathematical change or new Lean."
+}

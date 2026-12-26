@@ -1,0 +1,263 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,geometry,booktabs}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Exact blocker walks and weighted history coding in mixed maximal towers}
+\author{Private mathematical audit}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We derive an exact two-dimensional integer-walk characterization
+of every potential negative-first-carry relation in the maximal
+contiguous shifted-head, history-terminal architecture.
+It yields a finite pair graph and triple hypergraph at each depth,
+an ordered set-pair inequality for the pair graph, and exact
+small-depth weighted optimization. All mixed maximal shift sequences
+through depth six have maximum safe weighted history count $2^d$,
+but this does not extrapolate to arbitrary depth.
+The general heterogeneous mixed-shift rate remains open.
+\end{abstract}
+
+\section{The exact blocker walk}
+At row $i$ choose $a_i\in[0,1/4]$ and contiguous head intervals
+$L_i=(a_i,a_i+1/2)$ and $H_i=(a_i+1/2,a_i+3/4)$.
+The low/high affine tail maps are identity and $1/2-2X$,
+respectively. The earlier history-terminal proof establishes the
+primitive relation from physical AP coefficients $(1,1,-2)$
+under preceding high counts $(k_1,k_2,k_3)$:
+\[
+ b_i=q(1,1,-2)_i/(-2)^{k_i},\qquad
+ \tau=\sum b_i c_i\pmod1,quad
+ c_i=\begin{cases}0& k_i=0,\\1/2&k_i>0,\end{cases}
+\]
+where $q>0$ is chosen to make $b$ primitive.
+Every such transformed tuple satisfying its circle relation has an
+actual physical AP lift by integer Bezout correction.
+The coefficients are signed powers of two and have minimum
+absolute value one. When $\|b\|_1=3$ they are all $+1$ or all
+$-1$, with target $1/2$. This occurs exactly when
+\[
+ (k_3-k_1,k_3-k_2)=(1,1).
+\]
+The only norm-four cases are permutations of magnitudes
+$(2,1,1)$ with coefficient sum zero and target zero. These
+classifications were proved in the companion history-terminal audit.
+
+For an assigned branch pattern $(h_1,h_2,h_3)$, the length of its
+signed Minkowski sum interval is
+\[
+ \sum_i |b_i|\,(1/2-h_i/4).
+\]
+If $\|b\|_1\ge5$ this exceeds one even for all high.
+If $\|b\|_1=4$ it exceeds one except for all high, which is
+feasible by equal representatives because the coefficient sum
+and target are zero. If $\|b\|_1=3$ the sum length is
+$3/2-m/4$ where $m$ is the number of high bits. For $m\le1$
+the target is always attained. For two high bits the open
+positive-sign sum interval is $(3a_i+1,3a_i+2)$, missing
+target $1/2$ precisely at $a_i=1/6$. For all high it is
+$(3a_i+3/2,3a_i+9/4)$, missing this target precisely if
+$a_i\le1/12$. Global coefficient sign does not change the test.
+
+Define row classes
+\[
+ S:\ a_i\le1/12,\qquad E:\ a_i=1/6,\qquad
+ R:\ a_i>1/12,\ a_i\ne1/6.
+\]
+For three histories not all identical, a negative first differing
+head carry requires its first varying coordinate to have exactly
+one high bit, which is then designated the midpoint history.
+This first head carry can be realized with representatives
+$a_i+1/12,a_i+1/6,a_i+5/8$, whose real defect is $-1$.
+After that, update the relative count walk
+\[
+ (u,v)=(k_3-k_1,k_3-k_2),\qquad
+ (u',v')=(u+h_3-h_1,v+h_3-h_2).
+\]
+
+\begin{theorem}[Exact local blocker language]
+For the fixed maximal contiguous intervals, such an ordered triple
+of histories admits a physical torus progression with negative
+first differing carry if and only if its subsequent walk
+does not encounter $(u,v)=(1,1)$ before either an $E$ row with
+two high bits, or an $S$ row with three high bits.
+An $R$ row never blocks. This is an exact head-coordinate
+feasibility test, before imposing terminal constraints.
+\end{theorem}
+\begin{proof}
+The interval calculations above establish exactly which assigned
+head patterns admit the necessary primitive circle relation.
+For each feasible coordinate the Bezout lemma produces a physical
+AP lift independently, because the tail transform on that
+coordinate depends only on preceding high counts.
+All earlier common-prefix heads can be chosen equal; the first
+negative split chosen above is distinct. Conversely every actual
+physical AP must satisfy these primitive circle relations,
+so an encountered blocker makes that triple impossible.
+\end{proof}
+
+For fixed depth, $u,v\in[-d,d]$ give a finite automaton, preserving
+the actual count difference rather than only its parity.
+For a repeated endpoint history $A,A$ and lexicographically
+larger midpoint history $B$, the state is a single count difference
+$\delta$, initialized to one at the first split, updated by
+$\delta\gets\delta+B_i-A_i$. The blockers are $E$ with
+$A_i=1,B_i=0$, or $S$ with $A_i=B_i=1$, both when
+$\delta=1$ before the row.
+In particular this is the exact pair graph used below.
+
+\section{An ordered set-pair coding bound}
+For a terminal point $t$, consider any family of histories
+available there. If two histories are not blocked in the exact
+pair walk, the repeated-endpoint proper negative AP could be
+lifted with terminal point $t$. Thus any two distinct histories
+in the active family must have a pair blocker.
+
+For simplicity first suppose all shifts have class $S$ or $E$;
+let the counts of those coordinates be $s,e$.
+Associate to each history $h$ two sets of integer markers
+$P_h,Q_h$ indexed by coordinate and high-occurrence rank.
+At a high coordinate $i$ of rank $k$, put $(i,k)$ in $P_h$.
+At a small ($S$) high coordinate also put $(i,k-1)$ in $Q_h$.
+At an exceptional ($E$) low coordinate put in $Q_h$ the
+marker $(i,k)$ with $k$ its current accumulated high count.
+The sets are disjoint within each history.
+For lexicographically ordered distinct $A<B$ in an active
+family, a blocker ensures
+\[
+ P_A\cap Q_B\ne\varnothing.
+\]
+Indeed at an exceptional HHL blocker, $A$'s new high rank
+equals $B$'s current high count. At a small HHH blocker,
+the high rank of $B$ is one more than $A$'s high rank.
+These are exactly the two matching markers.
+
+In the slice of histories having $u$ highs on $S$ and $v$ highs
+on $E$, these sets have fixed sizes $|P_h|=u+v$ and
+$|Q_h|=u+e-v$. The classical skew set-pairs argument of
+Frankl (1982; see the exterior-algebra formulation in
+Babai--Frankl) therefore yields
+\[
+ |\mathcal F_{u,v}|\le\binom{e+2u}{u+v}.
+\]
+For completeness, choose generic vectors for the markers in a
+vector space of dimension $p+q$ over an infinite field, with
+$p=u+v$, $q=u+e-v$, any $p+q$ distinct marker vectors independent.
+Let $U_i$ and $V_i$ be the wedge products for $P_i,Q_i$.
+Then $U_i\wedge V_i\ne0$ and $U_i\wedge V_j=0$ for $i<j$.
+The $U_i$ are linearly independent: in any relation take its
+largest nonzero index $j$ and wedge with $V_j$.
+Earlier terms vanish and the last cannot vanish. Their space
+has dimension $\binom{p+q}p$, proving the bound.
+This is a separate count-sensitive necessary condition, not an
+assertion of product independence.
+It may be combined slice-by-slice with the previous parity-cylinder
+and mixed tensor bounds. Its crude sum does not by itself beat
+the residual $0.716$ rate ceiling.
+
+\section{Exact finite optimization}
+Define the compatibility graph on the $2^d$ histories, joining a
+pair if the repeated-endpoint negative route is blocked.
+Within a clique, exclude every unordered triple whose first
+varying row has a unique high history and whose ordered
+two-dimensional blocker walk is unblocked.
+Call the resulting families safe head masks.
+This is precisely the condition on histories needed to exclude
+all negative-first-branch progressions irrespective of a common
+terminal point: repeated endpoint histories are handled by the
+pair graph, all three distinct by the triple test; if the
+first varying pattern has two high bits, a negative carry is
+impossible for any midpoint choice. If all histories are equal,
+there is no differing branch to consider.
+
+Give a history integer weight $w(h)=2^{d-|h|}$, so that its
+head volume contribution is $w(h)/4^d$. At any fixed physical
+terminal point the active family must be a safe mask, even when
+terminal sets vary arbitrarily by history.
+We solve the finite weighted optimization exactly for all
+$2^d$ sequences of $S,E$ through depth six.
+The verifier builds pair edges with the one-dimensional
+walk and every potentially forbidden triple in a pair clique
+with both the exact rational interval test and the
+two-dimensional walk, comparing the two decisions.
+It uses exact branch-and-bound on the compatibility graph
+with the triple constraints.
+
+The graph upper bound is elementary and certified by the actual
+search recurrence. Partition the remaining candidate vertices
+greedily into graph-independent color classes; a clique takes
+at most one vertex from each class, so the sum of their maximum
+weights is an upper bound. Every branch either includes a
+selected vertex (restricting to compatible vertices and
+removing those completing an already selected forbidden
+triple) or excludes it. At a node, discard a branch only
+when its accumulated weight plus the coloring upper bound
+does not exceed the best already feasible weight. This is
+exhaustive finite optimization, not a numerical MILP tolerance
+or a SAT solver's unverified UNSAT declaration.
+An independently written include/exclude memoized recurrence
+without the coloring bound checks every schedule through depth four.
+
+\begin{table}[h]
+\caption{Maxima over all $S/E$ schedules at each small depth.}
+\centering
+\begin{tabular}{rrrr}
+\toprule
+$d$& schedules & pair-only maximum & full safe-mask maximum\\
+\midrule
+1&2&2&2\\
+2&4&4&4\\
+3&8&12&8\\
+4&16&32&16\\
+5&32&80&32\\
+6&64&240&64\\
+\bottomrule
+\end{tabular}
+\end{table}
+Replacing each regular $R$ row by either $S$ or $E$ can only
+add blockers, and therefore enlarge the set of safe masks.
+The same maximum upper bounds hold for every actual maximal
+contiguous shift sequence at these depths.
+The full maximum is exactly $2^d$, achieved by the singleton
+all-low history of weight $2^d$; some schedules admit
+nontrivial equal-weight families. For example at depth six
+with all exceptional rows, take all $2^3$ concatenations of
+$01$ or $10$ in length-two blocks. At the first varying block
+a unique high midpoint at the first coordinate is blocked
+by HHL at the second, so all these masks are jointly safe.
+Each history has weight eight, giving total 64.
+
+Consequently for $1\le d\le6$, any history-only terminal
+assignment gives volume at most
+\[
+ 4^{-d}2^d=2^{-d},
+\]
+by integrating over the physical terminal point.
+The optimization also provides actual head-mask lower examples;
+a repeated safe head-mask block excludes negative first
+carry in every block by the exact same-prefix AP mechanism,
+but the attained rates here are at most $1/2$.
+This finite result emphatically does not prove an asymptotic
+$1/2$ ceiling. Finite maximum safe-mask size is not known to be
+submultiplicative; fixing coordinates and bounding slices
+does not justify multiplying their bounds.
+
+\section{Evidence and gap}
+The accompanying standard-library verifier checks both
+walk automata and exact interval feasibility on finite controls,
+all 126 schedules at depths one through six, the graph
+coloring branch-and-bound, and independent DP comparisons.
+All witness masks are checked against every selected pair and
+triple. It also checks the skew set-pair counts on these
+witnesses and the earlier source manifest.
+A full search at larger depth was not completed; there is
+no larger-depth optimum claim.
+The remaining mixed asymptotic regime is still open within
+this architecture: the exact blocker walk and ordered set-pair
+coding problem may support sharper weighted entropy or
+spectral/tensor arguments, but the small-depth pattern is
+not itself evidence of their asymptotic value.
+No Lean or public record action.
+\end{document}

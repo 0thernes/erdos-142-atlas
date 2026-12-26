@@ -1,0 +1,40 @@
+{
+  "pinned_members": 8,
+  "local_label_cases": 216,
+  "norm3_grid_cases": 512,
+  "reachable_prefix_row_checks": 320,
+  "available_equations": 10,
+  "minimal_displayed_equations": [
+    [
+      1,
+      2,
+      3
+    ],
+    [
+      0,
+      3,
+      3
+    ],
+    [
+      2,
+      2,
+      2
+    ],
+    [
+      1,
+      3,
+      2
+    ],
+    [
+      3,
+      3,
+      0
+    ]
+  ],
+  "equation_solutions": 27,
+  "all_equation_disequation_solutions": 0,
+  "labels_exhausted": 6561,
+  "exact_potential_chains": 180,
+  "hyperplane_cover_negative_control": true,
+  "scope": "local full-low-decoration strategy only; no unrestricted 4c claim"
+}

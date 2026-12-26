@@ -1,0 +1,27 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title[Variable-density boundary cost]{Quantitative boundary complexity for vanishing-density signed-defect domains}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\thanks{ORCID: 0009-0006-8168-9648. AI-assisted derivation and verification.}
+\subjclass[2020]{28A33, 26A16, 11B25}
+\begin{document}\begin{abstract}We extend the moving-domain signed-defect obstruction to domains whose density tends to zero. A single finite inequality controls the boundary translation modulus in terms of density, step size, and a tail norm of the normalized defect. With bounded defects this forces polynomially growing interval/box complexity even at Behrend-order density, within the stated continuous signed-defect model.\end{abstract}\maketitle
+On $\mathbb T^d$ with probability Haar measure let $0<\gamma<2$, $h\ne0$, $f\in L^1$, $g=|h|^{-\gamma}\Delta_hf$, and $\|f\|_1\le B$. Let $K$ be measurable, $\nu=\mu(K)>0$, $E=K\cap(K-h)\cap(K+h)$, and assume $g\ge c>0$ almost everywhere on $E$. Set $\omega_K(\varepsilon)=\sup_{|y|\le\varepsilon}\|1_K(\cdot+y)-1_K\|_1$ and $\tau_g(M)=\int_{|g|>M}|g|$. Fix a nonnegative smooth unit-integral mollifier on the Euclidean unit ball, and let $C_d$ be the integral of the operator norm of its Hessian.
+\begin{theorem}[Finite inequality]\label{thm:finite} For $M>0$ and $|h|\le\varepsilon<1/4$,
+\[c\nu\le BC_d|h|^{2-\gamma}\varepsilon^{-2}+(2c+3M)\omega_K(\varepsilon)+\tau_g(M).\tag{1}\]
+The same holds for the negative-sign condition by replacing $f$ by $-f$.\end{theorem}
+\begin{proof} $\mu(E)\ge\nu-2\omega_K(|h|)$ by the union bound; $\omega_E(\varepsilon)\le3\omega_K(\varepsilon)$ by the indicator product inequality. Test the normalized defect against the periodized smoothing $\varphi=1_E*\psi_\varepsilon$. The adjoint identity and Hessian bound give $|\int g\varphi|\le BC_d |h|^{2-\gamma}\varepsilon^{-2}$. Since $0\le\varphi\le1$, truncation of $g$ at magnitude $M$ gives $|\int g(1_E-\varphi)|\le M\omega_E(\varepsilon)+\tau_g(M)$. Combining with $c\mu(E)\le\int_Eg$ and monotonicity of the modulus yields (1). The argument also covers empty $E$.\end{proof}
+\begin{corollary}[Normalized density and boundary cost]\label{cor:cost} Let $\alpha=1-\gamma/2$. If $M\ge1$ can be chosen with $\tau_g(M)\le c\nu/4$ and
+\[\varepsilon=\max\{1,(4BC_d/(c\nu))^{1/2}\}|h|^\alpha<1/4,\]
+then for $|h|\le1$,
+\[ \omega_K(\varepsilon)\ge\frac{c\nu}{2(2c+3M)},\qquad P(K)\ge \frac{c\nu^{3/2}|h|^{-\alpha}}{2(2c+3M)\max\{1,(4BC_d/c)^{1/2}\}}.\tag{2}\]
+Here the perimeter bound applies to finite-perimeter $K$.\end{corollary}
+\begin{proof} The chosen smoothing term is at most $c\nu/4$, and $\varepsilon\ge|h|$. Formula (1) gives the modulus inequality. Use $\omega_K(\varepsilon)\le P(K)\varepsilon$, proved by smoothing the indicator and integrating its gradient along segments, then taking the $L^1$ limit. Since $\nu\le1$, the smoothing prefactor is at most $\nu^{-1/2}\max\{1,(4BC_d/c)^{1/2}\}$.\end{proof}
+\section{Complexity consequence at Behrend density}
+For a family with uniform $B,c>0$ and $\|g\|_\infty\le A$, take $M=\max(1,A)$; (2) is $P(K)\ge C\nu^{3/2}|h|^{-\alpha}$. More generally a uniform $L^p$ bound $\|g\|_p\le D$ for fixed $p>1$ permits $M=\max\{1,(4D^p/(c\nu))^{1/(p-1)}\}$ by Markov truncation, hence $P(K)\ge C_p\nu^{3/2+1/(p-1)}|h|^{-\alpha}$. The constants are independent of $\nu,h$. For a union of $R$ axis-aligned torus boxes with sides at most 1, subadditivity of perimeter gives $P(K)\le2dR$ (or partition periodic boxes into at most $2^d$ ordinary boxes if desired, changing only a constant). Thus suppose $|h|=1/N\to0$ and $\nu\ge\exp(-C_0\sqrt{\log N})$ with fixed $C_0$. The permitted smoothing scale eventually tends to zero, and
+\[R\ge N^{\alpha-o(1)}.\]
+In fact the loss in the exponent is at most a constant times $1/\sqrt{\log N}$. Consequently a uniformly bounded or $L^p$-controlled signed defect on supported midpoints cannot reach Behrend-order density with subpower box/interval complexity when tested at step $1/N$. This is a scoped constraint under continuous-domain, signed-defect and regularity hypotheses; not a theorem about arbitrary integer progression-free sets or the unrestricted 4c coefficient. It remains necessary to build an actual integer transfer; the proof does not assert sufficiency of large boundary complexity. The finite inequality does not assume a fixed positive density and is compatible with the previously constructed oscillatory moving-domain sharp example at constant density.
+\section{Evidence}
+The attached deterministic rational grid script checks the exact indicator-translation inequality, supported midpoint losses, and finite truncation inequality on cyclic fixtures, as well as integer-power cases for the smoothing coefficient in (2). This is regression evidence, not a Lean formalization; the analytical proof establishes the general claim.\end{document}

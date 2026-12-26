@@ -1,0 +1,227 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,geometry,booktabs}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{A parity-adaptive cap embedding for all mixed maximal shifted-head towers}
+\author{Private mathematical audit}
+\date{26 December 2026}
+\begin{document}
+\begin{abstract}
+A sequential ternary encoding eliminates the previously unresolved
+mixture of small and exceptional shift rows in the maximal contiguous
+history-terminal construction. The exact weighted active history
+count embeds into a cap set in the original dimension, without
+partitioning by parity or discarding any branch volume. Consequently
+every finite block in this architecture misses the strict sub-two
+coefficient threshold. This is an obstruction for the stated
+history-only terminal and maximal-head construction, not a lower
+bound for the unrestricted Behrend constant.
+\end{abstract}
+\maketitle
+
+\section{Architecture and exact head feasibility}
+Let $d\ge1$ and let $a_i\in[0,1/4]$ be arbitrary prescribed row shifts.
+The two open head intervals on row $i$ are
+\[
+ L_i=(a_i,a_i+1/2),\qquad H_i=(a_i+1/2,a_i+3/4).
+\]
+The affine low/high tail transforms on the circle are respectively
+$X\mapsto X$ and $X\mapsto 1/2-2X$. A history $h\in\{0,1\}^d$
+selects $L_i$ or $H_i$ at each row and may have an arbitrary
+measurable terminal set depending on the whole history, but not
+on the continuous head values. Its physical terminal preimage
+is denoted $E_h\subset\mathbb T$. The volume formula is
+\[
+ V=4^{-d}\int_{\mathbb T}\sum_{h:t\in E_h}2^{d-|h|}\,dt.
+\tag{1}
+\]
+The low/high lengths are $1/2$ and $1/4$; the terminal
+affine circle map preserves Haar measure.
+
+Assume the construction excludes every proper torus arithmetic
+progression with negative carry at the first differing branch
+coordinate, as required by the signed energy construction.
+The manifest-bound companion analyses
+\emph{HistoryTerminalCoding}, \emph{ShiftExtension}, and
+\emph{HistoryPairCoding} (see packet README) establish the
+following elementary routing fact. For ordered endpoint histories
+$A,B$ and midpoint history $M$, assume their first differing
+history bit is zero at both endpoints and one at the midpoint.
+The first split can have real defect $-1$, for instance with
+head representatives $a_i+1/12,a_i+1/6,a_i+5/8$.
+Let $k_A,k_B,k_M$ be the preceding high counts at each subsequent
+row. The primitive circle relation has coefficients proportional
+to
+\[
+ ((-2)^{-k_A},(-2)^{-k_B},-2(-2)^{-k_M}).
+\]
+These are signed powers of two after clearing denominators and
+dividing out the greatest common divisor. Its norm-three case
+is precisely $k_M-k_A=k_M-k_B=1$, with equal coefficient
+signs and target $1/2$ modulo one. Norm-four cases have coefficient
+sum zero and target zero. All other cases have norm at least five.
+A Minkowski sum of the three open head intervals, with these
+primitive coefficients, has length
+$\sum_j|b_j|(1/2-h_j/4)$.
+Norm at least five therefore always admits the target; norm four
+does also, using equal representatives in the all-high case.
+For norm three, exactly two high intervals give
+$(3a_i+1,3a_i+2)$ up to global sign, missing the target only when
+$a_i=1/6$. Three high intervals give
+$(3a_i+3/2,3a_i+9/4)$, missing the target exactly when
+$a_i\le1/12$. With at most one high, the length exceeds one.
+
+Thus the only subsequent blockers are
+\begin{align*}
+ &a_i=1/6,\quad k_M=k_A+1=k_B+1,\quad
+      \text{exactly two high bits};\\
+ &a_i\le1/12,\quad k_M=k_A+1=k_B+1,\quad
+      \text{three high bits}.
+\end{align*}
+The prior analyses also prove physical lifting independently at
+each coordinate: if $U_j=(-2)^{k_j}X_j+c_j$ with $c_j=0$ for
+$k_j=0$ and $c_j=1/2$ otherwise, a primitive transformed
+circle relation can be lifted to an actual physical AP by
+integer B\'ezout correction. The preceding affine histories
+are fixed, so these choices do not constrain other head
+coordinates. A common physical terminal point $t\in
+E_A\cap E_B\cap E_M$ can be used in all three points.
+The first split makes the AP proper. This applies equally
+when $A=B$ as histories (their chosen physical heads at the
+split are distinct).
+
+\section{Adaptive decoration}
+Write $S_i$ when $a_i\le1/12$, and use the other row type
+for all larger shifts, including the exceptional $1/6$.
+Let $p_i(h)\in\{0,1\}$ be the parity of the preceding
+high count $\sum_{j<i}h_j$. Define a high code in $\mathbb F_3$ by
+\[
+ c_i(p)=\begin{cases}
+ p,&S_i,\\
+ 2,&\text{otherwise}.
+ \end{cases}
+\tag{2}
+\]
+At row $i$, a high bit is coded by $c_i(p_i(h))$ and a
+low bit by either of the two other field elements. Let
+$D(h)\subset\mathbb F_3^d$ be the resulting set of decorated
+words. The encoding decodes sequentially: starting with
+parity zero, the current code equals $c_i(p)$ exactly for a
+high bit; update the parity after decoding. In particular
+different histories have disjoint decorated sets and
+$|D(h)|=2^{d-|h|}$.
+
+\begin{theorem}[All mixed shifts, exact weighted cap embedding]
+For every physical terminal point $t$ the set
+\[
+ D_t=\bigcup_{h:t\in E_h}D(h)
+\]
+is a cap set. In particular $V=4^{-d}\int|D_t|\,dt$ and
+\[
+ V\le(C_0/4)^d<(689/1000)^d,qquad
+ C_0=(1+3/5+(3/5)^2)(3/5)^{-2/3}.
+\tag{3}
+\]
+\end{theorem}
+\begin{proof}
+Suppose three distinct decorated words in $D_t$ sum to zero
+in $\mathbb F_3^d$. Each coordinate of a ternary AP is
+either monochromatic or consists of all three field elements.
+If all three decoded histories are the same, their preceding
+parities are the same everywhere. At each high position
+the code is fixed and at each low position there are only
+two available codes. Thus each coordinate is monochromatic,
+contradicting distinct decorated words.
+
+Otherwise consider the first differing \emph{history}
+coordinate, not necessarily the first differing code coordinate.
+All three preceding histories, and hence their preceding
+parities, agree there. Exactly two high bits would force two
+equal high codes and a distinct low code, impossible for a
+ternary AP. Therefore exactly one bit is high. Designate
+its history the physical midpoint (the ternary zero-sum
+condition is symmetric). The negative first head carry is
+feasible by the routing fact.
+
+Consider any later row at which the primitive norm-three
+state occurs. At an exceptional row with exactly two high
+bits the high code is independent of parity and equals $2$.
+The remaining low code is not $2$. Such a pattern cannot
+occur in a ternary AP. At a small row with three high bits
+the endpoint preceding counts are equal and one below the
+midpoint count. Hence the endpoint high codes agree and
+the midpoint high code is the opposite parity. Again the
+three codes consist of two equal and one distinct, impossible
+in the ternary AP. These exclude both and all possible
+physical blockers; the other rows have no blocker.
+Consequently the routing fact realizes a proper physical
+progression with the prohibited negative first carry and
+common terminal point $t$. This contradicts the construction
+hypothesis. Thus $D_t$ is a cap set, with exact weight by
+injectivity of the decoration.
+
+The Ellenberg--Gijswijt bound \cite[Theorem 4]{EG} for cap
+sets in $\mathbb F_3^d$ is $|D_t|\le3m_{2d/3}$, with
+$m_r$ the number of degree-at-most-$r$ monomials with
+exponents $0,1,2$. For $0<s<1$,
+$m_{2d/3}\le((1+s+s^2)s^{-2/3})^d$.
+Take $s=3/5$. Cartesian powers are cap sets, so applying
+the bound to every power and taking the appropriate roots
+removes the prefactor three. This is valid for each $t$ and
+each finite $d$; it is an application to cap sets, not an
+assumption of multiplicativity of the physical architecture.
+The exact identity $C_0^3=117649/5625<(689/250)^3$
+gives (3) after integrating (1).
+\end{proof}
+
+\section{Every finite block misses strict sub-two}
+A block of $d$ head rows plus one terminal coordinate has
+dimension $d+1$. For the block volume transfer in this
+architecture, the strict sub-two threshold is
+$V>2^{-(d+1)/2}$ (equivalently density-root rate
+$V^{1/(d+1)}>1/\sqrt2$).
+The prefactor-free cap estimate implies this threshold cannot
+be met for $d\ge14$, since
+$2^{15}(689/1000)^{28}<1$ and $2(689/1000)^2<1$.
+For $1\le d\le6$, the companion exact weighted graph/triple
+optimization gives $|D_t|\le2^d$ for every row schedule,
+including regular rows by monotonicity of the exact blocker
+test under replacement of regular rows by small or exceptional.
+The prior receipt is checked by its manifest; its theorem,
+not the mere asymptotic estimate, is used here.
+
+For $7\le d\le13$, direct finite cap estimates suffice.
+Put $U_d=3\sum_{j=0}^{\lfloor2d/3\rfloor}[x^j]
+(1+x+x^2)^d$. For $d=9$, instead partition
+by two fixed ternary coordinates to obtain nine dimension-seven
+cap sets. The following exact integers all satisfy
+$U^2<2^{3d-1}$:
+\[
+\begin{array}{c|rrrrrrr}
+ d&7&8&9&10&11&12&13\\\hline
+ U&822&2781&7398&15579&52407&173160&300888
+\end{array}
+\]
+Therefore $V\le2^{-(d+1)/2}$ for every finite depth.
+For $d=1$ equality is not excluded; no strict sub-two
+claim is possible. The all-depth rate (3) additionally
+rules out an asymptotic approach to the threshold within
+the same architecture.
+
+The obstruction does not apply to states or terminal sets
+depending on continuous head values, noncontiguous or
+nonmaximal heads with different carry relations, alternative
+affine multipliers, or constructions that directly permit
+the first negative carry and compensate it by another
+energy mechanism. Nor does it lower-bound the unrestricted
+4c/Behrend constant.
+
+\begin{thebibliography}{1}
+\bibitem{EG}
+J. S. Ellenberg and D. Gijswijt,
+\emph{On large subsets of $\mathbb F_q^n$ with no three-term
+arithmetic progression}, Annals of Mathematics 185 (2017),
+339--343. DOI: 10.4007/annals.2017.185.1.8.
+\end{thebibliography}
+\end{document}

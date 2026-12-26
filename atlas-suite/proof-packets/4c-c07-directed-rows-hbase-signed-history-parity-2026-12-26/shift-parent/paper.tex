@@ -1,0 +1,301 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,geometry}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\title{Parity-cylinder obstruction and mixed-shift transfer for history-coded towers}
+\author{Private exact addendum}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We complete the history-terminal obstruction for every fixed maximal
+contiguous head shift by a pairwise parity-cylinder argument. A
+nonstationary mixture of exceptional and small shifts is subtler:
+we derive exact slicing bounds, falsify the tempting joint
+parity/cap projection, and give a refined mixed-degree diagonal tensor
+bound. The latter narrows but does not eliminate the residual
+sub-two escape interval. All statements concern the fixed-history
+head/terminal architecture of the companion weighted cap-set audit.
+\end{abstract}
+
+\section{Model and pair classification}
+Use the same depth-$d$ head histories and transformed/physical terminal
+sets $J_h,E_h$ as in the companion HistoryTerminalCoding proof.
+At row $i$, for some shift $a_i\in[0,1/4]$, take
+\[
+ L_i=(a_i,a_i+1/2),\qquad
+ H_i=(a_i+1/2,a_i+3/4).
+\]
+The branch multipliers and shifts remain $1,0$ and $-2,1/2$.
+All terminal sets are measurable and depend only on histories.
+Volume is exactly
+\[
+ V=4^{-d}\int\sum_{h\in\mathcal F_t}2^{d-|h|}\,dt
+   =2^{-d}\int\sum_{h\in\mathcal F_t}2^{-|h|}\,dt,
+ \quad \mathcal F_t=\{h:t\in E_h\}.
+\]
+As before the required safety is no retained proper torus AP with a
+negative carry at its first differing branch following a common prefix.
+We use the exact primitive relation and Bezout physical-lift lemma of
+the companion proof.
+
+For two distinct histories $A<B$ in lexicographic order, attempt a
+physical progression whose two endpoints both have history $A$ and
+midpoint has history $B$. Their first difference is a low-low-high
+pattern. Choose head representatives there as
+\[
+ a_i+1/12,\quad a_i+1/6,\quad a_i+5/8
+\]
+in the respective low, low, high intervals. These are distinct and
+their real defect $x+z-2y$ is $-1$.
+For every subsequent coordinate, let $k$ be the preceding high count
+in $A$, $j$ that in $B$, and $\delta=j-k$. The two endpoint
+coefficients are equal. The primitive coefficient magnitudes are
+$(r,r,s)$ powers of two with $s/r=2^{1-\delta}$.
+When $\delta=1$, they are all one with common sign and target
+$1/2$ modulo one. When $\delta=0$, the coefficient sum is zero,
+magnitudes $(1,1,2)$ and target zero.
+For $\delta\notin\{0,1\}$ either $r\ge2$ or $s\ge4$.
+
+For pair histories, the only possible head patterns are LLL, LLH,
+HHL, HHH (the two endpoint labels agree).
+The signed sum interval lengths are respectively
+$r+s/2$, $r+s/4$, $(r+s)/2$, $(2r+s)/4$.
+For $\delta\notin\{0,1\}$ each length exceeds one. For
+$\delta=0$, all except HHH exceed one, while HHH admits identical
+representatives because the coefficient sum and target are zero.
+For $\delta=1$, all-low and low-low-high lengths exceed one.
+The high-high-low interval, with positive coefficient signs,
+is
+\[
+ H_i+H_i+L_i=(3a_i+1,3a_i+2).
+\]
+It contains a representative of target $1/2$ unless $a_i=1/6$,
+in which case that target occurs only at the excluded endpoints.
+The all-high interval is $(3a_i+3/2,3a_i+9/4)$, containing the
+target exactly when $a_i>1/12$ in the allowed shift range.
+Global negative signs do not change either target test.
+Thus the complete pair-pattern infeasibility classification is:
+\[
+ \begin{array}{c|c|c}
+ \text{preceding count difference}&\text{pattern}&
+ \text{infeasible shift}\\\hline
+ 1&\mathrm{HHL}&a_i=1/6\\
+ 1&\mathrm{HHH}&a_i\le1/12 .
+ \end{array}
+\]
+Every other pair row is feasible for the actual primitive relation;
+independent coordinatewise Bezout lifts assemble the proper
+physical AP. If $t\in E_A\cap E_B$, its physical terminal
+coordinate can be identical in all three points.
+
+\section{Parity-cylinder theorem}
+For each history $h$ assign its high coordinates odd/even labels
+according to their occurrence rank along the history (the first
+high is odd). Define the binary parity cylinder
+\[
+ Q_h=\{p\in\{0,1\}^d:p_i
+     \text{ equals the rank parity whenever }h_i=1\}.
+\]
+Under uniform binary measure, $|Q_h|=2^{-|h|}$.
+Two cylinders intersect if and only if the histories have no common
+high coordinate assigned opposite rank parities.
+
+\begin{theorem}
+If no row shift equals $1/6$, then $V\le2^{-d}$, irrespective
+of how the other shifts vary with the layer. This excludes strict
+sub-two from every finite block of the stated architecture.
+\end{theorem}
+\begin{proof}
+Suppose $A,B\in\mathcal F_t$ are distinct and their parity
+cylinders intersect. Order $A<B$ and form the candidate proper
+negative-first-carry progression just described.
+There is no exceptional HHL failure because no shift is $1/6$.
+The potential HHH failure occurs only when $j-k=1$ before a
+common high coordinate. But the rank parities of that high
+differ precisely then, contradicting cylinder intersection.
+Hence the head tuple at every coordinate is feasible, and the
+common physical terminal point realizes the prohibited AP.
+Therefore all $Q_h$ with $h\in\mathcal F_t$ are pairwise disjoint;
+their summed measure is at most one. Integration yields the
+volume bound. Since $d\ge1$, $2^{-d}\le2^{-(d+1)/2}$.
+\end{proof}
+
+If all shifts are greater than $1/12$ and none is exceptional,
+even the HHH failure is impossible, so $\mathcal F_t$ actually
+contains at most one history. The above argument does not need
+that strengthening. Combined with the previous weighted cap-set
+bound at shift $1/6$, this completes the fixed-shift
+maximal-contiguous history-terminal obstruction for all
+$a\in[0,1/4]$. In fact any nonstationary sequence all of whose
+shifts exceed $1/12$ also obeys the companion cap-set bound
+$V\le(0.689)^d$ because the common-high feasibility is unchanged.
+
+\section{Mixed shifts: two complementary slices}
+Partition coordinates as small ($S$: $a_i\le1/12$),
+exceptional ($E$: $a_i=1/6$), and regular (all others).
+Write their counts as $s,e,r$ and $d=s+e+r$.
+
+First fix all exceptional branch bits. For each terminal $t$ the
+remaining histories form pairwise conflicting parity cylinders
+restricted to nonexceptional positions: the pair HHL failure
+cannot occur in the fixed exceptional bits, and common high at
+exceptional shifts is feasible even for the norm-three relation.
+Thus their total nonexceptional weighted branch measure is at
+most $(1/2)^{s+r}$. Summing the fixed exceptional branch masses
+gives
+\[
+ V\le(1/2)^{s+r}(3/4)^e.\tag{1}
+\]
+
+For the other slice fix all small branch bits $w$ and fix the
+occurrence-rank parity on its high positions.
+For varying non-small histories, any sunflower triple has first
+divergence one-high at a non-small position; the actual negative
+head split is feasible. Subsequent non-small sunflower patterns
+are feasible by the companion cap proof.
+At small positions labels are all equal because the branch bits
+are fixed. Common low is always feasible. A common high can fail
+only for the primitive norm-three relation, when midpoint and
+endpoint high counts differ by one. The fixed parity at that
+coordinate excludes this possibility. Therefore the decorated
+non-small history family is a cap set. Its weighted branch mass
+is at most $(0.689)^{d-s}$.
+There are at most $2^{|w|}$ parity choices, with $|w|$ high bits.
+Multiply by physical small-branch weight
+$(1/2)^{s-|w|}(1/4)^{|w|}$ and sum $w$: the resulting factor is
+one, not $(3/4)^s$. Thus
+\[
+ V\le (0.689)^{d-s}.\tag{2}
+\]
+These two rigorous inequalities do not close all mixtures.
+
+\section{Why naive joint cap projection fails}
+It is tempting to fix a shared small-coordinate parity vector $p$,
+use pair-cylinder disjointness to obtain at most one ordinary
+history for each fixed exceptional history, then assert that the
+projected exceptional histories are sunflower-free.
+That last assertion is false. For shifts $(0,1/6,1/6,1/6)$ take
+\[
+ A=0100,\qquad B=1010,\qquad C=1001.
+\]
+All three are compatible with the same small-coordinate parity
+vector (the high rank of $B,C$ in the small first coordinate is
+one, while $A$ is low). Their exceptional projections are
+$100,010,001$, a rainbow pattern that decorates to a nontrivial
+ternary AP. Yet no ordered history triple from this three-element
+family can produce a prohibited negative-first-divergence AP:
+each of the pairs $A,B$ and $A,C$ first splits at row one and
+encounters HHL with count difference one at the exceptional row
+two; pair $B,C$ first splits at row three, encounters the same
+failure at row four. The three distinct histories first differ
+with pattern 011, which cannot be a negative first carry in
+any ordering. Thus these histories may share a physical
+terminal point under the safety condition, while the projected
+exceptional family is not a cap family.
+
+Even fixing small bits without fixing their parities is not
+enough. For shifts $(1/6,0,1/6,1/6)$ take
+$A=0110,B=0101,C=1100$. All share the small high bit at row two.
+The exceptional projections are again the three unit histories.
+Now pair $A,C$ or $B,C$ first splits at row one and is blocked
+by the norm-three common HHH at small row two; pair $A,B$ is
+blocked by the final exceptional HHL. The three-way first
+negative split is likewise blocked by the small HHH.
+The occurrence parity at small high row two differs for $C$
+(rank two) and $A,B$ (rank one). This explicitly prevents
+dropping the parity partition in (2).
+
+\section{Refined mixed-degree diagonal tensor}
+We can recover some of the lost quantitative factor without
+assuming the false projection. Hold fixed a terminal point $t$
+and a shared parity assignment $p\in\{0,1\}^s$
+on the small positions. Let $D_{t,p}$ be the set of vectors
+consisting of the actual binary small branch bits and the
+ternary decorations of all other branch bits (two symbols for
+low, one for high), using only histories in $\mathcal F_t$
+that match $p$ at every small high occurrence.
+
+Over $\mathbb F_3$, use a local tensor
+$2-x-y-z$ on each binary small coordinate, and a local tensor
+$1-(x+y+z)^2$ on each ternary other coordinate.
+The first is nonzero precisely on common bits or one-high;
+the second is nonzero precisely on monochromatic or rainbow
+ternary tuples. Their product restricted to $D_{t,p}^3$
+is diagonal with nonzero diagonal entries. To see this, any
+off-diagonal nonzero tuple projects to common/one-high bits
+on all coordinates and has a varying bit somewhere (two
+low decorations alone cannot have a rainbow triple).
+The unique high history at first variation is chosen as
+midpoint. The common-high norm-three obstruction on small
+rows is impossible because all histories match $p$ at their
+high positions, and this norm-three relation requires rank
+parities differing by one. Every other row is feasible as in
+the companion sunflower proof. Thus the nonzero tuple would
+realize the prohibited physical AP at $t$.
+
+The rank of a diagonal tensor equals its number of diagonal
+entries, by the standard diagonal slice-rank lemma
+\cite{NS}, Lemma 6. For any parameters $0<u,v<1$, assign
+monomial degree weights $-\log u$ to small variables and
+$-\log v$ to other variables.
+Every product-expansion monomial has total weighted degree
+at most $-s\log u-2(d-s)\log v$, and one of its three
+variable-group monomials has at most one third of this total.
+Its degree-generating bound gives
+\[
+ |D_{t,p}|\le
+ 3\bigl((1+u)u^{-1/3}\bigr)^s
+   \bigl((1+v+v^2)v^{-2/3}\bigr)^{d-s}.
+\]
+Indeed small monomials have coordinate exponents at most one,
+and ternary monomials at most two; grouping by the chosen
+single-variable monomial gives a slice for each term.
+The factor three can be removed by taking Cartesian powers of
+this diagonal restriction and its product tensor, applying
+the same bound to the repeated variables, and taking roots.
+This algebraic tensorization does not require actual
+geometric concatenation of the histories.
+
+The average over uniform parity $p$ counts each history with
+factor $2^{-|h_S|}$, while its non-small decoration count is
+$2^{\#\text{low non-small bits}}$. Hence multiplying the
+average $|D_{t,p}|$ by $(1/2)^s4^{-(d-s)}$ gives exactly its
+physical history volume contribution at $t$.
+With $u=1/2$, $v=3/5$, integrate to obtain
+\[
+ V\le \left(\frac34\,2^{1/3}\right)^s
+         \left(\frac{C_0}{4}\right)^{d-s}
+ < (0.945)^s(0.689)^{d-s}.\tag{3}
+\]
+This strictly improves (2), but still does not close all
+mixtures. Combining (1) and (3) gives a uniform upper
+$(0.716)^d$: if $s/d\le3/25$, use (3) and the exact comparison
+$(0.945)^3(0.689)^{22}<(0.716)^{25}$; otherwise
+$s+r\ge s$ and (1), with
+$(1/2)^3(3/4)^{22}<(0.716)^{25}$.
+In particular (3) beats the asymptotic sub-two rate when
+$s/d\le2/25$, and (1) does so when $(s+r)/d\ge3/20$,
+by their exact integer power comparisons.
+In the remaining range neither a sub-two obstruction nor a
+sub-two construction has been established.
+
+\section{Scope}
+This completes fixed maximal shifts and many nonstationary
+mixtures for history-only terminal coding, with actual geometric
+counterexamples to the tempting projection shortcut.
+It does not prove a spectral ceiling for all mixed shifts below
+$1/\sqrt2$, nor does it address terminals depending on full
+continuous head coordinates, a changed affine routing, or an
+unrestricted 4c construction. The exact verifier replays source
+pins and finite feasibility/control cases; no new Lean, registry
+or public record result is claimed.
+\begin{thebibliography}{1}
+\bibitem{NS}
+E. Naslund and W. F. Sawin,
+\emph{Upper bounds for sunflower-free sets}, arXiv:1606.09575,
+Lemma 6 (diagonal slice-rank lemma).
+\end{thebibliography}
+\end{document}

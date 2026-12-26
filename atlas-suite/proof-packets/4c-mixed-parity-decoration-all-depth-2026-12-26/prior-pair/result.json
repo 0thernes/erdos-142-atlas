@@ -1,0 +1,5722 @@
+{
+  "full_local_controls": 5184,
+  "independent_dp_checks": 60,
+  "pair_controls": 147066,
+  "parent_manifest": "085e462e4e7c3b824a3e1ac0cb38ed6a45509454e1a5fd6586c0c27bd814691a",
+  "rows": [
+    {
+      "d": 1,
+      "max_full": 2,
+      "max_pair": 2,
+      "schedules": [
+        {
+          "full": 2,
+          "full_nodes": 3,
+          "pair": 2,
+          "pair_nodes": 3,
+          "shifts": [
+            0
+          ],
+          "triple_edges": 0,
+          "triple_tests": 0,
+          "witness": [
+            [
+              0
+            ]
+          ]
+        },
+        {
+          "full": 2,
+          "full_nodes": 3,
+          "pair": 2,
+          "pair_nodes": 3,
+          "shifts": [
+            1
+          ],
+          "triple_edges": 0,
+          "triple_tests": 0,
+          "witness": [
+            [
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "d": 2,
+      "max_full": 4,
+      "max_pair": 4,
+      "schedules": [
+        {
+          "full": 4,
+          "full_nodes": 6,
+          "pair": 4,
+          "pair_nodes": 6,
+          "shifts": [
+            0,
+            0
+          ],
+          "triple_edges": 0,
+          "triple_tests": 0,
+          "witness": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 4,
+          "full_nodes": 3,
+          "pair": 4,
+          "pair_nodes": 3,
+          "shifts": [
+            0,
+            1
+          ],
+          "triple_edges": 0,
+          "triple_tests": 0,
+          "witness": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 4,
+          "full_nodes": 6,
+          "pair": 4,
+          "pair_nodes": 6,
+          "shifts": [
+            1,
+            0
+          ],
+          "triple_edges": 0,
+          "triple_tests": 0,
+          "witness": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 4,
+          "full_nodes": 3,
+          "pair": 4,
+          "pair_nodes": 3,
+          "shifts": [
+            1,
+            1
+          ],
+          "triple_edges": 0,
+          "triple_tests": 0,
+          "witness": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "d": 3,
+      "max_full": 8,
+      "max_pair": 12,
+      "schedules": [
+        {
+          "full": 8,
+          "full_nodes": 14,
+          "pair": 8,
+          "pair_nodes": 14,
+          "shifts": [
+            0,
+            0,
+            0
+          ],
+          "triple_edges": 0,
+          "triple_tests": 0,
+          "witness": [
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 8,
+          "full_nodes": 10,
+          "pair": 8,
+          "pair_nodes": 10,
+          "shifts": [
+            0,
+            0,
+            1
+          ],
+          "triple_edges": 0,
+          "triple_tests": 0,
+          "witness": [
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 8,
+          "full_nodes": 9,
+          "pair": 8,
+          "pair_nodes": 7,
+          "shifts": [
+            0,
+            1,
+            0
+          ],
+          "triple_edges": 1,
+          "triple_tests": 2,
+          "witness": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 8,
+          "full_nodes": 8,
+          "pair": 12,
+          "pair_nodes": 7,
+          "shifts": [
+            0,
+            1,
+            1
+          ],
+          "triple_edges": 1,
+          "triple_tests": 2,
+          "witness": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 8,
+          "full_nodes": 14,
+          "pair": 8,
+          "pair_nodes": 14,
+          "shifts": [
+            1,
+            0,
+            0
+          ],
+          "triple_edges": 0,
+          "triple_tests": 0,
+          "witness": [
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 8,
+          "full_nodes": 10,
+          "pair": 8,
+          "pair_nodes": 10,
+          "shifts": [
+            1,
+            0,
+            1
+          ],
+          "triple_edges": 0,
+          "triple_tests": 0,
+          "witness": [
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 8,
+          "full_nodes": 9,
+          "pair": 8,
+          "pair_nodes": 7,
+          "shifts": [
+            1,
+            1,
+            0
+          ],
+          "triple_edges": 1,
+          "triple_tests": 2,
+          "witness": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 8,
+          "full_nodes": 8,
+          "pair": 12,
+          "pair_nodes": 7,
+          "shifts": [
+            1,
+            1,
+            1
+          ],
+          "triple_edges": 1,
+          "triple_tests": 2,
+          "witness": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "d": 4,
+      "max_full": 16,
+      "max_pair": 32,
+      "schedules": [
+        {
+          "full": 16,
+          "full_nodes": 31,
+          "pair": 16,
+          "pair_nodes": 31,
+          "shifts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "triple_edges": 2,
+          "triple_tests": 12,
+          "witness": [
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 16,
+          "full_nodes": 21,
+          "pair": 16,
+          "pair_nodes": 21,
+          "shifts": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "triple_edges": 2,
+          "triple_tests": 12,
+          "witness": [
+            [
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 16,
+          "full_nodes": 22,
+          "pair": 16,
+          "pair_nodes": 23,
+          "shifts": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "triple_edges": 5,
+          "triple_tests": 23,
+          "witness": [
+            [
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 16,
+          "full_nodes": 20,
+          "pair": 24,
+          "pair_nodes": 17,
+          "shifts": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "triple_edges": 5,
+          "triple_tests": 22,
+          "witness": [
+            [
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 16,
+          "full_nodes": 21,
+          "pair": 16,
+          "pair_nodes": 25,
+          "shifts": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "triple_edges": 9,
+          "triple_tests": 26,
+          "witness": [
+            [
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 16,
+          "full_nodes": 22,
+          "pair": 24,
+          "pair_nodes": 23,
+          "shifts": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "triple_edges": 9,
+          "triple_tests": 26,
+          "witness": [
+            [
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 16,
+          "full_nodes": 34,
+          "pair": 24,
+          "pair_nodes": 20,
+          "shifts": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "triple_edges": 17,
+          "triple_tests": 48,
+          "witness": [
+            [
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 16,
+          "full_nodes": 28,
+          "pair": 32,
+          "pair_nodes": 15,
+          "shifts": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "triple_edges": 17,
+          "triple_tests": 48,
+          "witness": [
+            [
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 16,
+          "full_nodes": 31,
+          "pair": 16,
+          "pair_nodes": 31,
+          "shifts": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "triple_edges": 2,
+          "triple_tests": 12,
+          "witness": [
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 16,
+          "full_nodes": 21,
+          "pair": 16,
+          "pair_nodes": 21,
+          "shifts": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "triple_edges": 2,
+          "triple_tests": 12,
+          "witness": [
+            [
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 16,
+          "full_nodes": 22,
+          "pair": 16,
+          "pair_nodes": 23,
+          "shifts": [
+            1,
+            0,
+            1,
+            0
+          ],
+          "triple_edges": 5,
+          "triple_tests": 23,
+          "witness": [
+            [
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 16,
+          "full_nodes": 20,
+          "pair": 24,
+          "pair_nodes": 17,
+          "shifts": [
+            1,
+            0,
+            1,
+            1
+          ],
+          "triple_edges": 5,
+          "triple_tests": 22,
+          "witness": [
+            [
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 16,
+          "full_nodes": 21,
+          "pair": 16,
+          "pair_nodes": 25,
+          "shifts": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "triple_edges": 9,
+          "triple_tests": 26,
+          "witness": [
+            [
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 16,
+          "full_nodes": 22,
+          "pair": 24,
+          "pair_nodes": 23,
+          "shifts": [
+            1,
+            1,
+            0,
+            1
+          ],
+          "triple_edges": 9,
+          "triple_tests": 26,
+          "witness": [
+            [
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 16,
+          "full_nodes": 34,
+          "pair": 24,
+          "pair_nodes": 20,
+          "shifts": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "triple_edges": 17,
+          "triple_tests": 48,
+          "witness": [
+            [
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 16,
+          "full_nodes": 28,
+          "pair": 32,
+          "pair_nodes": 15,
+          "shifts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "triple_edges": 17,
+          "triple_tests": 48,
+          "witness": [
+            [
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "d": 5,
+      "max_full": 32,
+      "max_pair": 80,
+      "schedules": [
+        {
+          "full": 32,
+          "full_nodes": 152,
+          "pair": 32,
+          "pair_nodes": 152,
+          "shifts": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "triple_edges": 37,
+          "triple_tests": 216,
+          "witness": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 32,
+          "full_nodes": 130,
+          "pair": 32,
+          "pair_nodes": 109,
+          "shifts": [
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "triple_edges": 35,
+          "triple_tests": 214,
+          "witness": [
+            [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 32,
+          "full_nodes": 153,
+          "pair": 32,
+          "pair_nodes": 145,
+          "shifts": [
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "triple_edges": 52,
+          "triple_tests": 289,
+          "witness": [
+            [
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 32,
+          "full_nodes": 154,
+          "pair": 48,
+          "pair_nodes": 68,
+          "shifts": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "triple_edges": 52,
+          "triple_tests": 282,
+          "witness": [
+            [
+              0,
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              1,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 32,
+          "full_nodes": 120,
+          "pair": 32,
+          "pair_nodes": 129,
+          "shifts": [
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "triple_edges": 58,
+          "triple_tests": 299,
+          "witness": [
+            [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 32,
+          "full_nodes": 106,
+          "pair": 48,
+          "pair_nodes": 99,
+          "shifts": [
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "triple_edges": 58,
+          "triple_tests": 297,
+          "witness": [
+            [
+              0,
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 32,
+          "full_nodes": 129,
+          "pair": 48,
+          "pair_nodes": 84,
+          "shifts": [
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "triple_edges": 93,
+          "triple_tests": 424,
+          "witness": [
+            [
+              0,
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 32,
+          "full_nodes": 171,
+          "pair": 64,
+          "pair_nodes": 48,
+          "shifts": [
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "triple_edges": 93,
+          "triple_tests": 419,
+          "witness": [
+            [
+              0,
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 32,
+          "full_nodes": 108,
+          "pair": 32,
+          "pair_nodes": 122,
+          "shifts": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "triple_edges": 94,
+          "triple_tests": 346,
+          "witness": [
+            [
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 32,
+          "full_nodes": 122,
+          "pair": 48,
+          "pair_nodes": 124,
+          "shifts": [
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "triple_edges": 92,
+          "triple_tests": 346,
+          "witness": [
+            [
+              0,
+              1,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 32,
+          "full_nodes": 134,
+          "pair": 48,
+          "pair_nodes": 69,
+          "shifts": [
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "triple_edges": 107,
+          "triple_tests": 418,
+          "witness": [
+            [
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 32,
+          "full_nodes": 135,
+          "pair": 64,
+          "pair_nodes": 53,
+          "shifts": [
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "triple_edges": 105,
+          "triple_tests": 414,
+          "witness": [
+            [
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 32,
+          "full_nodes": 171,
+          "pair": 48,
+          "pair_nodes": 102,
+          "shifts": [
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "triple_edges": 153,
+          "triple_tests": 508,
+          "witness": [
+            [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 32,
+          "full_nodes": 170,
+          "pair": 64,
+          "pair_nodes": 76,
+          "shifts": [
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          "triple_edges": 151,
+          "triple_tests": 508,
+          "witness": [
+            [
+              0,
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              0,
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 32,
+          "full_nodes": 271,
+          "pair": 64,
+          "pair_nodes": 60,
+          "shifts": [
+            0,
+            1,
+            1,
+            1,
+            0
+          ],
+          "triple_edges": 197,
+          "triple_tests": 680,
+          "witness": [
+            [
+              0,
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 32,
+          "full_nodes": 262,
+          "pair": 80,
+          "pair_nodes": 37,
+          "shifts": [
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "triple_edges": 195,
+          "triple_tests": 680,
+          "witness": [
+            [
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 32,
+          "full_nodes": 152,
+          "pair": 32,
+          "pair_nodes": 152,
+          "shifts": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "triple_edges": 37,
+          "triple_tests": 216,
+          "witness": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 32,
+          "full_nodes": 130,
+          "pair": 32,
+          "pair_nodes": 109,
+          "shifts": [
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "triple_edges": 35,
+          "triple_tests": 214,
+          "witness": [
+            [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 32,
+          "full_nodes": 153,
+          "pair": 32,
+          "pair_nodes": 145,
+          "shifts": [
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          "triple_edges": 52,
+          "triple_tests": 289,
+          "witness": [
+            [
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 32,
+          "full_nodes": 154,
+          "pair": 48,
+          "pair_nodes": 68,
+          "shifts": [
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          "triple_edges": 52,
+          "triple_tests": 282,
+          "witness": [
+            [
+              0,
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              1,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 32,
+          "full_nodes": 120,
+          "pair": 32,
+          "pair_nodes": 129,
+          "shifts": [
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "triple_edges": 58,
+          "triple_tests": 299,
+          "witness": [
+            [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 32,
+          "full_nodes": 106,
+          "pair": 48,
+          "pair_nodes": 99,
+          "shifts": [
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "triple_edges": 58,
+          "triple_tests": 297,
+          "witness": [
+            [
+              0,
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 32,
+          "full_nodes": 129,
+          "pair": 48,
+          "pair_nodes": 84,
+          "shifts": [
+            1,
+            0,
+            1,
+            1,
+            0
+          ],
+          "triple_edges": 93,
+          "triple_tests": 424,
+          "witness": [
+            [
+              0,
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 32,
+          "full_nodes": 171,
+          "pair": 64,
+          "pair_nodes": 48,
+          "shifts": [
+            1,
+            0,
+            1,
+            1,
+            1
+          ],
+          "triple_edges": 93,
+          "triple_tests": 419,
+          "witness": [
+            [
+              0,
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 32,
+          "full_nodes": 108,
+          "pair": 32,
+          "pair_nodes": 122,
+          "shifts": [
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "triple_edges": 94,
+          "triple_tests": 346,
+          "witness": [
+            [
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 32,
+          "full_nodes": 122,
+          "pair": 48,
+          "pair_nodes": 124,
+          "shifts": [
+            1,
+            1,
+            0,
+            0,
+            1
+          ],
+          "triple_edges": 92,
+          "triple_tests": 346,
+          "witness": [
+            [
+              0,
+              1,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 32,
+          "full_nodes": 134,
+          "pair": 48,
+          "pair_nodes": 69,
+          "shifts": [
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          "triple_edges": 107,
+          "triple_tests": 418,
+          "witness": [
+            [
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 32,
+          "full_nodes": 135,
+          "pair": 64,
+          "pair_nodes": 53,
+          "shifts": [
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          "triple_edges": 105,
+          "triple_tests": 414,
+          "witness": [
+            [
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 32,
+          "full_nodes": 171,
+          "pair": 48,
+          "pair_nodes": 102,
+          "shifts": [
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "triple_edges": 153,
+          "triple_tests": 508,
+          "witness": [
+            [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 32,
+          "full_nodes": 170,
+          "pair": 64,
+          "pair_nodes": 76,
+          "shifts": [
+            1,
+            1,
+            1,
+            0,
+            1
+          ],
+          "triple_edges": 151,
+          "triple_tests": 508,
+          "witness": [
+            [
+              0,
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              0,
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 32,
+          "full_nodes": 271,
+          "pair": 64,
+          "pair_nodes": 60,
+          "shifts": [
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "triple_edges": 197,
+          "triple_tests": 680,
+          "witness": [
+            [
+              0,
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 32,
+          "full_nodes": 262,
+          "pair": 80,
+          "pair_nodes": 37,
+          "shifts": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "triple_edges": 195,
+          "triple_tests": 680,
+          "witness": [
+            [
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "d": 6,
+      "max_full": 64,
+      "max_pair": 240,
+      "schedules": [
+        {
+          "full": 64,
+          "full_nodes": 1217,
+          "pair": 64,
+          "pair_nodes": 1279,
+          "shifts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "triple_edges": 475,
+          "triple_tests": 2678,
+          "witness": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 64,
+          "full_nodes": 1070,
+          "pair": 64,
+          "pair_nodes": 964,
+          "shifts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "triple_edges": 456,
+          "triple_tests": 2659,
+          "witness": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 64,
+          "full_nodes": 1319,
+          "pair": 64,
+          "pair_nodes": 1279,
+          "shifts": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "triple_edges": 548,
+          "triple_tests": 3135,
+          "witness": [
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 64,
+          "full_nodes": 1424,
+          "pair": 96,
+          "pair_nodes": 758,
+          "shifts": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "triple_edges": 537,
+          "triple_tests": 3090,
+          "witness": [
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 64,
+          "full_nodes": 1232,
+          "pair": 64,
+          "pair_nodes": 1335,
+          "shifts": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "triple_edges": 580,
+          "triple_tests": 3247,
+          "witness": [
+            [
+              0,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 64,
+          "full_nodes": 1418,
+          "pair": 96,
+          "pair_nodes": 649,
+          "shifts": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "triple_edges": 571,
+          "triple_tests": 3228,
+          "witness": [
+            [
+              0,
+              0,
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 64,
+          "full_nodes": 2575,
+          "pair": 96,
+          "pair_nodes": 1162,
+          "shifts": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "triple_edges": 759,
+          "triple_tests": 3983,
+          "witness": [
+            [
+              0,
+              0,
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 64,
+          "full_nodes": 2536,
+          "pair": 128,
+          "pair_nodes": 641,
+          "shifts": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "triple_edges": 754,
+          "triple_tests": 3942,
+          "witness": [
+            [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              1,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 64,
+          "full_nodes": 759,
+          "pair": 64,
+          "pair_nodes": 835,
+          "shifts": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "triple_edges": 665,
+          "triple_tests": 3436,
+          "witness": [
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 64,
+          "full_nodes": 903,
+          "pair": 96,
+          "pair_nodes": 1273,
+          "shifts": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "triple_edges": 645,
+          "triple_tests": 3423,
+          "witness": [
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 64,
+          "full_nodes": 1141,
+          "pair": 96,
+          "pair_nodes": 830,
+          "shifts": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "triple_edges": 749,
+          "triple_tests": 3904,
+          "witness": [
+            [
+              0,
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 64,
+          "full_nodes": 1093,
+          "pair": 128,
+          "pair_nodes": 634,
+          "shifts": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "triple_edges": 737,
+          "triple_tests": 3867,
+          "witness": [
+            [
+              0,
+              0,
+              1,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              1,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 64,
+          "full_nodes": 837,
+          "pair": 96,
+          "pair_nodes": 353,
+          "shifts": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "triple_edges": 919,
+          "triple_tests": 4400,
+          "witness": [
+            [
+              0,
+              0,
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 64,
+          "full_nodes": 1130,
+          "pair": 128,
+          "pair_nodes": 534,
+          "shifts": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          "triple_edges": 900,
+          "triple_tests": 4388,
+          "witness": [
+            [
+              0,
+              0,
+              1,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              0,
+              0,
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 64,
+          "full_nodes": 2745,
+          "pair": 128,
+          "pair_nodes": 529,
+          "shifts": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            0
+          ],
+          "triple_edges": 1152,
+          "triple_tests": 5371,
+          "witness": [
+            [
+              0,
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 64,
+          "full_nodes": 2540,
+          "pair": 176,
+          "pair_nodes": 218,
+          "shifts": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "triple_edges": 1141,
+          "triple_tests": 5345,
+          "witness": [
+            [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              1,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 64,
+          "full_nodes": 788,
+          "pair": 64,
+          "pair_nodes": 1224,
+          "shifts": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "triple_edges": 919,
+          "triple_tests": 3815,
+          "witness": [
+            [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 64,
+          "full_nodes": 906,
+          "pair": 96,
+          "pair_nodes": 1395,
+          "shifts": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "triple_edges": 895,
+          "triple_tests": 3807,
+          "witness": [
+            [
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 64,
+          "full_nodes": 1284,
+          "pair": 96,
+          "pair_nodes": 2124,
+          "shifts": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          "triple_edges": 990,
+          "triple_tests": 4326,
+          "witness": [
+            [
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 64,
+          "full_nodes": 1292,
+          "pair": 128,
+          "pair_nodes": 535,
+          "shifts": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          "triple_edges": 970,
+          "triple_tests": 4301,
+          "witness": [
+            [
+              0,
+              1,
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              0,
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              1,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 64,
+          "full_nodes": 938,
+          "pair": 96,
+          "pair_nodes": 474,
+          "shifts": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "triple_edges": 1011,
+          "triple_tests": 4362,
+          "witness": [
+            [
+              0,
+              1,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 64,
+          "full_nodes": 1124,
+          "pair": 128,
+          "pair_nodes": 888,
+          "shifts": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "triple_edges": 997,
+          "triple_tests": 4354,
+          "witness": [
+            [
+              0,
+              1,
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              1,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 64,
+          "full_nodes": 2405,
+          "pair": 128,
+          "pair_nodes": 515,
+          "shifts": [
+            0,
+            1,
+            0,
+            1,
+            1,
+            0
+          ],
+          "triple_edges": 1168,
+          "triple_tests": 5184,
+          "witness": [
+            [
+              0,
+              0,
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 64,
+          "full_nodes": 2476,
+          "pair": 176,
+          "pair_nodes": 235,
+          "shifts": [
+            0,
+            1,
+            0,
+            1,
+            1,
+            1
+          ],
+          "triple_edges": 1152,
+          "triple_tests": 5164,
+          "witness": [
+            [
+              0,
+              1,
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 64,
+          "full_nodes": 1355,
+          "pair": 96,
+          "pair_nodes": 850,
+          "shifts": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "triple_edges": 1403,
+          "triple_tests": 5201,
+          "witness": [
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 64,
+          "full_nodes": 1575,
+          "pair": 128,
+          "pair_nodes": 2246,
+          "shifts": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            1
+          ],
+          "triple_edges": 1375,
+          "triple_tests": 5201,
+          "witness": [
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 64,
+          "full_nodes": 1753,
+          "pair": 128,
+          "pair_nodes": 651,
+          "shifts": [
+            0,
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          "triple_edges": 1465,
+          "triple_tests": 5726,
+          "witness": [
+            [
+              0,
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 64,
+          "full_nodes": 2001,
+          "pair": 160,
+          "pair_nodes": 792,
+          "shifts": [
+            0,
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          "triple_edges": 1435,
+          "triple_tests": 5713,
+          "witness": [
+            [
+              0,
+              1,
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              0,
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              1,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 64,
+          "full_nodes": 2232,
+          "pair": 128,
+          "pair_nodes": 548,
+          "shifts": [
+            0,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "triple_edges": 1731,
+          "triple_tests": 6520,
+          "witness": [
+            [
+              0,
+              0,
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 64,
+          "full_nodes": 2283,
+          "pair": 160,
+          "pair_nodes": 417,
+          "shifts": [
+            0,
+            1,
+            1,
+            1,
+            0,
+            1
+          ],
+          "triple_edges": 1703,
+          "triple_tests": 6520,
+          "witness": [
+            [
+              0,
+              0,
+              1,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              0,
+              0,
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 64,
+          "full_nodes": 5001,
+          "pair": 160,
+          "pair_nodes": 1006,
+          "shifts": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "triple_edges": 1948,
+          "triple_tests": 7702,
+          "witness": [
+            [
+              0,
+              0,
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 64,
+          "full_nodes": 4869,
+          "pair": 240,
+          "pair_nodes": 437,
+          "shifts": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "triple_edges": 1918,
+          "triple_tests": 7702,
+          "witness": [
+            [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              1,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 64,
+          "full_nodes": 1217,
+          "pair": 64,
+          "pair_nodes": 1279,
+          "shifts": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "triple_edges": 475,
+          "triple_tests": 2678,
+          "witness": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 64,
+          "full_nodes": 1070,
+          "pair": 64,
+          "pair_nodes": 964,
+          "shifts": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "triple_edges": 456,
+          "triple_tests": 2659,
+          "witness": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 64,
+          "full_nodes": 1319,
+          "pair": 64,
+          "pair_nodes": 1279,
+          "shifts": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "triple_edges": 548,
+          "triple_tests": 3135,
+          "witness": [
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 64,
+          "full_nodes": 1424,
+          "pair": 96,
+          "pair_nodes": 758,
+          "shifts": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "triple_edges": 537,
+          "triple_tests": 3090,
+          "witness": [
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 64,
+          "full_nodes": 1232,
+          "pair": 64,
+          "pair_nodes": 1335,
+          "shifts": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "triple_edges": 580,
+          "triple_tests": 3247,
+          "witness": [
+            [
+              0,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 64,
+          "full_nodes": 1418,
+          "pair": 96,
+          "pair_nodes": 649,
+          "shifts": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "triple_edges": 571,
+          "triple_tests": 3228,
+          "witness": [
+            [
+              0,
+              0,
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 64,
+          "full_nodes": 2575,
+          "pair": 96,
+          "pair_nodes": 1162,
+          "shifts": [
+            1,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "triple_edges": 759,
+          "triple_tests": 3983,
+          "witness": [
+            [
+              0,
+              0,
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 64,
+          "full_nodes": 2536,
+          "pair": 128,
+          "pair_nodes": 641,
+          "shifts": [
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "triple_edges": 754,
+          "triple_tests": 3942,
+          "witness": [
+            [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              1,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 64,
+          "full_nodes": 759,
+          "pair": 64,
+          "pair_nodes": 835,
+          "shifts": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "triple_edges": 665,
+          "triple_tests": 3436,
+          "witness": [
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 64,
+          "full_nodes": 903,
+          "pair": 96,
+          "pair_nodes": 1273,
+          "shifts": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "triple_edges": 645,
+          "triple_tests": 3423,
+          "witness": [
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 64,
+          "full_nodes": 1141,
+          "pair": 96,
+          "pair_nodes": 830,
+          "shifts": [
+            1,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "triple_edges": 749,
+          "triple_tests": 3904,
+          "witness": [
+            [
+              0,
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 64,
+          "full_nodes": 1093,
+          "pair": 128,
+          "pair_nodes": 634,
+          "shifts": [
+            1,
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "triple_edges": 737,
+          "triple_tests": 3867,
+          "witness": [
+            [
+              0,
+              0,
+              1,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              1,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 64,
+          "full_nodes": 837,
+          "pair": 96,
+          "pair_nodes": 353,
+          "shifts": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "triple_edges": 919,
+          "triple_tests": 4400,
+          "witness": [
+            [
+              0,
+              0,
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 64,
+          "full_nodes": 1130,
+          "pair": 128,
+          "pair_nodes": 534,
+          "shifts": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          "triple_edges": 900,
+          "triple_tests": 4388,
+          "witness": [
+            [
+              0,
+              0,
+              1,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              0,
+              0,
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 64,
+          "full_nodes": 2745,
+          "pair": 128,
+          "pair_nodes": 529,
+          "shifts": [
+            1,
+            0,
+            1,
+            1,
+            1,
+            0
+          ],
+          "triple_edges": 1152,
+          "triple_tests": 5371,
+          "witness": [
+            [
+              0,
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 64,
+          "full_nodes": 2540,
+          "pair": 176,
+          "pair_nodes": 218,
+          "shifts": [
+            1,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "triple_edges": 1141,
+          "triple_tests": 5345,
+          "witness": [
+            [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              1,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 64,
+          "full_nodes": 788,
+          "pair": 64,
+          "pair_nodes": 1224,
+          "shifts": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "triple_edges": 919,
+          "triple_tests": 3815,
+          "witness": [
+            [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 64,
+          "full_nodes": 906,
+          "pair": 96,
+          "pair_nodes": 1395,
+          "shifts": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "triple_edges": 895,
+          "triple_tests": 3807,
+          "witness": [
+            [
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 64,
+          "full_nodes": 1284,
+          "pair": 96,
+          "pair_nodes": 2124,
+          "shifts": [
+            1,
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          "triple_edges": 990,
+          "triple_tests": 4326,
+          "witness": [
+            [
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 64,
+          "full_nodes": 1292,
+          "pair": 128,
+          "pair_nodes": 535,
+          "shifts": [
+            1,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          "triple_edges": 970,
+          "triple_tests": 4301,
+          "witness": [
+            [
+              0,
+              1,
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              0,
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              1,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 64,
+          "full_nodes": 938,
+          "pair": 96,
+          "pair_nodes": 474,
+          "shifts": [
+            1,
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "triple_edges": 1011,
+          "triple_tests": 4362,
+          "witness": [
+            [
+              0,
+              1,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 64,
+          "full_nodes": 1124,
+          "pair": 128,
+          "pair_nodes": 888,
+          "shifts": [
+            1,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "triple_edges": 997,
+          "triple_tests": 4354,
+          "witness": [
+            [
+              0,
+              1,
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              1,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 64,
+          "full_nodes": 2405,
+          "pair": 128,
+          "pair_nodes": 515,
+          "shifts": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            0
+          ],
+          "triple_edges": 1168,
+          "triple_tests": 5184,
+          "witness": [
+            [
+              0,
+              0,
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 64,
+          "full_nodes": 2476,
+          "pair": 176,
+          "pair_nodes": 235,
+          "shifts": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            1
+          ],
+          "triple_edges": 1152,
+          "triple_tests": 5164,
+          "witness": [
+            [
+              0,
+              1,
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 64,
+          "full_nodes": 1355,
+          "pair": 96,
+          "pair_nodes": 850,
+          "shifts": [
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "triple_edges": 1403,
+          "triple_tests": 5201,
+          "witness": [
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 64,
+          "full_nodes": 1575,
+          "pair": 128,
+          "pair_nodes": 2246,
+          "shifts": [
+            1,
+            1,
+            1,
+            0,
+            0,
+            1
+          ],
+          "triple_edges": 1375,
+          "triple_tests": 5201,
+          "witness": [
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 64,
+          "full_nodes": 1753,
+          "pair": 128,
+          "pair_nodes": 651,
+          "shifts": [
+            1,
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          "triple_edges": 1465,
+          "triple_tests": 5726,
+          "witness": [
+            [
+              0,
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 64,
+          "full_nodes": 2001,
+          "pair": 160,
+          "pair_nodes": 792,
+          "shifts": [
+            1,
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          "triple_edges": 1435,
+          "triple_tests": 5713,
+          "witness": [
+            [
+              0,
+              1,
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              0,
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              1,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 64,
+          "full_nodes": 2232,
+          "pair": 128,
+          "pair_nodes": 548,
+          "shifts": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "triple_edges": 1731,
+          "triple_tests": 6520,
+          "witness": [
+            [
+              0,
+              0,
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 64,
+          "full_nodes": 2283,
+          "pair": 160,
+          "pair_nodes": 417,
+          "shifts": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            1
+          ],
+          "triple_edges": 1703,
+          "triple_tests": 6520,
+          "witness": [
+            [
+              0,
+              0,
+              1,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              0,
+              0,
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 64,
+          "full_nodes": 5001,
+          "pair": 160,
+          "pair_nodes": 1006,
+          "shifts": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "triple_edges": 1948,
+          "triple_tests": 7702,
+          "witness": [
+            [
+              0,
+              0,
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "full": 64,
+          "full_nodes": 4869,
+          "pair": 240,
+          "pair_nodes": 437,
+          "shifts": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "triple_edges": 1918,
+          "triple_tests": 7702,
+          "witness": [
+            [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              1,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "scope": "exact enumerations all S/E schedules d<=6; no claim larger d or arbitrary terminals beyond pair/triple mask model",
+  "search_nodes": 176546,
+  "skew_checks": 256,
+  "trip_tests": 304510
+}

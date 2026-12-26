@@ -1,0 +1,75 @@
+{
+  "cylinder_controls": 651,
+  "head_lifts": 23555,
+  "joint_projection_counterexamples": [
+    {
+      "blocked_ordered_negative_triples": 3,
+      "histories": [
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "shifts": [
+        "0",
+        "1/6",
+        "1/6",
+        "1/6"
+      ]
+    },
+    {
+      "blocked_ordered_negative_triples": 5,
+      "histories": [
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "shifts": [
+        "1/6",
+        "0",
+        "1/6",
+        "1/6"
+      ]
+    }
+  ],
+  "mixed_cap_slice": 1881,
+  "mixed_pair_slice": 474,
+  "nonstationary_no_exception_paths": 818,
+  "ordinary_fraction_sufficient": ">=3/20",
+  "pair_classification_controls": 8100,
+  "pair_paths": 3831,
+  "primary_manifest": "2eb838f7d89e6d08655a23abb5bbe3cfd2ba000c24fc119da5f560736550c2d0",
+  "refined_mixed_cap": "179/250",
+  "refined_small_fraction_sufficient": "<=2/25",
+  "scope": "analytic all-path pair coding and mixed slicing; finite exact controls, no Lean",
+  "small_fraction_sufficient": "<=1/16"
+}

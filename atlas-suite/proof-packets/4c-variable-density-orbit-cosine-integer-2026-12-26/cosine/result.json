@@ -1,0 +1,71 @@
+{
+  "cases": [
+    {
+      "B": 8,
+      "N": 512,
+      "delta": "1/8",
+      "digit_count": 8,
+      "n": 3,
+      "occupied_bins": 6,
+      "witness": [
+        220,
+        292
+      ]
+    },
+    {
+      "B": 12,
+      "N": 1728,
+      "delta": "1/12",
+      "digit_count": 64,
+      "n": 3,
+      "occupied_bins": 40,
+      "witness": [
+        629,
+        1099
+      ]
+    },
+    {
+      "B": 16,
+      "N": 4096,
+      "delta": "1/16",
+      "digit_count": 216,
+      "n": 3,
+      "occupied_bins": 124,
+      "witness": [
+        1416,
+        1960,
+        2136,
+        2680
+      ]
+    },
+    {
+      "B": 24,
+      "N": 13824,
+      "delta": "1/24",
+      "digit_count": 1000,
+      "n": 3,
+      "occupied_bins": 543,
+      "witness": [
+        4403,
+        4856,
+        8968,
+        9421
+      ]
+    },
+    {
+      "B": 12,
+      "N": 20736,
+      "delta": "1/12",
+      "digit_count": 256,
+      "n": 4,
+      "occupied_bins": 154,
+      "witness": [
+        7854,
+        9450,
+        11286,
+        12882
+      ]
+    }
+  ],
+  "distinct_cos_enclosures": 1806
+}

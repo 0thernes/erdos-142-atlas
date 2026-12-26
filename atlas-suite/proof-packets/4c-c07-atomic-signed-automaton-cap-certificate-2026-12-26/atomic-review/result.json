@@ -1,0 +1,14 @@
+{
+  "primary": "77c656b49d66a023072de3c4bf2b61e6295bd60e8421574a8f8a144fc8dba5c9",
+  "members": 91,
+  "receipt_triples": 21,
+  "axiom_free": 38,
+  "standard_axiom_reports": 16,
+  "prior_binding_members": 168,
+  "raw_W": 89617,
+  "slopes": 15977,
+  "clipped_cells": 2717,
+  "bernstein_coeffs": 10868,
+  "actual_atomic_signed_unconditional": true,
+  "fresh_lean": false
+}

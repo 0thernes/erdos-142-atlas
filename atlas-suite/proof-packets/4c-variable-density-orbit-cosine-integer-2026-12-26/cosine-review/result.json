@@ -1,0 +1,14 @@
+{
+  "cases": 5,
+  "distinct_cos_enclosures": 1806,
+  "independent_midpoint_step_tests": 61568,
+  "members": 5,
+  "primary_manifest": "0e15ef467d0e1d79d368b01e9775ed58dfa54fbae5da9b8ebf62e70198da91f0",
+  "witness_sizes": [
+    2,
+    2,
+    4,
+    4,
+    4
+  ]
+}

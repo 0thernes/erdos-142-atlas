@@ -1,0 +1,7 @@
+# 4c variable-density boundary complexity, torsion orbit obstruction, periodic cosine transfer
+
+- Variable-density finite inequality under uniformly integrable normalized signed defect and bounded L1 potential, with density nu not bounded away from zero. Uniform L∞ or fixed Lp bounds and Behrend-order density for h=1/N imply representation as union of R boxes requires R ≥ N^(1−gamma/2−o(1)) under the stated signed-defect and regularity conditions. No global obstruction.
+- Periodic torsion orbit exact telescoping: order q, common almost nonnegative scores with strict spike Delta > (q−1)epsilon force density ≤1−1/q. Equality failure counterexamples verify strictness; sharp at one torsion step. Robust approximate torsion estimate; order-3 cap excludes sub2 only under specified independent-mask quadratic-bin guarantee including that step, not arbitrary coupled/multiscale architecture.
+- Periodic cosine integer transfer: actual all-N proper 3AP-free construction, finite rational cosine enclosure and explicit witnesses, nonnegative all summands at every allowed step, at least one strict positive defect. Density alpha approaching 1/2 yields classical 2sqrt2 base-two coefficient in the limit, weaker than modern bounds, not a new record. Unlike annular escape, this covers every integer step.
+
+Independent mathematical reviews and finite exact replays supplied. Run python verify.py; no fresh Lean, no unrestricted h/r3/4c solution, no new numerical record or external acceptance.

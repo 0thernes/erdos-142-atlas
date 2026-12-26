@@ -1,0 +1,3 @@
+# Variable-density signed-defect boundary complexity
+
+Exact finite inequality c nu≤B C_d h^(2-gamma)/eps²+(2c+3M) omega_K(eps)+tail_g(M), no fixed positive lower bound on density. With uniform L∞ or Lp normalized defect, h=1/N and Behrend-order density, finite-perimeter union of R boxes requires R≥N^(1-gamma/2-o(1)). Scoped continuous sign+regularity architecture, not a global progression-free result or sufficient construction. 12432 exact translation controls,592 rational truncation controls,220 integer-power scaling checks, no float; general analytical proof no Lean. Reproduce py -3.12 verify.py, independent review completed.

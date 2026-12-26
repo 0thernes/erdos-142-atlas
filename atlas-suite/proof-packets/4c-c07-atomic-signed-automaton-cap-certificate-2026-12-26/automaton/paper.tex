@@ -1,0 +1,276 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,geometry}
+\geometry{margin=0.85in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Reachable carry-blocker constraints for sequential cap-set certificates}
+\author{Private mathematical audit}
+\date{26 December 2026}
+\begin{document}
+\begin{abstract}
+A finite deterministic binary history architecture admits a
+particularly useful ternary cap-set certificate if its local
+carry blockers satisfy a finite system of linear equations
+and disequations in high-code labels. We prove the certificate,
+including a positive-potential weighted-volume transfer, and
+give an explicit reachable maximal shifted-head tree for which
+the entire local certificate system is inconsistent. This
+falsifies the extension of the certificate, not the safety or
+asymptotic efficacy of that variable-shift architecture.
+\end{abstract}
+\maketitle
+
+\section{Deterministic histories and physical hypotheses}
+Consider a finite layered deterministic binary automaton of
+depth $d$, with initial state $s_0$. The state may be the
+entire preceding history. At row $i$ and state $s$, the two
+head branches $L,H$ have measurable supports and lengths
+$\ell_i(s,b)$ ($b=0,1$), and prescribed next states
+$T_i(s,b)$. All these depend on the history, not the
+continuous head representatives. A history $h$ can have
+an arbitrary measurable physical terminal region
+$E_h\subset\mathbb T$. Suppose that the physical volume is
+\[
+ V=\int_{\mathbb T}\sum_{h:t\in E_h}
+     \prod_{i=1}^d\ell_i(s_i(h),h_i)\,dt.
+\tag{1}
+\]
+This holds, for example, for the maximal binary affine
+circle-head construction of the companion paper, by
+independent coordinate transformations preserving Haar
+measure. We take (1) as an explicit hypothesis for
+other architectures. Haar measure is normalized to one.
+
+Assume the following physical routing property.
+For any three histories whose first differing row has
+one high bit, designate that history the physical midpoint
+and the others endpoints. Starting at this row, check
+their head relations in the prescribed order. A relation
+is either feasible or blocked. A first split must be
+feasible with a proper negative-first-carry AP; if not,
+it is itself a blocker. If no blocker is encountered,
+the head representatives lift to a proper prohibited
+physical AP for every common physical terminal point.
+In particular the three histories cannot all be active
+at a common $t$. Repeated endpoint histories are included;
+the physical head representatives can be distinct.
+
+This hypothesis follows for history-only affine circle
+maps with nonzero integer multipliers, independent head
+coordinates, and actual primitive-relations checked at
+each coordinate. Indeed if $U_j=M_jX_j+c_j$ and
+$(a_1,a_2,a_3)=(1,1,-2)$, choose $q>0$ so that
+$b_j=q a_j/M_j$ are primitive integers.
+A feasible transformed relation
+$\sum_j b_j(U_j-c_j)=0\pmod1$
+means its sum is some integer $m$. Choose integer
+$r_j$ with $\sum_j b_jr_j=-m$ by B\'ezout and take
+$X_j=(U_j-c_j+r_j)/M_j\pmod1$.
+The actual physical AP equation holds. The first split
+requires a separate proper negative-carry representative
+choice; subsequent coordinates lift independently
+because the transforms depend only on the chosen histories.
+No such independence is asserted for general continuous
+state updates.
+
+\section{Local ternary constraints}
+Assign a variable $c_i(s)\in\mathbb F_3$ to each reachable
+row-state. Encode a high branch by the singleton
+$\{c_i(s)\}$ and a low branch by its two-element complement.
+For three states $s_1,s_2,s_3$ and assigned branches, say
+the triple is code-excluded if no choice of three allowed
+codes has sum zero in $\mathbb F_3$.
+
+\begin{lemma}[Exact local classification]
+Write $c_j=c_i(s_j)$. With two or three low branches,
+code-exclusion is impossible. With exactly one low branch,
+code-exclusion holds exactly when $c_1+c_2+c_3=0$.
+With all high branches, it holds exactly when
+$c_1+c_2+c_3\ne0$.
+\end{lemma}
+\begin{proof}
+Any two two-element subsets of $\mathbb F_3$ have sumset
+all of $\mathbb F_3$: for each target the two sets after
+one reflection/translation must intersect. This gives the
+first statement even with a fixed third code.
+With exactly one low branch, the unique required low
+code is the negative sum of the other two; it is unavailable
+precisely if it equals that state's excluded high code.
+With all high there is just one triple of codes.
+\end{proof}
+
+The relevant blockers for a given row are only the
+\emph{first reachable blockers}: those ordered triples of
+prefix histories and current branch bits that extend a
+common-prefix first unique-high split and have no earlier
+physical blocker. Include infeasible first splits
+themselves. This restriction may be computed by a product
+of the actual history automata and the primitive relation
+state (or by the full finite prefix tree). No equation is
+required for unreachable triples. A quotient of prefix
+states is valid only if the actual feasibility and
+transforms used by the routing test remain sound on it.
+
+Form a system over $\mathbb F_3$ by imposing
+$c_1+c_2+c_3=0$ at every such two-high blocker and
+$c_1+c_2+c_3\ne0$ at every all-high blocker.
+If a first reachable blocker has at least two low bits,
+the stated full low-decoration method cannot code-exclude
+it. Repeated states contribute repeated coefficients.
+These conditions are necessary and sufficient for
+\emph{this local blocker-exclusion property}, not necessary
+conditions for AP-free constructions or even for more
+global cap encodings.
+
+\begin{theorem}[Automaton-to-cap certificate]
+Under the volume and physical routing hypotheses, suppose
+the reachable blocker system has a solution and no first
+reachable blocker has two or three low bits.
+For each active family at a common physical terminal
+point $t$, its sequential decorated set $D_t\subset
+\mathbb F_3^d$ is a cap set, and
+\[
+ |D_t|=\sum_{h:t\in E_h}2^{d-|h|}\le C_0^d,
+ \qquad C_0^3=117649/5625.
+\tag{2}
+\]
+Moreover suppose positive weights $W_i(s)$ and constants
+$\gamma_i>0$ satisfy
+\[
+ \ell_i(s,b)W_{i+1}(T_i(s,b))
+ \le\gamma_i 2^{1-b} W_i(s)
+ \qquad(b=0,1)
+\tag{3}
+\]
+on all reachable edges, and $W_{d+1}(s)\ge w_*>0$
+on all terminal states. Then
+\[
+ V\le \frac{W_1(s_0)}{w_*}\, C_0^d
+        \prod_{i=1}^d\gamma_i .
+\tag{4}
+\]
+In particular an asymptotic family with subexponential
+weight ratio and geometric-mean $\gamma$ has
+\[\limsup V^{1/d}\le C_0\limsup(\prod_i\gamma_i)^{1/d}.\]
+\end{theorem}
+\begin{proof}
+Decode each code word starting at $s_0$, interpreting
+equality with the current high singleton as high and
+updating the deterministic state. Thus histories have
+disjoint decorated words and the exact counts in (2).
+If three distinct ternary words sum to zero and all three
+histories agree, every coordinate uses at most two
+symbols, hence is monochromatic, a contradiction.
+Otherwise their first differing history row has a common
+preceding state and cannot have two highs (the two high
+codes coincide and the low differs). It has exactly one
+high, selecting the physical midpoint. If an actual
+first blocker occurs, its local constraints exclude a
+zero code sum there by the lemma; this includes the
+first-split case under the hypothesis. Therefore no
+blocker occurs, and the physical routing hypothesis at
+the common terminal point gives a prohibited proper AP.
+This proves the cap assertion including the possibility
+of repeated histories.
+The prefactor-free Ellenberg--Gijswijt bound (2) follows
+by the monomial generating function at $s=3/5$ and
+Cartesian powers, exactly as in the companion
+parity-decoration proof.
+
+Iterating (3) along a history telescopes:
+$\prod_i\ell_i\le2^{d-|h|}(W_1(s_0)/w_*)\prod_i\gamma_i$.
+Substitute into (1), then apply (2) pointwise and integrate.
+The asymptotic statement follows on taking $d$-th roots.
+\end{proof}
+
+The equations can be row-reduced exactly. After restricting
+to their homogeneous solution space, a disequation with
+identically zero linear functional immediately disproves
+feasibility. More generally the union of the
+disequation-kernel hyperplanes must not cover that solution
+space; this is a finite exact criterion, not guaranteed
+by individually nonzero functionals. This is one efficient
+place to seek structural counterexamples before depth
+optimization.
+
+\section{Actual reachable inconsistent variable-shift tree}
+Retain maximal contiguous head lengths $1/2,1/4$ and
+affine maps identity or $1/2-2X$, but allow the shift to
+depend on the preceding history state. At primitive
+norm three the three positive coefficients are all one
+(up to global sign), and target is $1/2$ modulo one.
+Writing $a,b,c$ for the shifts of the three states, the
+two-high Minkowski interval is $(a+b+c+1,a+b+c+2)$.
+It misses the target iff $a+b+c=1/2$ since
+$0\le a+b+c\le3/4$ and the interval is open.
+The all-high interval is
+$(a+b+c+3/2,a+b+c+9/4)$, missing the target iff
+$a+b+c\le1/4$.
+
+Take five initial rows with common regular shift $1/4$.
+Use four endpoint prefixes
+\[
+ 01000,00100,00010,00001
+\]
+and four midpoint prefixes
+\[
+ 11000,10100,10010,10001.
+\]
+At row six assign the prefixes in each list shifts
+$0,1/12,1/6,1/4$ respectively. Other prefixes may have
+arbitrary allowed maximal shifts; they are not needed.
+Every ordered pair of endpoint prefixes (including a
+repeat) and midpoint prefix first diverges with
+one high at row one, where a negative split is feasible.
+The first five regular rows have no physical blocker.
+All endpoint preceding high counts at row six equal one,
+and the midpoint preceding high count equals two, exactly
+the norm-three target state.
+Thus every blocker in the argument below is a first
+reachable physical blocker of this particular finite
+prefix-sensitive tree.
+
+Set $f_j$ and $g_j$ to be the high codes at these endpoint
+and midpoint prefixes respectively, $j=0,1,2,3$.
+For every $i+j+k=6$ the two-high terminal head pattern
+is physically blocked, so the local certificate requires
+$f_i+f_j+g_k=0$. In particular
+\begin{align*}
+ f_1+f_2+g_3&=f_0+f_3+g_3=0,\\
+ 2f_2+g_2&=f_1+f_3+g_2=0,\\
+ 2f_3+g_0&=0 .
+\end{align*}
+The first two pairs give
+$f_1-f_0=f_3-f_2=f_2-f_1$, hence $f_3=f_0$
+in characteristic three. The last gives $g_0=f_3$.
+But the all-high row-six pattern at shifts
+$(0,0,0)$ is likewise blocked, requiring
+$2f_0+g_0\ne0$. Contradiction.
+This is an explicit finite inconsistency among
+individually reachable local constraints, even when
+every prefix has its own high-code variable. It is not
+merely a failure of a count-parity quotient.
+
+The result identifies prefix-dependent maximal shifts as
+a real escape from the \emph{universal local certificate}
+on these hypotheses. It does not prove the existence of
+an active terminal family with a larger weighted rate:
+an actually selected set of histories may avoid the
+inconsistent constraints, and further geometric or
+global coding obstructions may apply.
+Noncontiguous heads, multiple affine maps, or continuous
+head-dependent terminal choices likewise require fresh
+routing and volume tests. A blocker with at least two low
+branches already defeats this local two-symbol method.
+For more than two branches, a ternary partition has at
+most three nonempty code classes and the first-divergence
+orientation must be reproved; the present theorem does
+not assert that extension.
+
+\begin{thebibliography}{1}
+\bibitem{EG} J. S. Ellenberg and D. Gijswijt,
+\emph{On large subsets of $\mathbb F_q^n$ with no three-term
+arithmetic progression}, Annals of Mathematics 185 (2017),
+339--343. DOI: 10.4007/annals.2017.185.1.8
+\end{thebibliography}
+\end{document}

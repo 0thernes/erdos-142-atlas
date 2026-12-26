@@ -1,0 +1,8 @@
+{
+  "exact_receipt_sets": 7,
+  "fresh": false,
+  "members": 30,
+  "primary": "658002a12ac2249e6bcc89631c495a9f509d7fc7190ddd533dfda597e642f696",
+  "scope": "local compilation of scoped statements only",
+  "standard_axiom_reports": 18
+}

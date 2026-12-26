@@ -1,0 +1,208 @@
+{
+  "Dot-C07-AutomatonCapCertificate-2026-12-26": {
+    "included": {
+      "automaton/README.md": {
+        "changes": [
+          "UTF-8 LF and terminal blank-line normalization if needed"
+        ],
+        "original_sha256": "ec8398521df778dbb9a55295038df4e07d1b0c6c0b4e0b2cdfb49eb92f2d77eb",
+        "sha256": "f8f157f15cdd5d7ee0b7695049a21c25a02ab4df734d43bab75410d6502c3a68"
+      },
+      "automaton/paper.pdf": {
+        "changes": [],
+        "original_sha256": "ae71b3ce81d75e38aa34f56d6ae4498cc00cd77c89075b3b62bc9636b3b26a59",
+        "sha256": "ae71b3ce81d75e38aa34f56d6ae4498cc00cd77c89075b3b62bc9636b3b26a59"
+      },
+      "automaton/paper.tex": {
+        "changes": [
+          "UTF-8 LF and terminal blank-line normalization if needed"
+        ],
+        "original_sha256": "1d86aebe24a120131411108d8ce43ffb4295d3d5c1bcc7535bd656fc555954a4",
+        "sha256": "8b6c2da0aacb7a8636cd10f5e6550633838af82846094ff97fa1c2311b9b4385"
+      },
+      "automaton/result.json": {
+        "changes": [
+          "UTF-8 LF and terminal blank-line normalization if needed"
+        ],
+        "original_sha256": "91ae0ad1fed5ca05e564e62ca5ea30da31b78f45432eb748f6312f7f5ace6e70",
+        "sha256": "5e3f078552a19eafb258942717a4799b95ad3903cea7316d944bcd8778d142d9"
+      },
+      "automaton/verify.py": {
+        "changes": [
+          "remove private source path check; original predecessor verified separately; portable arithmetic only",
+          "UTF-8 LF and terminal blank-line normalization if needed"
+        ],
+        "original_sha256": "e20ed35ec8959d7ff3e8f8be38588a7de03c6100f81a9f8861ce469f8fb8487d",
+        "sha256": "e4692ebdebdb1c607aa7e673024347895558095fcb7457089c66d475fe4f1ef1"
+      }
+    },
+    "manifest_sha256": "970668f57843271e9a674e4661a9d48049c131de75524c9d1043eee70334ffee",
+    "original_members": {
+      "README.md": "ec8398521df778dbb9a55295038df4e07d1b0c6c0b4e0b2cdfb49eb92f2d77eb",
+      "paper.pdf": "ae71b3ce81d75e38aa34f56d6ae4498cc00cd77c89075b3b62bc9636b3b26a59",
+      "paper.tex": "1d86aebe24a120131411108d8ce43ffb4295d3d5c1bcc7535bd656fc555954a4",
+      "pdf-check.log": "9b49adffbbd3895bae4d8b2a8aac8561645c526fb99d31a90d481c0466c0573a",
+      "replay.log": "94f34b70173eee4b84fb7a860105d933a98c653c6c17533ce2f30bdeb441d817",
+      "result.json": "91ae0ad1fed5ca05e564e62ca5ea30da31b78f45432eb748f6312f7f5ace6e70",
+      "tex-build.log": "759237326fa6c41a7f52777b87eeff83cc8102e87d7599a8e1d6fe785bc4a84a",
+      "verify.py": "e20ed35ec8959d7ff3e8f8be38588a7de03c6100f81a9f8861ce469f8fb8487d"
+    }
+  },
+  "Dot-C07-AutomatonCapCertificate-IndependentReview-2026-12-26": {
+    "included": {
+      "automaton-review/README.md": {
+        "changes": [],
+        "original_sha256": "e4bdd62e2a2729966b53b97dba7d3d609222278eb2c550cc8746589a391fb4cd",
+        "sha256": "e4bdd62e2a2729966b53b97dba7d3d609222278eb2c550cc8746589a391fb4cd"
+      },
+      "automaton-review/result.json": {
+        "changes": [],
+        "original_sha256": "a1f37b8e1349a77e6dc23c2841c9ad50e64175679a87ac81dc5467e1e137505b",
+        "sha256": "a1f37b8e1349a77e6dc23c2841c9ad50e64175679a87ac81dc5467e1e137505b"
+      }
+    },
+    "manifest_sha256": "15e0c589f8d87e12a82e05a7e3ee50641065dd00f29d69baa987195482110b00",
+    "original_members": {
+      "README.md": "e4bdd62e2a2729966b53b97dba7d3d609222278eb2c550cc8746589a391fb4cd",
+      "result.json": "a1f37b8e1349a77e6dc23c2841c9ad50e64175679a87ac81dc5467e1e137505b"
+    }
+  },
+  "Dot-C07-LiteralSignedSlopeProxy-IndependentReview-2026-12-26": {
+    "included": {
+      "atomic-review/README.md": {
+        "changes": [],
+        "original_sha256": "a2d65341b8e0fce7383aebb36f3409bd24bc6b7d3098c9b69152a6aa2f9bb8c7",
+        "sha256": "a2d65341b8e0fce7383aebb36f3409bd24bc6b7d3098c9b69152a6aa2f9bb8c7"
+      },
+      "atomic-review/result.json": {
+        "changes": [],
+        "original_sha256": "99cf2e11070c046860275b1ba7f70d1f20852aad363496f3c876f2b20fb4c388",
+        "sha256": "99cf2e11070c046860275b1ba7f70d1f20852aad363496f3c876f2b20fb4c388"
+      }
+    },
+    "manifest_sha256": "f813d610590074fdbea29bcb4570da117ad8e5a0a5923106ce3b6b0dd36fc51d",
+    "original_members": {
+      "README.md": "a2d65341b8e0fce7383aebb36f3409bd24bc6b7d3098c9b69152a6aa2f9bb8c7",
+      "result.json": "99cf2e11070c046860275b1ba7f70d1f20852aad363496f3c876f2b20fb4c388"
+    }
+  },
+  "Dot-C07-LiteralSignedSlopeProxy-Sealed-2026-12-26": {
+    "included": {
+      "atomic/README.md": {
+        "changes": [
+          "UTF-8 LF and terminal blank-line normalization if needed"
+        ],
+        "original_sha256": "a6ab04bc9f41664345a55ce9a558973ed4f4ea1dbeab3a68cbf62f9eb83d05ea",
+        "sha256": "2c89eb03f2c76921c62e08c0f3bea10496c461145fa2b2c5fef7cf2f5e1cd9d4"
+      }
+    },
+    "manifest_sha256": "77c656b49d66a023072de3c4bf2b61e6295bd60e8421574a8f8a144fc8dba5c9",
+    "original_members": {
+      "C07LiteralSignedTightPoly-attempt-200731.log": "441744fa38d20a0196dbe97d60fc87a5da86b3e844796f11d8ae83a5d787ee03",
+      "C07LiteralSignedTightPoly-receipt.json": "f36db34498cd6782cb481a60ea87ece2371e3b3d55a3874b4471672f0a9df207",
+      "C07LiteralSignedTightPoly.lean": "51b6978f03e80457aac291f1e95c61802843939833a8d71c43d05854d12b4030",
+      "C07LiteralSignedTightPoly.olean": "f413ab783e3f42c89722630211fda155da7733f0295edb52589bab02fc25fa93",
+      "C07SignedSActual-attempt-201335.log": "70d30875476c5a7e8debaa7f3a28bb551efa7b6eb2a8237a092c75f592e9bd3c",
+      "C07SignedSActual-receipt.json": "cc5a85f413d51a5215bbb95faf130f76546579f01a88f76671a93aa061c6674b",
+      "C07SignedSActual.lean": "8f2d9d683cc65141cc0890448240332e7595800033b2d0b8f81fde49c8656fb1",
+      "C07SignedSActual.olean": "0124899d05972b3ec5a82316573c037db179e8e3f8249b62ea4f1b90fccd9be4",
+      "C07SignedSBound-attempt-201146.log": "fb52b3ef31c7e0f490139956b1bb8d8f73edbf889485465d1a664969a9113e59",
+      "C07SignedSBound-receipt.json": "51304a88564a31cdbabef89604741582512962babff3dc79c7d22e634d29a92e",
+      "C07SignedSBound.lean": "368922a92b9f8b98d89046e7cf69f860ad37d4603caff24725c85ab1073a8d46",
+      "C07SignedSBound.olean": "c491675f855eabced6e21662a161c3887f3ecca7b2ff044d09107e578cc80333",
+      "C07SignedSCheck0-attempt-201022.log": "219af2918b6921d9cdacc6a0f70a79c8b25973b814be893fdabd7cfedd46718b",
+      "C07SignedSCheck0-receipt.json": "d4ef6d60701d9b128773d5bfadf16bc89b8d4af1b316fe0005479d693793cce7",
+      "C07SignedSCheck0.lean": "c5cdb30f8239cd475eb9cc938461f0844eaf08590b195d1fe7e8c21c043f9573",
+      "C07SignedSCheck0.olean": "0c57ea5c865866183bd4c2a418e6e447dcd43969f56a1c3e6843799af933bc46",
+      "C07SignedSCheck1-attempt-201026.log": "528487f3994d751981d828e2a273e093a055f5618ff50399dad3c08f6e4e803e",
+      "C07SignedSCheck1-receipt.json": "ac7bbb3558df72f228402b36d213faa5b88fb5627aa197a53162deff089dd8c8",
+      "C07SignedSCheck1.lean": "a01077fa8df5f7a682ed10fc9bbd3c737e97c476fb5fb0ca4e0c7aad1c15132a",
+      "C07SignedSCheck1.olean": "599e1cca135b705bd840ee884fc89d702d27ddc17d47a1a4f10283ac76124e15",
+      "C07SignedSCheck2-attempt-201032.log": "4037ea629e5b37000e7eddb1e245c1cba9391d68064c52139efc51a8662724b1",
+      "C07SignedSCheck2-receipt.json": "d8b8a2e125a323e03884ab4c655169ceb03ac964ce8f77241a8950baff78b2b1",
+      "C07SignedSCheck2.lean": "f6ef13bfa153eee3e97024fc8065bd4933aa5058d510eeed5b2e0b5a0742101a",
+      "C07SignedSCheck2.olean": "e815495704f94da938351aaf3bd432eb5de2a10ace7836d082ad93d2da895be7",
+      "C07SignedSCheck3-attempt-201036.log": "d916a6d58e33cf61a9daf9390621522ca85f67bdb8771812de8b655b25e6c2bc",
+      "C07SignedSCheck3-receipt.json": "8840aab2d6e06f5036266355bcd0aebaf673cfef807a0b36b7c027125a756a03",
+      "C07SignedSCheck3.lean": "e3c73e07802f810992464787e891454875ea7e11c39ed07ec08d910b1f51d202",
+      "C07SignedSCheck3.olean": "1cc94badab5d12084a115697599603f1373a04e4deeea937841d1ea20ab38650",
+      "C07SignedSCheck4-attempt-201041.log": "7cbcf0a60d5060e6560d7572b771dfd2d53213d9962bb2c12e8f8ac3fae67acf",
+      "C07SignedSCheck4-receipt.json": "ae897cd876063f5fe23bcc9cc15e0daa26cf4e016080d4f46fbc1bb484fa4238",
+      "C07SignedSCheck4.lean": "7c37a97b4b2be2a461db67697450053ee580adc8816febb98f18d9843e09e888",
+      "C07SignedSCheck4.olean": "c6000ffdf040fc92b06b8ca5eb6a4af1f05cbfccb3f8a8ee287771c286656129",
+      "C07SignedSCheck5-attempt-201046.log": "9dfd2d01489db35a8e2a57780b5263a607a88cef49ff4299dfd2471d1bae8238",
+      "C07SignedSCheck5-receipt.json": "60d24c0d1804acc96e5e6350de66856ee88a5c323bc5ffbfd4cc9d78e22fb922",
+      "C07SignedSCheck5.lean": "61286eda5a76dad8657203254024ce2aa453e5af67e69153e66516c3696164eb",
+      "C07SignedSCheck5.olean": "e5c54b953642ee26234cff8ff220ab22435c0ea8eb572f5ad424cae9a22bcee8",
+      "C07SignedSData-attempt-201020.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "C07SignedSData-receipt.json": "8055e4d3781424d5bc8f5fbf651e6f8e08e4cf876c52e2e5a2515a4851ee4ada",
+      "C07SignedSData.lean": "66fdf2a3a0aea6a6400e2180a68c349c25daabd08d1bddcf3ae80bdc88a6782b",
+      "C07SignedSData.olean": "e0c23624b4ebe435f1cda9228d48d6a6d81feda12948af9d99199e537a3d493c",
+      "C07SignedSlopeBound-attempt-200948.log": "33528479028145404acf536139bcaf87e71328b67a9419e6c71af89dbc01b112",
+      "C07SignedSlopeBound-receipt.json": "647e19d181ebc67efb54f91fb690dd974ee8737f8f24bc19ef4dfd7858cd2885",
+      "C07SignedSlopeBound.lean": "3c447aba49247154b04d383079253855c7d70fd349adb0275877a74b9bf09908",
+      "C07SignedSlopeBound.olean": "41fb71b5dc878a2233dbecc5914da18234f3f4cfb9e9466167c364a873e65f2f",
+      "C07SignedSlopeCheck0-attempt-200820.log": "85405d4a40282cf83d54c3dd84ff9d023ef5d24a7eec1f92e18125286ce37dc8",
+      "C07SignedSlopeCheck0-receipt.json": "b3aea1e94cf241ad148dcc20580cb4ac347fcf18f91b527fd95b49049e12ee86",
+      "C07SignedSlopeCheck0.lean": "3d6c742c9d1a86918122712f04d0ece96cb7cc3fb2dff1d37c5403f15cc710d9",
+      "C07SignedSlopeCheck0.olean": "c68ed449112e2194442a138c2c82a225f44d756f5729078662b453f3e1850208",
+      "C07SignedSlopeCheck1-attempt-200833.log": "bbd839f4614a13b615a693af522bd2a48c457fa5e1d997e0abcb0b65ae89857c",
+      "C07SignedSlopeCheck1-receipt.json": "fd2d71cda64b0ad0733fa1beaae9f76fa277cbf09ff1bd4ca280271b621ab7d3",
+      "C07SignedSlopeCheck1.lean": "2a062ff5e0ea3afa704103053baa3f0f544d99cce298a1eb343cb69f17c3551a",
+      "C07SignedSlopeCheck1.olean": "af44ebee159f323ae2bd033977fda404787266bf053cd14022a98ce06885d373",
+      "C07SignedSlopeCheck2-attempt-200842.log": "6ac4273a66a7e090b224a17ba3135070ed7060ee57f8c7d835cdce4409ad3743",
+      "C07SignedSlopeCheck2-receipt.json": "0de0adce2ddbf03b9ef5fdb495e9491d4555614ce123733cebde71ce3e610e71",
+      "C07SignedSlopeCheck2.lean": "206001e6dc7b58321fed4a2487fd1e87ce768e7fbe443068e2a1b09e18d155a0",
+      "C07SignedSlopeCheck2.olean": "8707da6814fdd97386e9aec80f6430829b1d67517bb63bff4a2157e4d729a1df",
+      "C07SignedSlopeCheck3-attempt-200852.log": "4b1a60d21245e409c0e066631ea54618cf60698f195d63c3fe7647ab797c4535",
+      "C07SignedSlopeCheck3-receipt.json": "b99677d5407d1cebdaa43cd08de90a01ce6024cbf38a42c93f01a2d6ef3c15fd",
+      "C07SignedSlopeCheck3.lean": "96f4787f8b8258777accbb822c90d73b134b000792a40cf661a844df1414ee29",
+      "C07SignedSlopeCheck3.olean": "6e6530c48440088259707e1bde3c0d0cecab506db887e72caa517b838f7c1dfb",
+      "C07SignedSlopeCheck4-attempt-200902.log": "f7acb86de5bacbc06295a3f9af63e690da38324ba9e9567979f2ef53fa46575a",
+      "C07SignedSlopeCheck4-receipt.json": "bc277e774fb12ad689ffc66551761c12ea0701658a045ac40fd71aeb5e4dab85",
+      "C07SignedSlopeCheck4.lean": "9529eac740078f12259653a0c7b09f2013216fc6fc052d5f4e3dbfe3a07112ab",
+      "C07SignedSlopeCheck4.olean": "a786a206bb4b3b50d916e84b748a2f417443fdbd3eea24c2dc01cd14e31553f5",
+      "C07SignedSlopeCheck5-attempt-200913.log": "b921704111e0d06093d0fef2d081de940cfa76930407af57fd80d1c7f838afad",
+      "C07SignedSlopeCheck5-receipt.json": "60a68169ac63e20f85c3552b70aaec007d0dcf97d6f7077aed24d7845c44f21b",
+      "C07SignedSlopeCheck5.lean": "3d1527fcd13ce2fc4235652567a0cb229de3ded7e5b769000b36c710ddc1fb9b",
+      "C07SignedSlopeCheck5.olean": "1194cfeeccee90516acface61a547768eb40a0c1a041f7c6e24f5541625f3457",
+      "C07SignedSlopeCheck6-attempt-200923.log": "6f4e8a1f2a21bc2db71370048e6b2e558c5fc1ecb5ba4ec199acc85f47ef4af7",
+      "C07SignedSlopeCheck6-receipt.json": "78b7b736245ab3c01beb7d10cd334875f4b4d80e9b67a9468de6f12504e0ee0f",
+      "C07SignedSlopeCheck6.lean": "d26ef6ab5c5d49c24ee4f2d9759924a5e5501dac1aa79702d220765f4ddce0eb",
+      "C07SignedSlopeCheck6.olean": "76bdb93b28a966768016a89feab970f848d20060aaa96a510fd2b4d6749ab498",
+      "C07SignedSlopeCheck7-attempt-200934.log": "60fe4cea7252871c8a692921b19b9e4b9b33efa8f62ae0789856701396083c08",
+      "C07SignedSlopeCheck7-receipt.json": "fcb7d0edfe5659d443e029ac600ea72d41169d41dd75d933a38abb4f7f655c52",
+      "C07SignedSlopeCheck7.lean": "f3b14b684f1848eb556303bd3d2e916a8c6907a6b2bbf2b0ac6fb2c7da2e6785",
+      "C07SignedSlopeCheck7.olean": "3a2cc3524da955f6027e0aad3d63232a9994523a0416a40fb9706fd2ebf37820",
+      "C07SignedSlopeData-attempt-200810.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "C07SignedSlopeData-receipt.json": "bebe0c447face371e9fa35a2f32f3a4217f34fa22dbf64e67b62b542367e3728",
+      "C07SignedSlopeData.lean": "945387032cd6ab9d092ad210c0c6eda0c0e212e3903e5fa1604effab06b8bdf4",
+      "C07SignedSlopeData.olean": "542a94264da1903e1bf6303e8077e9a55b40021657b2d23cf59ca1451acc10f2",
+      "C07SignedWClosed-attempt-201127.log": "2c3f3880dd83a7894bc2ca717a8d7ce32d0b19e0de58276f4a4f04488d10b93f",
+      "C07SignedWClosed-receipt.json": "00c7197f521ee5face078e6e0e751aa97df7f09adeaa94bd991afe477fcc2aba",
+      "C07SignedWClosed.lean": "9ba182b2997407be11da9fa9c91f9cdd7a1aaf41f630a87d34b812fea72dd038",
+      "C07SignedWClosed.olean": "f1e9e8d3a99abcaa0b1080ce6df433dfad84d6ae00771fd12927a95295684477",
+      "README.md": "a6ab04bc9f41664345a55ce9a558973ed4f4ea1dbeab3a68cbf62f9eb83d05ea",
+      "make-s-bound.py": "5f826b0be6ab1db80aee866599bcc16200a282518f6f6f7f5702b0a0ef759a9e",
+      "make-s-data.py": "bfaa5795d701ac5b71e50f4e1306176a40dc1dc2bb055541e698aaf62a6537bd",
+      "make-slope-bound.py": "081e2770d18d26099e614e6224f8a2038ddb3af1ad4b5a25932c04dfdfffa32a",
+      "make-slope.py": "84cca2e7702f2c5ac35ca86ae4c9aa878372f192e283187c979050cce9df5542",
+      "receipt-index.json": "ae7359c378378bbbf4cfb17f3902a3e5454ca65fb6f58f684cfea4b7af4ab872",
+      "s-full.py": "17f096449896923f42c70a0d8cbbbc69a1ad2367fde9a4abd69121effa528054"
+    }
+  },
+  "Dot-C07-MixedParityDecoration-2026-12-26": {
+    "included": {},
+    "manifest_sha256": "c670471bd19182cb2213e29bb148e1032be27a0144df0a0a01613e9b848a9b02",
+    "original_members": {
+      "README.md": "d83406cbc02db23da92d04acefb42ae2f9613524b73f232ac72ce6caf8e40e57",
+      "paper.pdf": "3b76a5b04b2fce3b172760a6240fda6d20c25ea58d9319cd3b4f427009751aeb",
+      "paper.tex": "c9079bd625bc458ec4d0815b218396ae2e642b97b7c1118c8f7c9f28b8fc8a68",
+      "pdf-check.log": "fa44b3e3a53e42817725a2628a76214ef53dbebf123fdc1c204a48fd517d942d",
+      "replay.log": "0607b17d7b2489aad553af0d2a29f0d345d39b21890e85ebd05c7ac35a11c336",
+      "result.json": "05b0204d1e661034e7f35dfe5844902f7e3e694039d5aedd5a2b6ac4eb1c7cb3",
+      "tex-build.log": "a17442318d999797adfa9051819ff2e0931b448eee79cc191a1eb07cff0bbc7a",
+      "verify.py": "cbd4726b0634f1bac5679f368c8fcf606d8e6c8f59c0c875e2acdd3bdb2d3d8b"
+    }
+  }
+}

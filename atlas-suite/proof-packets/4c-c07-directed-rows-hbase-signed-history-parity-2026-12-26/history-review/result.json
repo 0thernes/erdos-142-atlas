@@ -1,0 +1,47 @@
+{
+  "independent_pair_interval_controls": 147066,
+  "maxima": [
+    [
+      1,
+      2,
+      2
+    ],
+    [
+      2,
+      4,
+      4
+    ],
+    [
+      3,
+      12,
+      8
+    ],
+    [
+      4,
+      32,
+      16
+    ],
+    [
+      5,
+      80,
+      32
+    ],
+    [
+      6,
+      240,
+      64
+    ]
+  ],
+  "members": 8,
+  "primary_manifest": "ffbd369988e0abd63518296cafef61f88b337ec40b82406fcbfd1fd730e5885e",
+  "replay": {
+    "full_local_controls": 5184,
+    "independent_dp_checks": 60,
+    "pair_controls": 147066,
+    "parent_manifest": "085e462e4e7c3b824a3e1ac0cb38ed6a45509454e1a5fd6586c0c27bd814691a",
+    "scope": "exact enumerations all S/E schedules d<=6; no claim larger d or arbitrary terminals beyond pair/triple mask model",
+    "search_nodes": 176546,
+    "skew_checks": 256,
+    "trip_tests": 304510
+  }
+}

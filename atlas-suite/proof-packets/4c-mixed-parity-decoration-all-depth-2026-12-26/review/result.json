@@ -1,0 +1,21 @@
+{
+  "primary": "c670471bd19182cb2213e29bb148e1032be27a0144df0a0a01613e9b848a9b02",
+  "manifest_members": 8,
+  "pinned_members": 24,
+  "fresh_python": true,
+  "independent_denominator60_checks": 93312,
+  "blocked": 72,
+  "blocker_codes": 96,
+  "finite_EG_raw": [
+    822,
+    2781,
+    9183,
+    15579,
+    52407,
+    173160,
+    300888
+  ],
+  "finite_EG_d9_sliced": 7398,
+  "all_depth_strict_sub2_excluded": true,
+  "scope": "maximal contiguous prescribed shifting history-only terminals excluding negative first carry; no global 4c lower bound"
+}

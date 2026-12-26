@@ -1,0 +1,120 @@
+{
+  "Dot-C07-HistoryPairCoding-2026-12-26": {
+    "included": {
+      "prior-pair/result.json": {
+        "changes": [
+          "UTF-8 LF and terminal blank-line normalization if needed"
+        ],
+        "original_sha256": "6fe91b4a6e532cb6a6c63fc5be0528f153b5575bd26241ded98a39ef0bcebfb2",
+        "sha256": "ecb09e1466230e6a9db371a1f76338faa4404db2d397edada94bdac94c0a253c"
+      }
+    },
+    "manifest_sha256": "ffbd369988e0abd63518296cafef61f88b337ec40b82406fcbfd1fd730e5885e",
+    "original_members": {
+      "README.md": "7e1c8dc2d5ac2deadf61ef188dfefa9a07dfc8c39652efea1eaf2fd7d8088e98",
+      "paper.pdf": "7e46dfe94277eb08a1bb56aa007e092ae2b345cfbfeb0fa68e39590b67c089a2",
+      "paper.tex": "786f699f623881156de7b13d6924e9d702f20140d515dccaf262d73e01f23e94",
+      "pdf-check.log": "713f4c71a838895f8fba144452271d7a3dffd4daeb229142939255d246fb1e49",
+      "replay.log": "4a06a5309acc9a724d760948b627b7a8b7a1267330752ca04117f368410f0c30",
+      "result.json": "6fe91b4a6e532cb6a6c63fc5be0528f153b5575bd26241ded98a39ef0bcebfb2",
+      "tex-build.log": "88be59406fae1310ceb2d752826d3dc164eea2b6fa7ee697ce91231e2f2b8a47",
+      "verify.py": "54180a6c5dcfd01f5df02029ee61e6cbad8f95286f78a66a640856df0da891b8"
+    }
+  },
+  "Dot-C07-HistoryTerminalCoding-2026-12-26": {
+    "included": {},
+    "manifest_sha256": "2eb838f7d89e6d08655a23abb5bbe3cfd2ba000c24fc119da5f560736550c2d0",
+    "original_members": {
+      "README.md": "07aa37d03956abbdd81275fa51813fc350096ae0a5c0cb6d643b228a9f07415e",
+      "paper.pdf": "874e7e4d7e261c62b56c32c0be285ae2b2e1d97ad4913387f23384d03ab16ecb",
+      "paper.tex": "a2364a20825d6d9be9d9cb6a1696372f2de63af2b72fbbb4c0d00f50a84df77a",
+      "pdf-check.log": "4bff1f534dd152349c539b2aeaee29d1067d166be99ac37ae595a29e9e7bbf3a",
+      "replay.log": "c03e6eae74bb7f128812fd8e9c7bc3812e0e8746eda70b48c08cf1669dd90403",
+      "result.json": "5d4bd2f4f20e989818e4d185e838cdce0705a7b560056c1d0d74505222e68bda",
+      "tex-build.log": "6712fed00a06b0241a792111f766b87039498a1e2959f67b06f9b97de0e744aa",
+      "verify.py": "57ca1edb9ced279e1c1f1e702b9502c7bb00bde8ea6579cebf74eca4d9b3eb3e"
+    }
+  },
+  "Dot-C07-HistoryTerminalCoding-ShiftExtension-2026-12-26": {
+    "included": {},
+    "manifest_sha256": "085e462e4e7c3b824a3e1ac0cb38ed6a45509454e1a5fd6586c0c27bd814691a",
+    "original_members": {
+      "README.md": "354bce559cb4d8d5008f54510a726d1579a2793fc3b5c365796d04ee0e4dbc6b",
+      "paper.pdf": "82ab6751016f3686b9b76092b97dbef0bd4b70c8c310e00e6536af6347988e6b",
+      "paper.tex": "d10dd5063e943dc80ba4f227a42b96752f7a87ec2ab8b6944e9fdbf6a84f462e",
+      "pdf-check.log": "b0823c4018113a7dfca2d3cf47d830b9db1b815c6f058656193131315d06c3d7",
+      "replay.log": "448e166048b9051219c29052a6b70ccecdd5fda005d9ff3414d68c51bf216a62",
+      "result.json": "ba5ee3b30a2dfe02df3b5cca48628ff91964f74b8f09b8c1228d0a4d48f20485",
+      "tex-build.log": "4156633e92e90978ab7361e5723bad89f71cc13a4415c87cc2f43394557458bb",
+      "verify.py": "a1bb621a4a2e5617fcc9d1dcdd05f89156f23c2249e70f4dc3796d7bb6a4aea5"
+    }
+  },
+  "Dot-C07-MixedParityDecoration-2026-12-26": {
+    "included": {
+      "primary/README.md": {
+        "changes": [
+          "UTF-8 LF and terminal blank-line normalization if needed"
+        ],
+        "original_sha256": "d83406cbc02db23da92d04acefb42ae2f9613524b73f232ac72ce6caf8e40e57",
+        "sha256": "e21c27f31356b283ecc23275bdd9a22099fe581244e466ed16307920f385c531"
+      },
+      "primary/paper.pdf": {
+        "changes": [],
+        "original_sha256": "3b76a5b04b2fce3b172760a6240fda6d20c25ea58d9319cd3b4f427009751aeb",
+        "sha256": "3b76a5b04b2fce3b172760a6240fda6d20c25ea58d9319cd3b4f427009751aeb"
+      },
+      "primary/paper.tex": {
+        "changes": [
+          "UTF-8 LF and terminal blank-line normalization if needed"
+        ],
+        "original_sha256": "c9079bd625bc458ec4d0815b218396ae2e642b97b7c1118c8f7c9f28b8fc8a68",
+        "sha256": "1ea2d3c0ee5034d46e12a300bcc0c86caaa426d7b9eaac411023b5f76c363034"
+      },
+      "primary/result.json": {
+        "changes": [
+          "UTF-8 LF and terminal blank-line normalization if needed"
+        ],
+        "original_sha256": "05b0204d1e661034e7f35dfe5844902f7e3e694039d5aedd5a2b6ac4eb1c7cb3",
+        "sha256": "b338da24ba6b3f768781e08d44b997f433c689df67bb986bc55c18a4513d41f2"
+      },
+      "primary/verify.py": {
+        "changes": [
+          "replace original private dependency paths with exact included finite pair result and original dependency receipt count; portable finite math controls only",
+          "UTF-8 LF and terminal blank-line normalization if needed"
+        ],
+        "original_sha256": "cbd4726b0634f1bac5679f368c8fcf606d8e6c8f59c0c875e2acdd3bdb2d3d8b",
+        "sha256": "e206c48137678e3efc5f509df036a4bd45ffce2ebdd8971cb6a7a43e437fd563"
+      }
+    },
+    "manifest_sha256": "c670471bd19182cb2213e29bb148e1032be27a0144df0a0a01613e9b848a9b02",
+    "original_members": {
+      "README.md": "d83406cbc02db23da92d04acefb42ae2f9613524b73f232ac72ce6caf8e40e57",
+      "paper.pdf": "3b76a5b04b2fce3b172760a6240fda6d20c25ea58d9319cd3b4f427009751aeb",
+      "paper.tex": "c9079bd625bc458ec4d0815b218396ae2e642b97b7c1118c8f7c9f28b8fc8a68",
+      "pdf-check.log": "fa44b3e3a53e42817725a2628a76214ef53dbebf123fdc1c204a48fd517d942d",
+      "replay.log": "0607b17d7b2489aad553af0d2a29f0d345d39b21890e85ebd05c7ac35a11c336",
+      "result.json": "05b0204d1e661034e7f35dfe5844902f7e3e694039d5aedd5a2b6ac4eb1c7cb3",
+      "tex-build.log": "a17442318d999797adfa9051819ff2e0931b448eee79cc191a1eb07cff0bbc7a",
+      "verify.py": "cbd4726b0634f1bac5679f368c8fcf606d8e6c8f59c0c875e2acdd3bdb2d3d8b"
+    }
+  },
+  "Dot-C07-MixedParityDecoration-IndependentReview-2026-12-26": {
+    "included": {
+      "review/README.md": {
+        "changes": [],
+        "original_sha256": "783ed12029bfd20d4010b9bf7fc098c1b44746f46e98c709fe815cc623bfa579",
+        "sha256": "783ed12029bfd20d4010b9bf7fc098c1b44746f46e98c709fe815cc623bfa579"
+      },
+      "review/result.json": {
+        "changes": [],
+        "original_sha256": "c45147ec319382cdc7cdb7b2aa0ee14d4401836d19308af2d7ad952629bd4387",
+        "sha256": "c45147ec319382cdc7cdb7b2aa0ee14d4401836d19308af2d7ad952629bd4387"
+      }
+    },
+    "manifest_sha256": "753ea966ed1bd8c1aed3bb1e528fdbb9bed52b1b8c0398dd025cfb0258230d6e",
+    "original_members": {
+      "README.md": "783ed12029bfd20d4010b9bf7fc098c1b44746f46e98c709fe815cc623bfa579",
+      "result.json": "c45147ec319382cdc7cdb7b2aa0ee14d4401836d19308af2d7ad952629bd4387"
+    }
+  }
+}

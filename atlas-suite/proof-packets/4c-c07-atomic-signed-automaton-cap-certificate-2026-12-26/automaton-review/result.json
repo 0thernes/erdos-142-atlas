@@ -1,0 +1,15 @@
+{
+  "primary": "970668f57843271e9a674e4661a9d48049c131de75524c9d1043eee70334ffee",
+  "members": 8,
+  "prior_members": 8,
+  "replay": true,
+  "labels": 6561,
+  "equation_solutions": 27,
+  "full_solutions": 0,
+  "prefix_rows": 320,
+  "independent_variable_shift_checks": 32768,
+  "blocked": 1224,
+  "rank": 5,
+  "augmented_rank": 5,
+  "scope": "local full-low-decoration blocker certificate only"
+}

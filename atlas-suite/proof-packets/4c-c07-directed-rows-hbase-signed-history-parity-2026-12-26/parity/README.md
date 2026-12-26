@@ -1,0 +1,3 @@
+# Minimax parity-cylinder design limitation
+
+Exact two-state suffix-cost proof: for any local positive parity probabilities under ordinary H0+H1≤1 / exceptional H0+L1≤1 and H1+L0≤1, uniform maximum weighted path ratio Q0 ≥ sqrt(2)/3*(1/2)^s*(3/4)^e. Symmetric cylinder assignments attain the same exponential factor. Thus nonstationary/asymmetric local probability tuning alone cannot improve this uniform packing certificate's exponent; not a bound on restricted legal families, history-dependent/nonlocal cylinders, or global 4c. 1152 exact rational schedules /14400 geometric product controls, no float or Lean. Reproduce py -3.12 verify.py; independent review pending.
