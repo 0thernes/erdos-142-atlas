@@ -1,25 +1,27 @@
 # Angle 14 · Round three on integer intervals
 
-**20 December 2026 · Unrefereed.** Write A(N) for the maximum singleton sum on N consecutive sites, with atoms through degree four and each three-term progression inequality multiplied by at most three literals. The question is the limit of A(N)/N.
+**26 December 2026 · Unrefereed.** Write A(N) for the maximum singleton sum on N consecutive sites, with atoms through degree four and each three-term progression inequality multiplied by at most three literals. The question is the limit of A(N)/N.
 
 | Statement | Evidence | Scope |
 |---|---|---|
-| A(N)/N ≥ 952/2475 | [Six-ratio assignment](refined.mjs) and [symbolic enumeration](symbolic.mjs) | Computer-assisted for N ≥ 1. The 11 December baseline refutes 8/21. |
+| A(N)/N ≥ 952/2475 | [Six-ratio Lean theorem](https://github.com/0thernes/erdos-142-sa3-952-alln-lean4/blob/8afa695098e543887bc0bafe6d1fc3fbfccdc019/SA3AllN/Main.lean), [assignment](refined.mjs) and [symbolic enumeration](symbolic.mjs) | For every N ≥ 1 the theorem gives feasibility and singleton sum 19040N at scale 49500. This already refutes 8/21. |
 | A(N)/N ≥ 1616/4195 | [Twelve-ratio study](https://github.com/0thernes/sa3-h3-world-record-lean4/tree/eeef7a6f1018506391b1ba456a9a6e2a16aaaaf5) | Computer-assisted for N ≥ 1. The all-interval edge argument requires the written reduction and Rust calculation. Lean proves full feasibility on six sites. |
 | lim A(N)/N ≤ 7776/20165 | [35 lifted rows](upper.json), [integer check](check_upper.py) and [interval theorem](Angle14.lean) | Proof-checked finite upper estimate. The real LP interpretation uses the written argument below. |
 | Restricted optimum 952/2475 for N ≥ 28 | [19 tight rows](refined.mjs) | Requires shape invariance and additional triple and quadruple relations from the six-ratio paper. |
 
 [Original paper](paper.pdf) · [Source](paper.tex) · [Rational window supplement](rational-window.pdf) · [Supplement source](rational-window.tex)
 
+The six-ratio theorem `SA3AllN.sa3_952_symFeasible_all_N` asserts `SARoundSymFeasible 3 3 N D952 y952` and the singleton identity for every natural N. Divide by 49500N only when N is positive. The twelve-ratio witness is a different assignment.
+
 ## From finite intervals to a limit
 
-The [threshold theorem](SubadditiveLimit.lean) bounds a rational ratio reached by feasible integer-scaled arrays at arbitrarily large lengths. A sequence tending to its limit from below need never reach that limit. If a proposed limit is too high, take a rational number strictly between it and the upper bound.
+The [threshold theorem](SubadditiveLimit.lean) bounds a rational ratio reached by feasible integer-scaled arrays at arbitrarily large lengths. If the limit exceeded 7776/20165, choose a rational number strictly between them. The normalized optimum would exceed that number at every sufficiently large length, contradicting the threshold theorem after clearing denominators. This argument works even when no finite interval attains the limit.
 
 The [rational Cauchy estimate](RationalWindow.lean) is proof-checked for nonnegative rational subadditive sequences vanishing at zero. Denominators may vary with length. The proof constructs an integer ceiling and a near-minimizing block. For every positive integer m it bounds the difference between any two sufficiently late normalized terms by 1/m. Rational optimal vertices, restriction of an LP solution to consecutive subintervals and completeness of the reals enter in the [paper](rational-window.pdf).
 
 ## Comparison with the earlier construction
 
-The original six-ratio width was 9704/9981675. The twelve-ratio comparison leaves **6736/16918435**, about 0.000398146. Both differences use the same upper endpoint. A matching assignment and dual in the same model would be needed for an exact value. No asymptotic formula for progression-free sets follows here.
+The original six-ratio width was 9704/9981675. The twelve-ratio comparison leaves **6736/16918435**, about 0.000398146. Both differences use the same upper endpoint. A feasible assignment and a dual upper certificate with the same objective in the same model would suffice to establish equality. No asymptotic formula for progression-free sets follows here.
 
 The [earlier Atlas bound](../../lean/RookFolnerFourLevel.lean) and the earlier interval construction 53/138 provide historical comparisons. The two lower enumerations in this folder replay the six-ratio case. For the twelve-ratio calculation follow the [separate reproduction instructions](https://github.com/0thernes/sa3-h3-world-record-lean4/blob/eeef7a6f1018506391b1ba456a9a6e2a16aaaaf5/REPLICATION.md).
 
@@ -35,7 +37,7 @@ python -B test_window.py
 python -B replay_lean.py
 ```
 
-The two six-ratio checks enumerate 6,528,583 independent systems with distinct conditioning sites, giving 240,098 ordered profiles and 1,920,784 lifted rows. Both minima are zero. One checker uses BigInt specialization, the other uses affine coefficients and recursive inclusion–exclusion. They share the mathematical reduction. Its justification is in the paper. Lean checks the **upper** certificate and arithmetic comparisons. It does not certify the lower enumeration.
+The two six-ratio checks enumerate 6,528,583 independent systems with distinct conditioning sites, giving 240,098 ordered profiles and 1,920,784 lifted rows. Both minima are zero. One checker uses BigInt specialization, the other uses affine coefficients and recursive inclusion–exclusion. They share the mathematical reduction. Its justification is in the paper. The separate Lean source states all-length feasibility for the six-ratio assignment. The twelve-ratio lower bound still uses the written reduction and the external enumeration.
 
 For a dual row [w,u,d,x,y,z,m], use weight w, edge (u,u+d,u+2d) and conditioning sites (x,y,z). Least-significant bit first, a one in m selects a positive literal. After identifying primitive shapes up to reversal, deleting progression-containing moments and writing a for the singleton, the sum is 7776 − 20165a − 54y({0,2,11,23}). The last moment is nonnegative. The Lean file pairs these rows with their reflections and applies the Atlas Følner theorem to unrestricted arrays. The shape calculation alone would not justify the interval statement.
 
