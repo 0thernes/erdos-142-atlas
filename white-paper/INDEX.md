@@ -1,27 +1,27 @@
 # Erdős #142 white-paper pack
 
-Version 0.28.0 · 2026-12-26 · 902 findings and 335 bounds.
+Version 0.29.0 · 2026-12-26 · 907 findings and 337 bounds.
 
-Research input revision `739ebfcf67538db25121adcb5e361ac2beedf4ec`.
+Research input revision `01115d29a8b13603bfa80ed0b2f6365016a4c672`.
 
-The prose combines the current atlas and 22 source appendices. Historical records are retained verbatim in the data exports. The exact bounded-difference tables reach cutoffs **84, 34, 24, 11** for progression lengths 3, 4, 5 and 6, respectively. This gives **118 additional entries** beyond Raff and Zeilberger’s 2009 printed table. A [period-89 construction and a finite exclusion](https://github.com/0thernes/erdos-142-atlas/blob/739ebfcf67538db25121adcb5e361ac2beedf4ec/lab/dflow17/README.md) give density 58/89 for six terms at cutoff 11. The exclusion uses a computer search. Lean verifies the witness and the reduction to that search. The unrestricted asymptotic question remains open.
+The prose combines the current atlas and 22 source appendices. Historical records are retained verbatim in the data exports. The exact bounded-difference tables reach cutoffs **84, 34, 24, 11** for progression lengths 3, 4, 5 and 6, respectively. This gives **118 additional entries** beyond Raff and Zeilberger’s 2009 printed table. A [period-89 construction and a finite exclusion](https://github.com/0thernes/erdos-142-atlas/blob/01115d29a8b13603bfa80ed0b2f6365016a4c672/lab/dflow17/README.md) give density 58/89 for six terms at cutoff 11. The exclusion uses a computer search. Lean verifies the witness and the reduction to that search. The unrestricted asymptotic question remains open.
 
-[Frontier addendum](https://github.com/0thernes/erdos-142-atlas/blob/739ebfcf67538db25121adcb5e361ac2beedf4ec/papers/suite/FRONTIER-ADDENDUM.md) · [Four-Pillar Gold Standard Preprint](https://github.com/0thernes/erdos-142-atlas/blob/739ebfcf67538db25121adcb5e361ac2beedf4ec/papers/four-pillar-frontier/four_pillar_frontier.pdf) · [Exact Q6 6/13 Lean](https://github.com/0thernes/erdos-142-atlas/blob/739ebfcf67538db25121adcb5e361ac2beedf4ec/lean/SA2ExactSixThirteenths.lean) · [D=69..84 Lean](https://github.com/0thernes/erdos-142-atlas/blob/739ebfcf67538db25121adcb5e361ac2beedf4ec/lean/Cutoff69Plateau.lean)
+[Frontier addendum](https://github.com/0thernes/erdos-142-atlas/blob/01115d29a8b13603bfa80ed0b2f6365016a4c672/papers/suite/FRONTIER-ADDENDUM.md) · [Four-Pillar Gold Standard Preprint](https://github.com/0thernes/erdos-142-atlas/blob/01115d29a8b13603bfa80ed0b2f6365016a4c672/papers/four-pillar-frontier/four_pillar_frontier.pdf) · [Exact Q6 6/13 Lean](https://github.com/0thernes/erdos-142-atlas/blob/01115d29a8b13603bfa80ed0b2f6365016a4c672/lean/SA2ExactSixThirteenths.lean) · [D=69..84 Lean](https://github.com/0thernes/erdos-142-atlas/blob/01115d29a8b13603bfa80ed0b2f6365016a4c672/lean/Cutoff69Plateau.lean)
 
-Earlier packs on 30 November 2026 included the initial export (cffba7a), the 280-finding/78-bound update (5c125d3) and the atlas section renumbering (49d6116). The row counts above refer to this build. [Findings source](https://github.com/0thernes/erdos-142-atlas/blob/739ebfcf67538db25121adcb5e361ac2beedf4ec/FINDINGS.tsv) · [Bounds source](https://github.com/0thernes/erdos-142-atlas/blob/739ebfcf67538db25121adcb5e361ac2beedf4ec/BOUND_ZOO.csv)
+Earlier packs on 30 November 2026 included the initial export (cffba7a), the 280-finding/78-bound update (5c125d3) and the atlas section renumbering (49d6116). The row counts above refer to this build. [Findings source](https://github.com/0thernes/erdos-142-atlas/blob/01115d29a8b13603bfa80ed0b2f6365016a4c672/FINDINGS.tsv) · [Bounds source](https://github.com/0thernes/erdos-142-atlas/blob/01115d29a8b13603bfa80ed0b2f6365016a4c672/BOUND_ZOO.csv)
 
 | File | Bytes | SHA-256 (first 16) |
 |---|---:|---|
-| [ERDOS_142_ATLAS.csv](ERDOS_142_ATLAS.csv) | 538,095 | `07c420c572d69d33` |
-| [ERDOS_142_ATLAS.html](ERDOS_142_ATLAS.html) | 915,670 | `6cc8ee9868b03159` |
-| [ERDOS_142_ATLAS.json](ERDOS_142_ATLAS.json) | 1,497,050 | `1dad03cf4f512172` |
-| [ERDOS_142_ATLAS.md](ERDOS_142_ATLAS.md) | 503,070 | `f0583c61dfadce55` |
-| [ERDOS_142_ATLAS.pdf](ERDOS_142_ATLAS.pdf) | 2,115,279 | `d6ba8128ba32b1ec` |
-| [ERDOS_142_ATLAS.txt](ERDOS_142_ATLAS.txt) | 494,734 | `bc51e33d6d9361f9` |
-| [ERDOS_142_ATLAS.xlsx](ERDOS_142_ATLAS.xlsx) | 1,996,141 | `e56dec262aeb13a9` |
-| [ERDOS_142_ATLAS.xml](ERDOS_142_ATLAS.xml) | 1,490,144 | `5bfde04849e83673` |
+| [ERDOS_142_ATLAS.csv](ERDOS_142_ATLAS.csv) | 539,800 | `1014bab8efc91a9d` |
+| [ERDOS_142_ATLAS.html](ERDOS_142_ATLAS.html) | 916,994 | `6114a889e823aea9` |
+| [ERDOS_142_ATLAS.json](ERDOS_142_ATLAS.json) | 1,501,265 | `9f3fb451534342c5` |
+| [ERDOS_142_ATLAS.md](ERDOS_142_ATLAS.md) | 503,965 | `6e22e3dc527bf8fa` |
+| [ERDOS_142_ATLAS.pdf](ERDOS_142_ATLAS.pdf) | 2,117,785 | `2b52cd78962c4900` |
+| [ERDOS_142_ATLAS.txt](ERDOS_142_ATLAS.txt) | 495,625 | `a1bc187714ecff59` |
+| [ERDOS_142_ATLAS.xlsx](ERDOS_142_ATLAS.xlsx) | 2,003,080 | `9f095378358723dc` |
+| [ERDOS_142_ATLAS.xml](ERDOS_142_ATLAS.xml) | 1,494,317 | `fbfa622197926c4f` |
 | [ERDOS_142_ATLAS.xsd](ERDOS_142_ATLAS.xsd) | 2,628 | `860514ba65ca0e55` |
-| [ERDOS_142_ATLAS.yaml](ERDOS_142_ATLAS.yaml) | 1,432,746 | `2ae7f16f034f3c18` |
+| [ERDOS_142_ATLAS.yaml](ERDOS_142_ATLAS.yaml) | 1,436,413 | `1185addebe708ee2` |
 
 Markdown, HTML, PDF and plain text contain the paper. HTML and PDF retain mathematical signs and clickable citations. Source links resolve to GitHub when the pack is opened from disk.
 
