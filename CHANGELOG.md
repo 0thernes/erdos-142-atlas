@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Record the folded-seam upper bound $C_{4c} \le 2.5049$ ([erdos142-folded-seam-25049 v1.0.1](https://github.com/0thernes/erdos142-folded-seam-25049/releases/tag/v1.0.1)) as an unrefereed, computer-assisted candidate, preserving the dated 21 December 2026 4c table snapshot that cites 2.505331884734.
+
 ## 0.29.0 · 26 December 2026
 
 - Complete [Angle 16](lab/angle16_kernel/README.md) for the strict cyclic gaps at orders 23 and 29. The [eight-page note](lab/angle16_kernel/CyclicGaps.pdf) includes every input to the independent calculation. The [shortest interval](lab/angle16/README.md) has length eight.
